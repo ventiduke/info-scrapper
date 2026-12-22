@@ -177,6 +177,46 @@
   {
    "type": "reddit_post",
    "value": "https://www.reddit.com/r/threejs/comments/142oiug/optimization_checklist_gltf_models_in_threejs/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/TopologyAI/comments/1x351yb/workflow_retopology_and_texture_baking_for_dense/"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=hZJFFHIXS-w"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=BMd6t9S2vDw"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=fVYXAHkuVQ4"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=PJGjP-aeCOo"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1xry4oc/could_you_recommend_the_best_ai_for_generating/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1ygqqom/i_got_tired_of_ai_sprite_sheets_breaking/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1kie75h/pipeline_to_create_2d_walking_animation_sprite/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1wy5plm/why_is_maintaining_consistency_across_frames/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1uxfivc/how_to_use_ai_generate_a_looping_walk_cycle/"
   }
  ],
  "outputs": [
