@@ -23,6 +23,21 @@ LINKS = {"reddit_post": "reddit", "youtube_video": "youtube", "hn_item": "hacker
 SPACES = {"subreddit": "reddit", "youtube_channel": "youtube"}
 
 
+def too_old(item: Item, days: int | None) -> bool:
+    age = age_days(item)
+    return bool(days and age is not None and age > days)
+
+
+def drop_late_dates(items: list[Item], days: int | None, problems: list[str]) -> list[Item]:
+    """Some videos only get a date once they are read in full, so the limit is applied again here."""
+    kept = [i for i in items if i.via == "link" or not too_old(i, days)]
+    undated = sum(1 for i in kept if not i.created)
+    if days and undated:
+        problems.append(f"{undated} items came without a date, so some may be older than {days} days. "
+                        "For YouTube, a YOUTUBE_API_KEY fixes this.")
+    return kept
+
+
 def gather(project: dict, readers: dict, problems: list[str]) -> list[Item]:
     """Find every item the project's sources lead to, without duplicates."""
     settings = {**DEFAULTS, **project.get("settings", {})}
@@ -32,8 +47,7 @@ def gather(project: dict, readers: dict, problems: list[str]) -> list[Item]:
 
     def add(found: list[Item], check_age: bool = True) -> None:
         for item in found:
-            age = age_days(item)
-            if not (check_age and days and age is not None and age > days):
+            if not (check_age and too_old(item, days)):
                 items.setdefault(item.id, item)
 
     # Links first: when a link also turns up in a search, it stays marked as a link.
@@ -178,8 +192,9 @@ def run(project_id: str, with_analysis: bool = True) -> dict:
     readers = {r.name: r for r in (Reddit(), YouTube(), HackerNews(), Web())}
 
     items = gather(project, readers, problems)
-    hydrate(items, readers, {**DEFAULTS, **project.get("settings", {})}["comments"], problems)
-    items = rank(items)
+    settings = {**DEFAULTS, **project.get("settings", {})}
+    hydrate(items, readers, settings["comments"], problems)
+    items = rank(drop_late_dates(items, settings["days"], problems))
     previous_run = read_json(folder / "run.json", {})
     if not items:
         problems.append("Nothing was collected, so the previous results were kept.")

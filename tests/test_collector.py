@@ -133,6 +133,14 @@ def test_old_items_are_dropped_but_links_are_kept():
     assert len(pipeline.gather({"sources": [{"type": "hn_item", "value": "u"}]}, readers, [])) == 1
 
 
+def test_dates_that_arrive_late_still_count():
+    old = dict(created="2001-01-01T00:00:00+00:00")
+    items = [item(1, via="space", **old), item(2, via="link", **old), item(3, via="space")]
+    kept = pipeline.drop_late_dates(items, 365, problems := [])
+    assert [i.id for i in kept] == ["web:2", "web:3"] and "1 items came without a date" in problems[0]
+    assert len(pipeline.drop_late_dates(items, None, [])) == 3
+
+
 # --- the Claude request, against a stand-in for the API ---
 
 class FakeClaude(BaseHTTPRequestHandler):
