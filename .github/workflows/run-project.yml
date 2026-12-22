@@ -1,0 +1,78 @@
+name: Run project
+run-name: "Run ${{ inputs.project }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Project id (its folder name under projects/)
+        required: true
+        type: string
+      analyze:
+        description: Have Claude write the reports
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: run-${{ inputs.project }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PROJECT: ${{ inputs.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Collect and analyse
+        id: collect
+        env:
+          ANALYZE: ${{ inputs.analyze }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ "$ANALYZE" = "true" ]; then python -m collector run "$PROJECT"
+          else python -m collector run "$PROJECT" --no-analysis; fi
+
+      - name: Save results
+        # A run that collected nothing still records why.
+        if: success() || steps.collect.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add projects
+          git diff --cached --quiet && exit 0
+          git commit -m "Results for $PROJECT"
+          for attempt in 1 2 3; do
+            if git push; then pushed=1; break; fi
+            # Another project finished first. Take its changes and rebuild the shared index.
+            git pull --rebase -X theirs
+            python -m collector index
+            git add projects/index.json
+            git diff --cached --quiet || git commit -m "Update project list"
+          done
+          [ "${pushed:-}" = 1 ]
+          # Pushes made by a workflow do not rebuild a branch-based Pages site by themselves.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "::warning::Could not request a Pages build"
+
+      - name: Keep the full text for a while
+        if: steps.collect.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: corpus
+          path: corpus/
+          retention-days: 14

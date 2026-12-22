@@ -1,0 +1,228 @@
+"""Offline tests: nothing here touches the network."""
+import json
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+import anthropic
+import pytest
+
+from collector import analyze, pipeline, stats
+from collector.common import Item, SourceError, project_dir
+from collector.reddit import Reddit, post_id
+from collector.similar import build_query, find_similar
+from collector.youtube import channel_url, video_id
+
+
+def item(n, title="T", text="", source="web", **extra):
+    return Item(id=f"{source}:{n}", source=source, title=title, url=f"https://x.test/{n}", text=text, **extra)
+
+
+class FakeReader:
+    def __init__(self, name, results=(), error=None):
+        self.name, self.results, self.error, self.transcript_failures = name, list(results), error, 0
+
+    def _give(self, *_):
+        if self.error:
+            raise self.error
+        return self.results
+
+    space = search = _give
+
+    def link(self, url):
+        return self._give()[0]
+
+    def hydrate(self, item, comments):
+        pass
+
+
+def test_link_parsing():
+    assert video_id("https://youtu.be/mKqDoEfcEC4?t=3") == "mKqDoEfcEC4"
+    assert video_id("https://www.youtube.com/watch?app=desktop&v=mKqDoEfcEC4") == "mKqDoEfcEC4"
+    assert video_id("https://www.youtube.com/@anthropic-ai") is None
+    assert channel_url("@anthropic-ai") == channel_url("https://www.youtube.com/@anthropic-ai/videos")
+    assert post_id("https://old.reddit.com/r/x/comments/1abcd2/some_title/") == "1abcd2"
+    assert post_id("https://www.reddit.com/r/x/") is None
+
+
+@pytest.mark.parametrize("bad", ["../etc", "A", "", "a/b", "-a", "a" * 61])
+def test_project_id_cannot_leave_the_folder(bad):
+    with pytest.raises(SystemExit):
+        project_dir(bad)
+
+
+def test_mentions_are_exact():
+    items = [item(1, text="Cursor is fine. cursor again."), item(2, text="precursor", comments=["VS Code, VSCode"]),
+             item(3, text="Go home. I go. R and r.")]
+    rows = {r["name"]: r for r in stats.count_mentions(items, [
+        {"name": "Cursor"}, {"name": "VS Code", "aliases": ["VSCode"]}, {"name": "Go"}, {"name": "R"}, {"name": "Zed"}])}
+    assert (rows["Cursor"]["items"], rows["Cursor"]["mentions"]) == (1, 2)
+    assert (rows["VS Code"]["items"], rows["VS Code"]["mentions"]) == (1, 2)
+    assert rows["Go"]["mentions"] == 1 and rows["R"]["mentions"] == 1
+    assert "Zed" not in rows
+
+
+def test_mentions_count_overlapping_aliases_once():
+    rows = stats.count_mentions([item(1, text="Claude Code rocks")], [{"name": "Claude", "aliases": ["Claude Code"]}])
+    assert rows[0]["mentions"] == 1
+
+
+def test_timeline_fills_gaps_and_switches_unit():
+    t = stats.timeline([item(1, created="2026-01-05T00:00:00+00:00"), item(2, created="2026-01-20T00:00:00+00:00"), item(3)])
+    assert t["unit"] == "week" and [b["items"] for b in t["buckets"]] == [1, 0, 1] and t["undated"] == 1
+    t = stats.timeline([item(1, created="2020-01-05T00:00:00+00:00"), item(2, created="2026-01-20T00:00:00+00:00")])
+    assert t["unit"] == "month" and len(t["buckets"]) == stats.MAX_BUCKETS and t["older"] == 1
+
+
+def test_citations_are_linked_and_checked():
+    text, bad = pipeline.link_citations("A [#1]. B [#2, #9]. arr[0] [1]", ["https://x.test/a_(b)", "https://x.test/2"])
+    assert text == "A [#1](https://x.test/a_%28b%29). B [#2](https://x.test/2). arr[0] [1]"
+    assert bad == 1
+    assert pipeline.link_citations(text, ["https://x.test/other"])[0] == text  # finishing twice changes nothing
+
+
+def test_corpus_reports_what_it_left_out(monkeypatch):
+    monkeypatch.setattr(pipeline, "CORPUS_CHARS", 1500)
+    monkeypatch.setattr(pipeline, "ITEM_CHARS", 1000)
+    text, coverage = pipeline.build_corpus([item(1, text="a" * 5000), item(2, text="b" * 900), item(3, text="c")])
+    assert coverage == {"items_read": 2, "items_left_out": 1, "items_shortened": 1}
+    assert "=== #1 " in text and "=== #2 " not in text and "=== #3 " in text
+
+
+def test_ranking_keeps_links_first_and_mixes_sources():
+    items = [item(1, source="reddit", score=900), item(2, source="reddit", score=800),
+             item(3, source="youtube", score=5), item(4, source="web", score=0, via="link")]
+    for i in items[:3]:
+        i.via = "search"
+    assert [i.id for i in pipeline.rank(items)] == ["web:4", "reddit:1", "youtube:3", "reddit:2"]
+
+
+def test_public_items_hold_no_comments_or_full_text():
+    public = item(1, text="word " * 500, comments=["secret comment"]).public()
+    assert "comments" not in public and "text" not in public and public["comments_read"] == 1
+    assert len(public["excerpt"]) < 300 and "secret" not in json.dumps(public)
+
+
+def test_similar_ignores_coincidences():
+    seed = item(1, title="Sourdough starter hydration", text="starter hydration flour water " * 5)
+    good = item(2, title="My sourdough starter at 80% hydration")
+    weak = item(3, title="Hydration tips for marathon runners")
+    assert "sourdough" in build_query(seed)
+    found = find_similar([seed], "", [FakeReader("web", [good, weak, seed])], {seed.id}, None, 5, [])
+    assert [f.id for f in found] == ["web:2"] and found[0].similar_to == seed.url
+
+
+def test_one_broken_source_does_not_stop_the_rest(monkeypatch):
+    monkeypatch.delenv("REDDIT_CLIENT_ID", raising=False)
+    readers = {"reddit": Reddit(), "youtube": FakeReader("youtube", error=ValueError("boom")),
+               "hackernews": FakeReader("hackernews", [item(1, source="hackernews"), item(2, source="hackernews")]),
+               "web": FakeReader("web", error=SourceError("gone"))}
+    problems = []
+    found = pipeline.gather({"sources": [
+        {"type": "subreddit", "value": "r/x"}, {"type": "youtube_channel", "value": "@x"},
+        {"type": "web", "value": "https://x.test"}, {"type": "search", "value": "q", "where": ["hackernews"]}]},
+        readers, problems)
+    assert len(found) == 1  # two posts with the same title are one repost
+    assert len(problems) == 3 and "API credentials" in " ".join(problems)
+
+
+def test_old_items_are_dropped_but_links_are_kept():
+    old = item(1, title="Old", source="hackernews", created="2001-01-01T00:00:00+00:00")
+    readers = {"hackernews": FakeReader("hackernews", [old])}
+    search = {"type": "search", "value": "q", "where": ["hackernews"]}
+    assert pipeline.gather({"sources": [search]}, readers, []) == []
+    assert len(pipeline.gather({"sources": [{"type": "hn_item", "value": "u"}]}, readers, [])) == 1
+
+
+# --- the Claude request, against a stand-in for the API ---
+
+class FakeClaude(BaseHTTPRequestHandler):
+    replies, requests = [], []
+
+    def do_POST(self):
+        body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        FakeClaude.requests.append((body, self.headers))
+        reply = FakeClaude.replies.pop(0)
+        if isinstance(reply, int):
+            out = json.dumps({"type": "error", "error": {"type": "authentication_error", "message": "no"}}).encode()
+            self.send_response(reply)
+            self.send_header("Content-Type", "application/json")
+        else:
+            stop, text = reply
+            usage = {"input_tokens": 100, "cache_creation_input_tokens": 1000, "cache_read_input_tokens": 0, "output_tokens": 1}
+            events = [
+                {"type": "message_start", "message": {"id": "m", "type": "message", "role": "assistant", "content": [],
+                                                      "model": body["model"], "stop_reason": None, "stop_sequence": None, "usage": usage}},
+                {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}},
+                {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": text}},
+                {"type": "content_block_stop", "index": 0},
+                {"type": "message_delta", "delta": {"stop_reason": stop, "stop_sequence": None}, "usage": {"output_tokens": 500}},
+                {"type": "message_stop"}]
+            out = "".join(f"event: {e['type']}\ndata: {json.dumps(e)}\n\n" for e in events).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+        self.send_header("Content-Length", str(len(out)))
+        self.end_headers()
+        self.wfile.write(out)
+
+    def log_message(self, *_):
+        pass
+
+
+@pytest.fixture
+def claude():
+    server = HTTPServer(("127.0.0.1", 0), FakeClaude)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    FakeClaude.replies, FakeClaude.requests = [], []
+    yield anthropic.Anthropic(api_key="test", base_url=f"http://127.0.0.1:{server.server_port}", max_retries=0)
+    server.shutdown()
+
+
+GOOD = ("end_turn", json.dumps({"title": "S", "markdown": "Hi [#1]", "entities": []}))
+PROJECT = {"name": "N", "topic": "T", "outputs": ["guide", "summary"], "questions": "Why?"}
+
+
+def test_requests_share_one_cached_corpus(claude):
+    FakeClaude.replies = [GOOD, GOOD, GOOD]
+    documents, summary = analyze.analyze(PROJECT, "CORPUS", problems := [], claude)
+    assert list(documents) == ["summary", "guide", "questions"] and problems == []
+    bodies = [b for b, _ in FakeClaude.requests]
+    for b in bodies:  # everything up to the cache mark must be identical
+        assert (b["system"], b["output_config"], b["messages"][0]["content"][0]) == \
+               (bodies[0]["system"], bodies[0]["output_config"], bodies[0]["messages"][0]["content"][0])
+        assert b["model"] == "claude-opus-5-6" and b["fallbacks"] == "default"
+    assert "Why?" in bodies[2]["messages"][0]["content"][1]["text"]
+    assert summary["output_tokens"] == 1500 and summary["estimated_cost_usd"] == round((300 * 4 + 3000 * 5 + 1500 * 20) / 1e6, 2)
+
+
+def test_a_failed_report_is_explained_and_the_rest_continue(claude):
+    FakeClaude.replies = [("refusal", ""), GOOD, ("end_turn", "not json")]
+    documents, _ = analyze.analyze(PROJECT, "C", problems := [], claude)
+    assert list(documents) == ["guide"] and "refusal" in problems[0] and "expected format" in problems[1]
+
+
+def test_a_bad_key_stops_at_once(claude):
+    FakeClaude.replies = [401]
+    documents, _ = analyze.analyze(PROJECT, "C", problems := [], claude)
+    assert documents == {} and len(FakeClaude.requests) == 1 and "API key" in problems[0]
+
+
+def test_transcripts_are_kept_and_a_refusal_ends_the_attempts(monkeypatch, tmp_path):
+    import youtube_transcript_api as yta
+    from youtube_transcript_api._errors import IpBlocked
+
+    from collector import youtube
+    monkeypatch.setattr(youtube, "CORPUS", tmp_path)
+    monkeypatch.setattr(youtube.time, "sleep", lambda _: None)
+    asked = []
+
+    class Api:
+        def fetch(self, vid, languages):
+            asked.append(vid)
+            if vid != "good":
+                raise IpBlocked(vid)
+            return [type("Snippet", (), {"text": "hello"})()]
+
+    monkeypatch.setattr(yta, "YouTubeTranscriptApi", Api)
+    reader = youtube.YouTube()
+    assert [reader._transcript(v) for v in ("good", "good", "a", "b", "good")] == ["hello", "hello", "", "", "hello"]
+    assert asked == ["good", "a"] and reader.transcript_failures == 2

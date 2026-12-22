@@ -1,0 +1,251 @@
+"""Runs a project from its list of sources to finished files."""
+from __future__ import annotations
+
+import re
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+
+from . import analyze as claude
+from .common import (CORPUS, PROJECTS, Item, SourceError, age_days, now_iso, project_dir, read_json,
+                     write_json, write_text)
+from .hackernews import HackerNews
+from .reddit import Reddit
+from .similar import find_similar
+from .stats import build_stats
+from .web import Web
+from .youtube import YouTube
+
+ITEM_CHARS = 24_000       # longest any one item may be in the corpus
+CORPUS_CHARS = 600_000    # about 150,000 tokens
+DEFAULTS = {"days": 365, "per_source": 25, "similar_per_link": 8, "comments": 20}
+
+LINKS = {"reddit_post": "reddit", "youtube_video": "youtube", "hn_item": "hackernews", "web": "web"}
+SPACES = {"subreddit": "reddit", "youtube_channel": "youtube"}
+
+
+def gather(project: dict, readers: dict, problems: list[str]) -> list[Item]:
+    """Find every item the project's sources lead to, without duplicates."""
+    settings = {**DEFAULTS, **project.get("settings", {})}
+    days, limit = settings["days"], settings["per_source"]
+    items: dict[str, Item] = {}
+    seeds: list[Item] = []
+
+    def add(found: list[Item], check_age: bool = True) -> None:
+        for item in found:
+            age = age_days(item)
+            if not (check_age and days and age is not None and age > days):
+                items.setdefault(item.id, item)
+
+    # Links first: when a link also turns up in a search, it stays marked as a link.
+    for source in sorted(project["sources"], key=lambda s: s["type"] not in LINKS):
+        kind, value = source["type"], source["value"]
+        print(f"Collecting {kind}: {value}", flush=True)
+        try:
+            if kind in LINKS:
+                item = readers[LINKS[kind]].link(value)
+                add([item], check_age=False)
+                if source.get("similar"):
+                    seeds.append(item)
+            elif kind in SPACES:
+                add(readers[SPACES[kind]].space(value, limit, days, source.get("query", "")))
+            elif kind == "search":
+                for where in source.get("where") or ["reddit", "youtube", "hackernews"]:
+                    try:
+                        add(readers[where].search(value, limit, days))
+                    except SourceError as e:
+                        problems.append(f"Search for “{value}” on {where}: {e}")
+            else:
+                problems.append(f"Unknown source type: {kind}")
+        except SourceError as e:
+            problems.append(f"{value}: {e}")
+        except Exception as e:  # one broken source must not lose the others
+            problems.append(f"{value}: unexpected {type(e).__name__}: {str(e)[:200]}")
+
+    if seeds:
+        print(f"Finding items similar to {len(seeds)} links", flush=True)
+        searchers = [readers[n] for n in ("youtube", "hackernews")]
+        if Reddit.available():
+            searchers.insert(0, readers["reddit"])
+        found = find_similar(seeds, project.get("topic", ""), searchers, set(items), days,
+                             settings["similar_per_link"], problems)
+        add(found)
+    # The same post is sometimes submitted twice.
+    unique: dict[tuple, Item] = {}
+    for item in items.values():
+        unique.setdefault((item.source, item.space, item.title.strip().lower()), item)
+    return list(unique.values())
+
+
+def hydrate(items: list[Item], readers: dict, comments: int, problems: list[str]) -> None:
+    """Fetch comments, transcripts and full details."""
+    failures: list[str] = []
+
+    def one(item: Item) -> None:
+        try:
+            readers[item.source].hydrate(item, comments)
+        except Exception as e:
+            failures.append(f"{type(e).__name__ if not isinstance(e, SourceError) else ''} {e}".strip())
+
+    print(f"Reading {len(items)} items", flush=True)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        list(pool.map(one, items))
+    if failures:
+        problems.append(f"{len(failures)} of {len(items)} items could not be read in full. First reason: {failures[0][:200]}")
+    missing = readers["youtube"].transcript_failures
+    if missing:
+        problems.append(f"YouTube refused {missing} transcripts, so those videos were read from their description and "
+                        "comments only. It does this to cloud servers and after many requests; running the project "
+                        "later on your own computer usually gets them.")
+
+
+def rank(items: list[Item]) -> list[Item]:
+    """Your own links first, then the best of each source in turn, so no source crowds out another."""
+    groups: dict[str, list[Item]] = {}
+    for item in sorted(items, key=lambda i: -((i.score or 0) + 2 * (i.comment_count or 0))):
+        groups.setdefault("" if item.via == "link" else item.source, []).append(item)
+    ordered = groups.pop("", [])
+    while groups:
+        for name in list(groups):
+            ordered.append(groups[name].pop(0))
+            if not groups[name]:
+                del groups[name]
+    return ordered
+
+
+def build_corpus(items: list[Item]) -> tuple[str, dict]:
+    """The numbered text Claude reads, plus an honest account of what was left out."""
+    parts, size, shortened, used = [], 0, 0, 0
+    for number, item in enumerate(items, 1):
+        body = item.text.strip()
+        comments = "\n".join(f"- {re.sub(r'\s+', ' ', c).strip()}" for c in item.comments)
+        if len(body) + len(comments) > ITEM_CHARS:
+            shortened += 1
+            comments = comments[:ITEM_CHARS // 3]
+            body = body[:ITEM_CHARS - len(comments)] + " [shortened]"
+        facts = [item.source, item.space, item.created[:10]]
+        facts += [f"{n:,} {label}" for n, label in ((item.score, "points/likes"), (item.views, "views"),
+                                                   (item.comment_count, "comments")) if n is not None]
+        part = f"=== #{number} | {' | '.join(f for f in facts if f)}\nTitle: {item.title}\nURL: {item.url}\n{body}"
+        if comments:
+            part += f"\nTop comments:\n{comments}"
+        if size + len(part) > CORPUS_CHARS:
+            continue
+        parts.append(part)
+        size += len(part)
+        used += 1
+    return "\n\n".join(parts), {"items_read": used, "items_left_out": len(items) - used, "items_shortened": shortened}
+
+
+CITATION = re.compile(r"\[#\d+(?:\s*,\s*#?\d+)*\](?!\()")
+
+
+def link_citations(markdown: str, urls: list[str]) -> tuple[str, int]:
+    """Turn [#3] into a link to item 3. Returns the text and how many pointed at nothing."""
+    bad = 0
+
+    def replace(match: re.Match) -> str:
+        nonlocal bad
+        links = []
+        for number in map(int, re.findall(r"\d+", match.group())):
+            if 1 <= number <= len(urls):
+                links.append(f"[#{number}]({urls[number - 1].replace('(', '%28').replace(')', '%29')})")
+            else:
+                bad += 1
+        return " ".join(links)
+
+    return CITATION.sub(replace, markdown), bad
+
+
+def save_reports(project_id: str, texts: dict[str, str], urls: list[str], problems: list[str]) -> None:
+    for key, text in texts.items():
+        linked, bad = link_citations(text, urls)
+        if bad:
+            problems.append(f"Removed {bad} citations from the {key} report because they pointed at no collected item.")
+        write_text(project_dir(project_id) / "reports" / f"{key}.md", linked)
+
+
+def list_reports(project_id: str) -> list[dict]:
+    folder = project_dir(project_id) / "reports"
+    return [{"key": k, "title": label} for k, (label, _) in claude.REPORTS.items() if (folder / f"{k}.md").exists()]
+
+
+def run(project_id: str, with_analysis: bool = True) -> dict:
+    folder = project_dir(project_id)
+    project = read_json(folder / "project.json")
+    if not project:
+        raise SystemExit(f"No project at {folder}")
+    started, problems = now_iso(), []
+    readers = {r.name: r for r in (Reddit(), YouTube(), HackerNews(), Web())}
+
+    items = gather(project, readers, problems)
+    hydrate(items, readers, {**DEFAULTS, **project.get("settings", {})}["comments"], problems)
+    items = rank(items)
+    previous_run = read_json(folder / "run.json", {})
+    if not items:
+        problems.append("Nothing was collected, so the previous results were kept.")
+        result = {**previous_run, "started": started, "finished": now_iso(), "ok": False, "problems": problems}
+        write_json(folder / "run.json", result)
+        build_index()
+        return result
+
+    corpus, coverage = build_corpus(items)
+    write_text(CORPUS / f"{project_id}.md", corpus)
+    write_json(CORPUS / f"{project_id}.json", [asdict(i) for i in items])
+    first_seen = {i["id"]: i["first_seen"] for i in read_json(folder / "items.json", [])}
+    write_json(folder / "items.json",
+               [{"n": n, **i.public(), "first_seen": first_seen.get(i.id, started)} for n, i in enumerate(items, 1)])
+
+    entities, analysis = read_json(folder / "entities.json"), previous_run.get("analysis")
+    if with_analysis and claude.available():
+        documents, analysis = claude.analyze(project, corpus, problems)
+        analysis.update(coverage, finished=now_iso())
+        save_reports(project_id, {k: d.markdown for k, d in documents.items()}, [i.url for i in items], problems)
+        if "mentions" in documents:
+            entities = claude.entities_json(documents["mentions"])
+            write_json(folder / "entities.json", entities)
+    elif with_analysis:
+        problems.append("No ANTHROPIC_API_KEY is set, so Claude did not write reports. "
+                        "You can still have Claude Code do it: see “Analysis” in the README.")
+    return _finish(project_id, project, items, entities, started, problems, analysis,
+                   new=sum(1 for i in items if i.id not in first_seen) if first_seen else 0)
+
+
+def finish(project_id: str) -> dict:
+    """After Claude Code has written the reports by hand: link citations and count mentions."""
+    folder = project_dir(project_id)
+    saved = read_json(CORPUS / f"{project_id}.json")
+    if saved is None:
+        raise SystemExit(f"corpus/{project_id}.json is missing. Collect the project on this computer first.")
+    items, problems = [Item(**i) for i in saved], []
+    public = read_json(folder / "items.json", [])
+    if [i["id"] for i in public] != [i.id for i in items]:
+        raise SystemExit("The corpus on this computer is from a different run than items.json. Collect again first.")
+    reports = {p.stem: p.read_text(encoding="utf-8") for p in (folder / "reports").glob("*.md")
+               if p.stem in claude.REPORTS}
+    save_reports(project_id, reports, [i.url for i in items], problems)
+    previous = read_json(folder / "run.json", {})
+    kept = [p for p in previous.get("problems", []) if "ANTHROPIC_API_KEY" not in p]
+    analysis = {"by": "Claude Code", **build_corpus(items)[1], "finished": now_iso()}
+    return _finish(project_id, read_json(folder / "project.json"), items, read_json(folder / "entities.json"),
+                   previous.get("started", now_iso()), kept + problems, analysis, new=previous.get("new_items", 0))
+
+
+def _finish(project_id, project, items, entities, started, problems, analysis, new) -> dict:
+    folder = project_dir(project_id)
+    write_json(folder / "stats.json", build_stats(items, entities, project.get("watch", [])))
+    result = {"started": started, "finished": now_iso(), "ok": True, "items": len(items), "new_items": new,
+              "problems": problems, "analysis": analysis, "reports": list_reports(project_id)}
+    write_json(folder / "run.json", result)
+    build_index()
+    return result
+
+
+def build_index() -> None:
+    """A list of every project, for visitors who have not connected GitHub."""
+    rows = []
+    for path in sorted(PROJECTS.glob("*/project.json")):
+        project, last = read_json(path), read_json(path.parent / "run.json", {})
+        rows.append({"id": path.parent.name, "name": project["name"], "topic": project.get("topic", ""),
+                     "sources": len(project.get("sources", [])), "items": last.get("items", 0),
+                     "finished": last.get("finished", ""), "reports": len(last.get("reports", []))})
+    write_json(PROJECTS / "index.json", rows)

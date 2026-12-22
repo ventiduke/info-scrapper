@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nothing but this site's own code may run here, and it may only talk to GitHub. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Info Scrapper</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Info Scrapper</a>
+  <a class="connection" id="connection" href="#/settings"></a>
+</header>
+<main id="view" tabindex="-1"><p class="muted">Loading…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This app needs JavaScript.</noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

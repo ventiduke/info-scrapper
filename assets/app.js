@@ -1,0 +1,473 @@
+import * as gh from "./github.js";
+import { SOURCE_TYPES, PLATFORMS, detectSource, slugify, safeUrl, renderMarkdown, splitFrontmatter, compact } from "./lib.js";
+
+const view = document.getElementById("view");
+const OUTPUTS = [
+  ["summary", "Summary", "Main findings, themes, and where people disagree"],
+  ["guide", "Guide", "Practical steps for someone who wants to act on it"],
+  ["skill", "Draft skill", "The reusable know-how as a SKILL.md you can edit and install"],
+  ["mentions", "Mentions", "What people name most: tools, products, techniques, places"],
+];
+// Runs started from this page that GitHub may not list yet: project id -> the run before it.
+const justStarted = new Map();
+const DEFAULTS = { days: 365, per_source: 25, similar_per_link: 8, comments: 20 };
+
+// --- small helpers ---
+
+/** h("a.button", {href}, "text", node…) builds an element. Text is always inserted as text. */
+function h(tag, props, ...children) {
+  const [name, ...classes] = tag.split(".");
+  const el = document.createElement(name);
+  if (classes.length) el.className = classes.join(" ");
+  if (props && (typeof props !== "object" || props instanceof Node || Array.isArray(props))) { children.unshift(props); props = null; }
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value === null || value === undefined || value === false) continue;
+    if (key.startsWith("on")) el.addEventListener(key.slice(2), value);
+    else if (key in el && key !== "list" && key !== "role") el[key] = value;
+    else el.setAttribute(key, value === true ? "" : value);
+  }
+  el.append(...children.flat(3).filter((c) => c !== null && c !== undefined && c !== false));
+  return el;
+}
+
+function show(...nodes) { view.replaceChildren(...nodes.flat().filter(Boolean)); }
+
+let toastTimer;
+function toast(message) {
+  const el = document.getElementById("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 4000);
+}
+
+function when(iso) {
+  if (!iso) return "";
+  const minutes = (Date.now() - new Date(iso)) / 60000;
+  const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
+  if (minutes < 60) return relative.format(-Math.round(minutes), "minute");
+  if (minutes < 60 * 24) return relative.format(-Math.round(minutes / 60), "hour");
+  if (minutes < 60 * 24 * 30) return relative.format(-Math.round(minutes / 1440), "day");
+  return new Date(iso).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" });
+}
+
+const day = (iso) => (iso ? new Date(`${iso.slice(0, 10)}T12:00`).toLocaleDateString("en", { year: "numeric", month: "short", day: "numeric" }) : "");
+const plural = (n, word) => `${n.toLocaleString("en")} ${word}${n === 1 ? "" : "s"}`;
+const external = (url, ...content) => (safeUrl(url) ? h("a", { href: safeUrl(url), target: "_blank", rel: "noopener noreferrer" }, ...content) : h("span", ...content));
+
+/** Runs an action from a button: disables it, and shows any error next to it. */
+async function busy(button, label, action) {
+  const before = button.textContent;
+  button.disabled = true;
+  button.textContent = label;
+  try { await action(); } catch (error) { toast(error.message); }
+  button.disabled = false;
+  button.textContent = before;
+}
+
+function needsConnection() {
+  return h("div.notice", "To create or run projects, ", h("a", { href: "#/settings" }, "connect GitHub"), " first. You can look around without it.");
+}
+
+// --- home ---
+
+async function home() {
+  const projects = await gh.listProjects();
+  projects.sort((a, b) => (b.finished || "9").localeCompare(a.finished || "9"));
+  show(
+    h("div.head.row.between", h("h1", "Projects"), h("a.button.primary", { href: "#/new" }, "New project")),
+    !gh.connected() && needsConnection(),
+    projects.length
+      ? h("ul.projects", projects.map((p) => h("li", h("a", { href: `#/p/${p.id}` },
+        h("strong", p.name),
+        h("span.facts", p.finished ? [`${plural(p.items, "item")}, ${plural(p.reports, "report")}`, h("br"), `Updated ${when(p.finished)}`] : "Not run yet"),
+        h("span.topic", p.topic || "")))))
+      : h("div.card.empty", h("h2", "No projects yet"), h("p.muted", "A project is a subject plus the places to look for it."),
+        h("a.button.primary", { href: "#/new" }, "Create your first project")),
+  );
+}
+
+// --- create and edit ---
+
+async function edit(id) {
+  const existing = id ? await gh.readJson(`projects/${id}/project.json`) : null;
+  if (id && !existing) return notFound();
+  const project = existing || { name: "", topic: "", sources: [], outputs: OUTPUTS.map((o) => o[0]), questions: "", watch: [], settings: {} };
+  const settings = { ...DEFAULTS, ...project.settings };
+  const sources = structuredClone(project.sources);
+
+  const name = h("input", { type: "text", value: project.name, required: true, maxLength: 80, placeholder: "Home espresso on a budget" });
+  const topic = h("textarea", { rows: 3, value: project.topic || "", placeholder: "Which machines and grinders under $500 people still like after a year, and the mistakes beginners make" });
+  const entry = h("textarea", { rows: 4, id: "entry", placeholder: "r/espresso\nhttps://www.youtube.com/@JamesHoffmann\nhttps://www.reddit.com/r/espresso/comments/…\nbest budget espresso grinder" });
+  const list = h("ul.sources");
+  const problem = h("p.error", { role: "alert" });
+
+  function drawSources() {
+    list.replaceChildren(...sources.map((source, n) => {
+      const type = SOURCE_TYPES[source.type] || { label: source.type };
+      const options = [];
+      if (type.link) {
+        options.push(h("label.check.inline", h("input", { type: "checkbox", checked: Boolean(source.similar), onchange: (e) => { source.similar = e.target.checked; } }), "Also find similar links"));
+      }
+      if (type.space) {
+        options.push(h("input", { type: "text", value: source.query || "", "aria-label": `Only posts about, in ${source.value}`, placeholder: "Only posts about… (optional)", oninput: (e) => { source.query = e.target.value.trim(); } }));
+      }
+      if (source.type === "search") {
+        for (const where of ["reddit", "youtube", "hackernews"]) {
+          options.push(h("label.check.inline", h("input", {
+            type: "checkbox", checked: source.where.includes(where),
+            onchange: (e) => { source.where = e.target.checked ? [...source.where, where] : source.where.filter((w) => w !== where); },
+          }), PLATFORMS[where]));
+        }
+      }
+      return h("li", h("div.row", h("div.what", h("span.type", type.label), h("span.value", source.value)),
+        h("button.quiet", { type: "button", "aria-label": `Remove ${source.value}`, onclick: () => { sources.splice(n, 1); drawSources(); } }, "Remove")),
+      h("div.options", options));
+    }));
+  }
+
+  function addEntered() {
+    for (const line of entry.value.split("\n")) {
+      const found = detectSource(line);
+      if (found && !sources.some((s) => s.type === found.type && s.value.toLowerCase() === found.value.toLowerCase())) sources.push(found);
+    }
+    entry.value = "";
+    drawSources();
+  }
+
+  const checks = OUTPUTS.map(([key, label, about]) => [key, h("input", { type: "checkbox", checked: project.outputs.includes(key) }), label, about]);
+  const questions = h("textarea", { rows: 3, value: project.questions || "", placeholder: "Is it worth buying the grinder first?" });
+  const watch = h("input", { type: "text", value: (project.watch || []).join(", "), placeholder: "Baratza, Fellow, 1Zpresso" });
+  const days = h("select", [[31, "Past month"], [92, "Past 3 months"], [365, "Past year"], [1095, "Past 3 years"], [0, "Any time"]]
+    .map(([value, label]) => h("option", { value, selected: value === (settings.days || 0) }, label)));
+  const number = (key, max) => h("input", { type: "number", min: key === "comments" ? 0 : 1, max, value: settings[key], required: true });
+  const perSource = number("per_source", 100);
+  const perLink = number("similar_per_link", 25);
+  const comments = number("comments", 100);
+
+  async function save(run) {
+    addEntered();
+    problem.textContent = "";
+    const newId = id || slugify(name.value);
+    if (!newId) { problem.textContent = "Give the project a name with some letters or numbers."; name.focus(); return; }
+    if (!sources.length) { problem.textContent = "Add at least one source."; entry.focus(); return; }
+    if (sources.some((s) => s.type === "search" && !s.where.length)) { problem.textContent = "Each search needs at least one place to look."; return; }
+    if (![perSource, perLink, comments].every((i) => i.reportValidity())) return;
+    try {
+      if (!id && await gh.readText(`projects/${newId}/project.json`) !== null) { problem.textContent = "There is already a project with that name."; name.focus(); return; }
+      const data = {
+        id: newId, name: name.value.trim(), topic: topic.value.trim(), sources,
+        outputs: checks.filter(([, box]) => box.checked).map(([key]) => key), questions: questions.value.trim(),
+        watch: watch.value.split(",").map((w) => w.trim()).filter(Boolean),
+        settings: { days: Number(days.value) || null, per_source: Number(perSource.value), similar_per_link: Number(perLink.value), comments: Number(comments.value) },
+        created: project.created || new Date().toISOString(),
+      };
+      await gh.writeFile(`projects/${newId}/project.json`, `${JSON.stringify(data, null, 1)}\n`, `${id ? "Update" : "Add"} project: ${data.name}`);
+      if (run) await start(newId);
+      toast(run ? "Saved. The run is starting." : "Saved");
+      location.hash = `#/p/${newId}`;
+    } catch (error) { problem.textContent = error.message; }
+  }
+
+  const saveButton = h("button", { type: "button", disabled: !gh.connected(), onclick: (e) => busy(e.target, "Saving…", () => save(false)) }, "Save");
+  const runButton = h("button.primary", { type: "button", disabled: !gh.connected(), onclick: (e) => busy(e.target, "Saving…", () => save(true)) }, "Save and run");
+  drawSources();
+  show(
+    h("a.back", { href: id ? `#/p/${id}` : "#/" }, id ? `← ${project.name}` : "← Projects"),
+    h("div.head", h("h1", id ? "Edit project" : "New project")),
+    !gh.connected() && needsConnection(),
+    h("div.card",
+      h("label.field", h("span", "Name"), name),
+      h("label.field", h("span", "What do you want to know?"), h("span.hint", "Guides the reports and the search for similar links."), topic)),
+    h("div.card",
+      h("label", { htmlFor: "entry" }, h("span.fieldname", "Sources"),
+        h("span.hint", "One per line: links, subreddits (r/name), YouTube channels (@name), or words to search for.")),
+      entry,
+      h("button", { type: "button", onclick: addEntered }, "Add"),
+      list),
+    h("div.card",
+      h("h2", "What to produce"),
+      checks.map(([, box, label, about]) => h("label.check", box, h("span", h("strong", label), h("br"), h("span.muted.small", about)))),
+      h("p"),
+      h("label.field", h("span", "Questions to answer"), h("span.hint", "Optional. One per line."), questions)),
+    h("div.card", h("details", h("summary", "Limits and counting"),
+      h("div.numbers",
+        h("label", h("span.hint", "How far back"), days),
+        h("label", h("span.hint", "Most items per source"), perSource),
+        h("label", h("span.hint", "Similar links per example"), perLink),
+        h("label", h("span.hint", "Comments read per item"), comments)),
+      h("p"),
+      h("label.field", h("span", "Always count these names"), h("span.hint", "Optional, separated by commas."), watch))),
+    problem,
+    h("div.row", runButton, saveButton),
+  );
+  if (!id) name.focus();
+}
+
+// --- one project ---
+
+async function projectPage(id, tab) {
+  const [project, run] = await Promise.all([gh.readJson(`projects/${id}/project.json`), gh.readJson(`projects/${id}/run.json`)]);
+  if (!project) return notFound();
+  const reports = run?.reports || [];
+  const has = Boolean(run?.items);
+  const tabs = [...reports.map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ["items", "Items"]] : []), ["sources", "Sources"]];
+  const current = tabs.some(([key]) => key === tab) ? tab : tabs[0][0];
+  const status = h("span.status.muted.small", run ? `Updated ${when(run.finished)}` : "Not run yet");
+  const runButton = h("button.primary", { onclick: (e) => busy(e.target, "Starting…", async () => {
+    await start(id);
+    follow(id, status, runButton);
+  }) }, run ? "Run again" : "Run");
+
+  const body = h("div", h("p.muted", "Loading…"));
+  show(
+    h("a.back", { href: "#/" }, "← Projects"),
+    h("div.head",
+      h("div.row.between", h("h1", project.name),
+        h("div.row", status, gh.connected() && [h("a.button", { href: `#/p/${id}/edit` }, "Edit"), runButton])),
+      project.topic && h("p.muted", project.topic)),
+    run?.problems?.length ? h("div.notice", h("details", { open: !run.ok }, h("summary", run.ok ? `The last run finished with ${plural(run.problems.length, "note")}` : "The last run did not finish"),
+      h("ul", run.problems.map((p) => h("li", p))))) : null,
+    h("nav.tabs", tabs.map(([key, label]) => h("a", { href: `#/p/${id}/${key}`, "aria-current": key === current ? "page" : null }, label))),
+    body,
+  );
+  if (gh.connected()) follow(id, status, runButton);
+
+  if (current === "stats") body.replaceChildren(...statsView(await gh.readJson(`projects/${id}/stats.json`)));
+  else if (current === "items") body.replaceChildren(...itemsView(await gh.readJson(`projects/${id}/items.json`)));
+  else if (current === "sources") body.replaceChildren(...sourcesView(project, run));
+  else body.replaceChildren(...reportView(current, await gh.readText(`projects/${id}/reports/${current}.md`), run));
+}
+
+async function start(id) {
+  const before = await gh.latestRun(id);
+  await gh.startRun(id);
+  justStarted.set(id, before?.id ?? null);
+}
+
+/** Shows a run's progress and reloads the page when it ends. Stops when the user moves on. */
+async function follow(id, status, button) {
+  const ignore = justStarted.get(id);
+  justStarted.delete(id);
+  const here = location.hash;
+  let seen = false;
+  for (let tries = 0; location.hash === here && status.isConnected; tries++) {
+    let run;
+    try { run = await gh.latestRun(id); } catch { return; } // progress is a nicety: the page still works
+    if (location.hash !== here || !status.isConnected) return;
+    const waiting = ignore !== undefined && (!run || run.id === ignore) && tries < 12;
+    if (run && run.id !== ignore && run.status !== "completed" || waiting) {
+      seen = true;
+      button.disabled = true;
+      const label = waiting || run.status === "queued" ? "Waiting to start" : `Running, started ${when(run.run_started_at)}`;
+      status.replaceChildren(h("span.spinner"), waiting ? label : external(run.html_url, label));
+    } else {
+      if (seen) {
+        toast(run?.conclusion === "success" ? "The run finished" : "The run ended with a problem");
+        return route();
+      }
+      if (run?.conclusion === "failure") status.append(" · ", external(run.html_url, "last run failed"));
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 6000));
+  }
+}
+
+function reportView(key, text, run) {
+  if (text === null) return [h("p.muted", "This report is missing. Run the project again.")];
+  const { frontmatter, body } = splitFrontmatter(text);
+  const article = h("div.prose");
+  article.innerHTML = renderMarkdown(body); // renderMarkdown escapes everything it is given
+  const file = key === "skill" ? "SKILL.md" : `${key}.md`;
+  const a = run.analysis;
+  return [
+    h("div.row.between", h("p.muted.small", key === "skill" ? "A draft written from strangers’ posts. Read it through before you install it."
+      : a && `Written by ${a.by === "Claude Code" ? a.by : "Claude"} from ${plural(a.items_read, "item")}${a.items_left_out ? `; ${a.items_left_out} did not fit` : ""}${a.items_shortened ? `; ${a.items_shortened} long ones shortened` : ""}. Numbers link to sources.${a.estimated_cost_usd ? ` About $${a.estimated_cost_usd.toFixed(2)}.` : ""}`),
+    h("div.row",
+      h("button.quiet", { onclick: () => navigator.clipboard.writeText(text).then(() => toast("Copied"), () => toast("Your browser did not allow copying")) }, "Copy"),
+      h("button.quiet", { onclick: () => {
+        const link = h("a", { href: URL.createObjectURL(new Blob([text], { type: "text/markdown" })), download: file });
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      } }, `Download ${file}`))),
+    h("article.report", frontmatter && h("div.prose", h("pre", h("code", frontmatter))), article),
+  ];
+}
+
+// --- stats ---
+
+function tooltip(el, text) {
+  let tip;
+  const place = (x, y) => {
+    tip.style.left = `${Math.max(8, Math.min(x + 12, innerWidth - tip.offsetWidth - 8))}px`;
+    tip.style.top = `${Math.max(8, y - tip.offsetHeight - 10)}px`;
+  };
+  const open = (x, y) => { document.getElementById("tip")?.remove(); tip = h("div", { id: "tip" }, text); document.body.append(tip); place(x, y); };
+  const close = () => tip?.remove();
+  el.addEventListener("pointerenter", (e) => open(e.clientX, e.clientY));
+  el.addEventListener("pointermove", (e) => tip && place(e.clientX, e.clientY));
+  el.addEventListener("pointerleave", close);
+  return el;
+}
+
+function bars(rows, describe) {
+  const max = Math.max(...rows.map((r) => r.items));
+  return h("div.bars", rows.map((r) => {
+    const fill = h("span.fill");
+    fill.style.width = `${(r.items / max) * 80}%`;
+    return h("div.bar", h("span.name", r.name), tooltip(h("span.track", fill, h("span.n", r.items)), describe(r)));
+  }));
+}
+
+function mentionsCard(stats) {
+  const rows = stats.mentions;
+  const categories = [...new Set(rows.map((r) => r.category).filter(Boolean))].sort();
+  const box = h("div");
+  let all = false;
+  const pick = h("select", { "aria-label": "Category", onchange: draw }, h("option", { value: "" }, "All categories"), categories.map((c) => h("option", c)));
+  function draw() {
+    const matching = rows.filter((r) => !pick.value || r.category === pick.value);
+    const shown = all ? matching : matching.slice(0, 15);
+    box.replaceChildren(
+      bars(shown, (r) => `${r.name}: named in ${plural(r.items, "item")}, ${plural(r.mentions, "time")} in total${r.category ? ` (${r.category})` : ""}`),
+      matching.length > 15 ? h("button.quiet", { onclick: () => { all = !all; draw(); } }, all ? "Show fewer" : `Show all ${matching.length}`) : "");
+  }
+  if (!rows.length) return h("div.card", h("h2", "Most mentioned"), h("p.muted", "Nothing came up in more than one item."));
+  draw();
+  return h("div.card", h("div.row.between", h("h2", "Most mentioned"), categories.length > 1 && h("div", pick)),
+    h("p.muted.small", `Number of items that name each one, comments and transcripts included.${stats.mentions_from === "claude" ? "" : " Names were picked out by their capital letters, so expect a few odd ones until Claude has analysed the project."}`),
+    box);
+}
+
+function timelineCard({ unit, buckets, older, undated }) {
+  if (buckets.length < 2) return null;
+  const max = Math.max(...buckets.map((b) => b.items));
+  const label = (iso) => new Date(`${iso}T12:00`).toLocaleDateString("en", unit === "month" ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" });
+  const notes = [older && `${older} older not shown`, undated && `${undated} without a date`].filter(Boolean).join(", ");
+  return h("div.card", h("h2", `Items by ${unit}`),
+    h("div.cols", { role: "img", "aria-label": buckets.map((b) => `${label(b.start)}: ${b.items}`).join(", ") }, buckets.map((b) => {
+      const fill = h("span.fill");
+      fill.style.height = `${(b.items / max) * 100}%`;
+      return tooltip(h("div.col", fill), `${unit === "week" ? "Week of " : ""}${label(b.start)}: ${plural(b.items, "item")}`);
+    })),
+    h("div.axis", h("span", label(buckets[0].start)), h("span", `Highest: ${max}`), h("span", label(buckets.at(-1).start))),
+    notes && h("p.muted.small", notes));
+}
+
+function statsView(stats) {
+  if (!stats) return [h("p.muted", "No stats yet.")];
+  const tile = (n, label) => h("div.tile", h("b", compact(n)), h("span.muted.small", label));
+  const spaces = stats.by_space.slice(0, 10);
+  return [
+    h("div.tiles", tile(stats.items, "items"), tile(stats.comments, "comments read"), tile(stats.words, "words read"), tile(stats.by_space.length, stats.by_space.length >= 15 ? "top places" : "places")),
+    mentionsCard(stats),
+    h("div.two",
+      h("div.card", h("h2", "Where items came from"), bars(spaces, (r) => `${r.name}: ${plural(r.items, "item")}`)),
+      h("div.card", h("h2", "Common words"), h("p.muted.small", "Number of items that use each one."), bars(stats.terms.slice(0, 15).map((t) => ({ name: t.term, items: t.items })), (r) => `“${r.name}” is used in ${plural(r.items, "item")}`)),
+      timelineCard(stats.timeline)),
+  ];
+}
+
+// --- items and sources ---
+
+function itemsView(items) {
+  const search = h("input", { type: "search", placeholder: "Filter by word", "aria-label": "Filter by word", oninput: draw });
+  const present = [...new Set(items.map((i) => i.source))];
+  const pick = h("select", { "aria-label": "Source", onchange: draw }, h("option", { value: "" }, "All sources"), present.map((s) => h("option", { value: s }, PLATFORMS[s])));
+  const newest = items.reduce((max, i) => (i.first_seen > max ? i.first_seen : max), "");
+  const someOld = items.some((i) => i.first_seen !== newest);
+  const how = { link: "Your link", space: "From a source", search: "From a search", similar: "Similar to your link" };
+  const rows = h("tbody");
+  const count = h("span.muted.small");
+  function draw() {
+    const word = search.value.trim().toLowerCase();
+    const shown = items.filter((i) => (!pick.value || i.source === pick.value) && (!word || `${i.title} ${i.space} ${i.excerpt}`.toLowerCase().includes(word)));
+    count.textContent = plural(shown.length, "item");
+    rows.replaceChildren(...shown.map((i) => h("tr",
+      h("td", i.n),
+      h("td", external(i.url, i.title || i.url), " ", someOld && i.first_seen === newest && h("span.badge", "New"),
+        h("div.excerpt", [i.space, day(i.created), how[i.via]].filter(Boolean).join(" · ")), h("div.excerpt.hide", i.excerpt)),
+      h("td.num", compact(i.score)), h("td.num.hide", compact(i.views)), h("td.num.hide", compact(i.comment_count)))));
+  }
+  draw();
+  const filters = h("div.row", search, pick, count);
+  return [h("div.card", filters, h("div.scroll", h("table.items", h("thead", h("tr", h("th", "#"), h("th", "Item"), h("th.num", "Likes"), h("th.num.hide", "Views"), h("th.num.hide", "Comments"))), rows)))];
+}
+
+function sourcesView(project, run) {
+  const s = { ...DEFAULTS, ...project.settings };
+  return [h("div.card", h("h2", "Where this project looks"),
+    h("ul.sources", project.sources.map((source) => {
+      const extra = [source.similar && "also finds similar links", source.query && `only posts about “${source.query}”`,
+        source.where && `on ${source.where.map((w) => PLATFORMS[w]).join(", ")}`].filter(Boolean).join(", ");
+      return h("li", h("span.type", [SOURCE_TYPES[source.type]?.label || source.type, extra].filter(Boolean).join(", ")),
+        h("span.value", safeUrl(source.value) ? external(source.value, source.value) : source.value));
+    })),
+    h("p"),
+    h("p.muted.small", `Up to ${s.per_source} items per source and ${s.comments} comments per item, ${s.days ? `from the past ${plural(s.days, "day")}` : "from any time"}.`)),
+  !run && h("p.muted", "Run the project to collect these and get your reports.")].filter(Boolean);
+}
+
+// --- settings ---
+
+function settings() {
+  const input = h("input", { type: "password", autocomplete: "off", placeholder: "github_pat_…", "aria-label": "GitHub token" });
+  const problem = h("p.error", { role: "alert" });
+  const [owner, name] = gh.REPO.split("/");
+  const secret = (key, about) => h("tr", h("td", h("code", key)), h("td", about));
+  show(
+    h("a.back", { href: "#/" }, "← Projects"),
+    h("div.head", h("h1", "Settings")),
+    h("div.card", h("h2", "GitHub connection"),
+      gh.connected()
+        ? [h("p", "Connected to ", h("strong", gh.REPO), "."), h("button", { onclick: () => { gh.setToken(""); route(); } }, "Disconnect and forget the token")]
+        : [h("p", "The app saves projects and starts runs in ", h("strong", gh.REPO), " as you, using a token that only works for that repository."),
+          h("ol.steps",
+            h("li", external("https://github.com/settings/personal-access-tokens/new", "Create a fine-grained token"), ` with ${owner} as the resource owner.`),
+            h("li", "Under Repository access, choose Only select repositories, then ", h("strong", name), "."),
+            h("li", "Under Permissions, set ", h("strong", "Contents"), " and ", h("strong", "Actions"), " to Read and write."),
+            h("li", "Paste it here. It is kept in this browser and sent only to GitHub.")),
+          h("form.row", { onsubmit: (e) => {
+            e.preventDefault();
+            problem.textContent = "";
+            busy(e.target.querySelector("button"), "Checking…", async () => {
+              try { await gh.checkToken(input.value); } catch (error) { problem.textContent = error.message; return; }
+              gh.setToken(input.value);
+              toast("Connected");
+              route();
+            });
+          } }, h("div.what", input), h("button.primary", { type: "submit" }, "Connect")), problem]),
+    h("div.card", h("h2", "Keys for the sources and Claude"),
+      h("p", "These are stored as ", external(`https://github.com/${gh.REPO}/settings/secrets/actions`, "repository secrets on GitHub"), ", never in this app. Each one is optional."),
+      h("div.scroll", h("table", h("tbody",
+        secret("REDDIT_CLIENT_ID", "Needed for anything on Reddit, together with the next one"),
+        secret("REDDIT_CLIENT_SECRET", "Needed for anything on Reddit"),
+        secret("YOUTUBE_API_KEY", "Makes YouTube reliable from GitHub, where requests without a key are often blocked"),
+        secret("ANTHROPIC_API_KEY", "Lets Claude write the reports during a run. Without it, items and stats still work")))),
+      h("p.muted.small", "Where to get each one is in the ", external(`https://github.com/${gh.REPO}#keys`, "README"), ".")),
+    h("p.muted.small", "This repository is public: anyone can see your projects and their results."),
+  );
+}
+
+// --- routing ---
+
+function notFound() { show(h("a.back", { href: "#/" }, "← Projects"), h("h1", "Not found"), h("p.muted", "There is no project here. It may have been renamed or deleted.")); }
+
+async function route() {
+  document.getElementById("tip")?.remove();
+  document.getElementById("connection").textContent = gh.connected() ? "Connected" : "Connect GitHub";
+  const [page, id, tab] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const asked = location.hash;
+  try {
+    if (!page) await home();
+    else if (page === "new") await edit(null);
+    else if (page === "settings") settings();
+    else if (page === "p" && /^[a-z0-9-]+$/.test(id || "")) await (tab === "edit" ? edit(id) : projectPage(id, tab));
+    else notFound();
+  } catch (error) {
+    if (location.hash === asked) show(h("h1", "Something went wrong"), h("p", error.message), error.status === 401 && h("a.button", { href: "#/settings" }, "Open settings"));
+  }
+}
+
+window.addEventListener("hashchange", () => { scrollTo(0, 0); route(); });
+route();

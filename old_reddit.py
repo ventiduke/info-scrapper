@@ -1,4 +1,5 @@
 import logging
+import os
 import pathlib
 import time
 import yaml
@@ -70,7 +71,7 @@ def pull_subreddit_text(reddit, subreddit_name, post_limit=100, days_limit=None)
     return pd.DataFrame({'text': documents, 'subreddit': subreddit_name})
 
 # Reddit API connection
-reddit = praw.Reddit(client_id="TG2MkEJArXcSprH96REHjA", client_secret="-XkIZDrWHtkSvW4_k7HgP3bEU-r9uw", user_agent="VDuke_Topics")
+reddit = praw.Reddit(client_id=os.environ["REDDIT_CLIENT_ID"], client_secret=os.environ["REDDIT_CLIENT_SECRET"], user_agent="VDuke_Topics")
 
 # Extract data from subreddits
 subreddit_names = ["DestinyTheGame", "Destiny2", "LowSodiumDestiny"]
