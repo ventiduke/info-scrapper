@@ -1,15 +1,15 @@
 {
- "started": "2026-12-22T18:34:41+00:00",
- "finished": "2026-12-22T18:36:16+00:00",
+ "started": "2026-12-22T18:38:44+00:00",
+ "finished": "2026-12-22T18:40:24+00:00",
  "ok": true,
- "items": 393,
- "new_items": 12,
- "videos": 201,
+ "items": 391,
+ "new_items": 0,
+ "videos": 199,
  "repos": 12,
  "problems": [
   "YouTube refused 201 transcripts, so those videos were read from their description and comments only. The Videos tab helps you get notes on the ones that matter.",
-  "4 videos use the description, comments or transcript from an earlier run, because YouTube refused them this time.",
-  "199 items came without a date, so some may be older than 365 days. For YouTube, a YOUTUBE_API_KEY fixes this."
+  "7 videos use the description, comments or transcript from an earlier run, because YouTube refused them this time.",
+  "196 items came without a date, so some may be older than 365 days. For YouTube, a YOUTUBE_API_KEY fixes this."
  ],
  "analysis": null,
  "reports": []
