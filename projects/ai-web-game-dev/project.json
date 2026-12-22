@@ -385,6 +385,14 @@
   {
    "type": "reddit_post",
    "value": "https://www.reddit.com/r/threejs/comments/1xvq8rk/i_shipped_a_3v3_tactical_shooter_to_iphone_and/"
+  },
+  {
+   "type": "web",
+   "value": "https://playwright.dev/docs/test-snapshots"
+  },
+  {
+   "type": "web",
+   "value": "https://momentic.ai/resources/the-definitive-guide-to-webgl-and-canvas-test-automation-from-pixels-to-pipelines"
   }
  ],
  "outputs": [
