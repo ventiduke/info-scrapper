@@ -38,15 +38,36 @@
 <li><p>In Claude Code, type <code>/web</code>. You should see <code>web-game-setup</code> and the others. If not, start a new session.</p></li>
 </ol>
 
-<h2>3. Start your first game</h2>
+<h2>3. Choose your game</h2>
+<p>Do <strong>3a</strong> for a new game, or <strong>3b</strong> for one you have already started. You do not need both.</p>
+
+<h3>3a. A new game</h3>
 <ol class="tasks">
-<li><p>Make an empty folder for the game and open it in Claude Code:</p>
-<pre>New-Item -ItemType Directory -Force "$HOME\GitHub\my-first-game"</pre></li>
+<li><p>On GitHub, <a href="https://github.com/new">create a repository</a>. Tick <strong>Add a README</strong>, so there is something to clone.</p></li>
+<li><p>Clone it, with your own names in the brackets, and open that folder in Claude Code:</p>
+<pre>git clone https://github.com/[account]/[repo].git "$HOME\GitHub\[repo]"</pre></li>
 <li><p>Paste this, with your own idea in the brackets:</p>
-<pre>Use the web-game-setup skill to start a browser game in this folder.
+<pre>Use the web-game-setup skill to start a browser game in this repository.
 Idea: [what the player does]. Camera: [follow / top-down / side-on]. For: [phone / computer / both].
 Get the starter running first and show it to me before you change anything.</pre></li>
 <li><p>Claude gives you an address such as <code>http://localhost:5173/</code>. Open it. You should see an orange block and yellow balls on a grey floor. Collect them with the arrow keys or by holding the mouse button.</p></li>
+</ol>
+
+<h3>3b. A game you have already started</h3>
+<p>Start with a review. The starter game is not copied in, because your game already has its own structure.</p>
+<ol class="tasks">
+<li><p>Get the newest version of your game, and open its folder in Claude Code:</p>
+<pre>git -C "$HOME\GitHub\[repo]" pull</pre></li>
+<li><p>Ask for the review. It changes nothing:</p>
+<pre>Use the web-game-setup skill on this existing game. Do only the review for now, and change nothing.
+Run its tests, open it in a browser and look at it. Then tell me:
+what works, what is still placeholder art, what the art tools need before they can be used here,
+and which one asset to make first.</pre></li>
+<li><p>Play the game yourself for ten minutes and write down what bothers you. Claude cannot feel whether it is fun.</p></li>
+<li><p>If you agree with the review, let Claude prepare the game on its own branch:</p>
+<pre>Go ahead with the preparation from the review, on a new branch. Do not change any rules or numbers of the game.
+Show me the same pictures before and after.</pre></li>
+<li><p>Make <strong>one</strong> asset and put it in the game before you plan the rest.</p></li>
 </ol>
 <aside><strong>Stay with plain boxes until it is fun.</strong> Art takes far longer than rules, and it is wasted on a game that changes.</aside>
 

@@ -45,6 +45,7 @@ if (!browser) { console.error("Neither Edge nor Chrome could be started."); proc
 
 const problems = [];
 const pictures = [];
+let hookless = false;
 mkdirSync(args.out, { recursive: true });
 
 const address = (switches) => {
@@ -63,11 +64,12 @@ async function open(name, switches, size = { width: 1280, height: 720 }, extra =
   page.on("response", (r) => { if (r.status() >= 400 && !r.url().endsWith("/favicon.ico")) problems.push(`${name}: ${r.status()} for ${r.url()}`); });
   const answer = await page.goto(address(switches), { waitUntil: "load" });
   if (answer && !answer.ok()) throw new Error(`the address answered ${answer.status()}`);
-  await page.waitForFunction(() => window.__game?.ready, null, { timeout: 20000 }).catch(() => { hookless = true; });
+  // Wait for the game to say it is ready. A game without that hook gets a few seconds instead.
+  await page.waitForFunction(() => window.__game, null, { timeout: 5000 }).catch(() => { hookless = true; });
+  if (!hookless) await page.waitForFunction(() => window.__game.ready, null, { timeout: 20000 }).catch(() => problems.push(`${name}: the game never became ready`));
   await page.waitForTimeout(500);
   return { page, context };
 }
-let hookless = false;
 
 /** Saves a picture and says how much is in it. An empty scene is almost all one colour. */
 async function picture(page, name) {
@@ -126,7 +128,10 @@ async function play() {
 let views = [], played;
 try {
   const cams = args.cams.split(",").filter(Boolean);
-  for (const cam of cams) views.push(await still(cam, { cam }));
+  for (const cam of cams) {
+    views.push(await still(cam, { cam }));
+    if (hookless) break; // without the hooks every camera would show the same view
+  }
   views.push(await still("phone", {}, { width: 390, height: 844 }, { deviceScaleFactor: 2, hasTouch: true, isMobile: true }));
   played = await play(); // alone, so nothing else slows it down
 } catch (error) {
@@ -135,7 +140,7 @@ try {
 await browser.close();
 
 const notes = [];
-if (hookless) notes.push("The game has no window.__game, so cameras, self-play and draw calls could not be checked.");
+if (hookless) notes.push("The game has no window.__game, so only one camera was used, and self-play and draw calls could not be checked.");
 if (/swiftshader|basic render|llvmpipe/i.test(played?.card ?? "")) notes.push("No graphics card was used, so ignore the frame times.");
 if (played?.won === false) notes.push(`The self-play had not finished after ${played.seconds} seconds. Try a longer --seconds.`);
 notes.push("A computer says nothing about a phone's speed. Test on a real one.");

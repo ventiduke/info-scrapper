@@ -7,6 +7,30 @@ description: Starts a browser game and gets it playable with plain shapes, using
 
 The user is the designer. You build, run it, look at it, and report. Art comes later: this skill ends with a grey-box game that is worth playing.
 
+If the folder already holds a game, do "An existing game" below. Otherwise go to section 1.
+
+## An existing game
+
+Do not copy the starter in, and do not add a bundler, TypeScript or a new structure the game does not need.
+
+**Review first, changing nothing.**
+
+1. Read the README, any design, decision or handoff notes, and the recent history. Follow the project's own rules. Note where the final game is meant to run: if the browser version is a prototype for Unity or another engine, say so early, because it decides how much web art is worth making.
+2. Run the tests. Serve the game the way the project does, open it, and look at each main screen.
+3. Find out: which framework and version, whether there is a build step, whether rules are separate from drawing, where randomness comes from, what test switches exist, and what is placeholder art.
+4. Report on one page: what works, what is placeholder, what the art tools need, which one asset to make first, and questions only the user can answer. Then stop and wait for a yes.
+
+**Then prepare it,** on a new branch, without changing rules or numbers. Add only what is missing, in the style of the project:
+
+- The test switches from section 4, and `window.__game` with `{ ready, state, draws, triangles }`. Reuse switches the game already has. `web-game-check` works without them, but uses only one camera and cannot let the game play itself.
+- A way to load GLB files that keeps the placeholder shape when a model is missing. `template/src/assets.ts` shows how. Without a build step, copy the loader files from the same Three.js release into the folder where the project keeps Three.js, and compress with Meshopt, which needs one small decoder file.
+- A test room for one model, like `template/viewer.html`.
+- `ASSETS.md`, and an `art/` folder for originals.
+
+Take the same pictures before and after, and run the tests again.
+
+Choose a first asset that appears often and does not need a skeleton. Mixamo only handles people-shaped characters, so animals and creatures should move through code or a simple Blender rig. If the game tints things to show their type, keep the model's colours pale or neutral so the tint still reads.
+
 ## 1. Agree on one page
 
 Before any code, get answers to these. Ask only what the user has not said, all at once, and suggest a default for each.
@@ -27,7 +51,7 @@ Write the answers to `DESIGN.md` in the game's folder. Warn early if the idea de
 
 ## 3. Copy the starter
 
-Copy everything inside `${CLAUDE_SKILL_DIR}/template/`, including `.gitignore`, into the new game's folder. Never copy over existing files. Then:
+Copy everything inside `${CLAUDE_SKILL_DIR}/template/`, including `.gitignore`, into the new game's folder. A repository cloned from GitHub may already hold a README, a licence and a `.gitignore`: keep them, and add the starter's lines to the `.gitignore`. Never copy over existing files. Then:
 
 ```
 npm install
@@ -47,7 +71,7 @@ It is a small working game: collect the orbs with the arrow keys, WASD, the mous
 | `tests/sim.test.ts` | Plays 500 layouts without a browser |
 | `ASSETS.md` | Where every asset came from |
 
-Start version control with a first commit, if the user agrees.
+If the folder is not a repository yet, offer to make it one. Commit the untouched starter first, if the user agrees.
 
 ## 4. Replace the example with the user's game
 

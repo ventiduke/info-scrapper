@@ -25,7 +25,7 @@ One tool per card. When the file arrives, look at it before going on. Say plainl
 | `art/tripo/` | Models as downloaded. Never edit these |
 | `art/blender/` | Your Blender scripts, and uncompressed models |
 | `art/mixamo/` | Mixamo files. Not in a public repository |
-| `public/models/` | Finished files the game loads. Create it if it is missing |
+| `public/models/` | Finished files the game loads. Create it if it is missing. In a game without a build step, use the folder it already keeps such files in, or `assets/models/`, here and below |
 
 Add a line to `ASSETS.md` for each finished asset: tool, plan or licence, prompt, date.
 
