@@ -77,6 +77,7 @@ def common_terms(items: list[Item], limit: int = 30) -> list[dict]:
 
 def timeline(items: list[Item]) -> dict:
     """Items per week when they span four months or less, otherwise per month."""
+    items = [i for i in items if i.source != "github"]  # a repo's date is its last change, not when it was posted
     days = sorted(date.fromisoformat(i.created[:10]) for i in items if i.created)
     if not days:
         return {"unit": "month", "buckets": [], "older": 0, "undated": len(items)}
@@ -107,7 +108,7 @@ def build_stats(items: list[Item], entities: list[dict] | None, watch: list[str]
         "comments": sum(len(i.comments) for i in items),
         "words": sum(len(i.full_text().split()) for i in items),
         "by_source": [{"name": k, "items": n} for k, n in Counter(i.source for i in items).most_common()],
-        "by_space": [{"name": k, "items": n} for k, n in Counter(i.space for i in items if i.space).most_common(15)],
+        "by_space": [{"name": k, "items": n} for k, n in Counter(i.space for i in items if i.space and i.source != "github").most_common(15)],
         "timeline": timeline(items),
         "mentions": count_mentions(items, names)[:40],
         "mentions_from": "claude" if entities else "capital letters",

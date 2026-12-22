@@ -114,6 +114,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .items td:first-child { color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .items .excerpt { color: var(--ink-2); font-size: .85rem; overflow-wrap: anywhere; }
 .badge { font-size: .75rem; padding: 1px 7px; border-radius: 99px; background: var(--sunken); color: var(--ink-2); white-space: nowrap; }
+.warning { font-size: .8125rem; margin-top: 4px; padding: 4px 8px; border-left: 3px solid var(--warn-line); background: var(--warn-bg); overflow-wrap: anywhere; }
+.warning.held { border-color: var(--bad); }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }

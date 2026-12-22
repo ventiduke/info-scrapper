@@ -28,20 +28,25 @@ class SourceError(Exception):
 @dataclass
 class Item:
     id: str                 # unique across sources, e.g. "reddit:abc123"
-    source: str             # reddit | youtube | hackernews | web
+    source: str             # reddit | youtube | hackernews | github | web
     title: str
     url: str
     space: str = ""         # r/name, channel name, or site
     created: str = ""       # ISO date-time, UTC
-    score: int | None = None        # upvotes, points or likes
+    score: int | None = None        # upvotes, points, likes or stars
     views: int | None = None
     comment_count: int | None = None
     text: str = ""
     comments: list[str] = field(default_factory=list)
-    via: str = "link"       # link | space | search | similar
+    via: str = "link"       # link | space | search | similar | found
     similar_to: str = ""
     seconds: int | None = None  # length of a video
     notes: str = ""             # written by someone who watched the video
+    links: list[str] = field(default_factory=list)         # repos linked in comments, even ones not kept
+    mentioned_by: list[str] = field(default_factory=list)  # ids of the items that link to a repo
+    fit: int | None = None      # how well a repo suits the subject, 0 to 100
+    warnings: list[str] = field(default_factory=list)      # what the safety check noticed
+    held: bool = False          # the safety check kept its text out
 
     def full_text(self) -> str:
         return "\n".join([self.title, self.notes, self.text, *self.comments])
@@ -49,7 +54,10 @@ class Item:
     def public(self) -> dict:
         """The version that is committed: no comments, only an excerpt."""
         data = asdict(self)
-        del data["notes"]
+        del data["notes"], data["links"], data["fit"]
+        for optional in ("mentioned_by", "warnings", "held"):
+            if not data[optional]:
+                del data[optional]
         text = re.sub(r"\s+", " ", data.pop("text")).strip()
         data["comments_read"] = len(data.pop("comments"))
         data["excerpt"] = text[:EXCERPT_CHARS].rstrip() + ("…" if len(text) > EXCERPT_CHARS else "")

@@ -4,6 +4,7 @@ from __future__ import annotations
 from urllib.parse import urlparse
 
 from .common import Item, SourceError, make_session
+from .repos import find_links
 
 MAX_BYTES = 5_000_000
 
@@ -28,7 +29,8 @@ class Web:
             raise SourceError(f"No readable article text found at {url}")
         return Item(id=f"web:{url}", source="web", title=page.title or url, url=url,
                     space=urlparse(url).netloc.removeprefix("www."),
-                    created=f"{page.date}T00:00:00+00:00" if page.date else "", text=page.text)
+                    created=f"{page.date}T00:00:00+00:00" if page.date else "", text=page.text,
+                    links=find_links(r.text[:MAX_BYTES])[:40])
 
     def hydrate(self, item: Item, comments: int) -> None:
         pass

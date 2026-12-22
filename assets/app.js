@@ -10,7 +10,7 @@ const OUTPUTS = [
 ];
 // Runs started from this page that GitHub may not list yet: project id -> the run before it.
 const justStarted = new Map();
-const DEFAULTS = { days: 365, per_source: 25, similar_per_link: 8, comments: 20 };
+const DEFAULTS = { days: 365, per_source: 25, similar_per_link: 8, comments: 20, repos: 12 };
 
 // --- small helpers ---
 
@@ -140,10 +140,11 @@ async function edit(id) {
   const watch = h("input", { type: "text", value: (project.watch || []).join(", "), placeholder: "Baratza, Fellow, 1Zpresso" });
   const days = h("select", [[31, "Past month"], [92, "Past 3 months"], [365, "Past year"], [1095, "Past 3 years"], [0, "Any time"]]
     .map(([value, label]) => h("option", { value, selected: value === (settings.days || 0) }, label)));
-  const number = (key, max) => h("input", { type: "number", min: key === "comments" ? 0 : 1, max, value: settings[key], required: true });
+  const number = (key, max) => h("input", { type: "number", min: key === "comments" || key === "repos" ? 0 : 1, max, value: settings[key], required: true });
   const perSource = number("per_source", 100);
   const perLink = number("similar_per_link", 25);
   const comments = number("comments", 100);
+  const repos = number("repos", 40);
 
   async function save(run) {
     addEntered();
@@ -152,14 +153,14 @@ async function edit(id) {
     if (!newId) { problem.textContent = "Give the project a name with some letters or numbers."; name.focus(); return; }
     if (!sources.length) { problem.textContent = "Add at least one source."; entry.focus(); return; }
     if (sources.some((s) => s.type === "search" && !s.where.length)) { problem.textContent = "Each search needs at least one place to look."; return; }
-    if (![perSource, perLink, comments].every((i) => i.reportValidity())) return;
+    if (![perSource, perLink, comments, repos].every((i) => i.reportValidity())) return;
     try {
       if (!id && await gh.readText(`projects/${newId}/project.json`) !== null) { problem.textContent = "There is already a project with that name."; name.focus(); return; }
       const data = {
         id: newId, name: name.value.trim(), topic: topic.value.trim(), sources,
         outputs: checks.filter(([, box]) => box.checked).map(([key]) => key), questions: questions.value.trim(),
         watch: watch.value.split(",").map((w) => w.trim()).filter(Boolean),
-        settings: { days: Number(days.value) || null, per_source: Number(perSource.value), similar_per_link: Number(perLink.value), comments: Number(comments.value) },
+        settings: { days: Number(days.value) || null, per_source: Number(perSource.value), similar_per_link: Number(perLink.value), comments: Number(comments.value), repos: Number(repos.value) },
         created: project.created || new Date().toISOString(),
       };
       await gh.writeFile(`projects/${newId}/project.json`, `${JSON.stringify(data, null, 1)}\n`, `${id ? "Update" : "Add"} project: ${data.name}`);
@@ -181,7 +182,7 @@ async function edit(id) {
       h("label.field", h("span", "What do you want to know?"), h("span.hint", "Guides the reports and the search for similar links."), topic)),
     h("div.card",
       h("label", { htmlFor: "entry" }, h("span.fieldname", "Sources"),
-        h("span.hint", "One per line: links, subreddits (r/name), YouTube channels (@name), or words to search for.")),
+        h("span.hint", "One per line: links, subreddits (r/name), YouTube channels (@name), GitHub repos, or words to search for.")),
       entry,
       h("button", { type: "button", onclick: addEntered }, "Add"),
       list),
@@ -195,7 +196,8 @@ async function edit(id) {
         h("label", h("span.hint", "How far back"), days),
         h("label", h("span.hint", "Most items per source"), perSource),
         h("label", h("span.hint", "Similar links per example"), perLink),
-        h("label", h("span.hint", "Comments read per item"), comments)),
+        h("label", h("span.hint", "Comments read per item"), comments),
+        h("label", h("span.hint", "GitHub repos to add from mentions"), repos)),
       h("p"),
       h("label.field", h("span", "Always count these names"), h("span.hint", "Optional, separated by commas."), watch))),
     problem,
@@ -479,7 +481,10 @@ function itemsView(items) {
   const pick = h("select", { "aria-label": "Source", onchange: draw }, h("option", { value: "" }, "All sources"), present.map((s) => h("option", { value: s }, PLATFORMS[s])));
   const newest = items.reduce((max, i) => (i.first_seen > max ? i.first_seen : max), "");
   const someOld = items.some((i) => i.first_seen !== newest);
-  const how = { link: "Your link", space: "From a source", search: "From a search", similar: "Similar to your link" };
+  const how = { link: "Your link", space: "From a source", search: "From a search", similar: "Similar to your link", found: "Mentioned in other items" };
+  const numbers = new Map(items.map((i) => [i.id, i]));
+  const mentions = (i) => i.mentioned_by?.length && h("div.excerpt", "Mentioned in ", i.mentioned_by.slice(0, 6).filter((m) => numbers.has(m)).map((m, n) => [n ? ", " : "", external(numbers.get(m).url, `#${numbers.get(m).n}`)]), i.mentioned_by.length > 6 ? ` and ${i.mentioned_by.length - 6} more` : "");
+  const safety = (i) => i.warnings?.length && h(i.held ? "div.warning.held" : "div.warning", h("strong", i.held ? "Held back: " : "Before you install: "), i.warnings.join("; "), ".");
   const rows = h("tbody");
   const count = h("span.muted.small");
   function draw() {
@@ -489,12 +494,12 @@ function itemsView(items) {
     rows.replaceChildren(...shown.map((i) => h("tr",
       h("td", i.n),
       h("td", external(i.url, i.title || i.url), " ", someOld && i.first_seen === newest && h("span.badge", "New"),
-        h("div.excerpt", [i.space, day(i.created), how[i.via]].filter(Boolean).join(" · ")), h("div.excerpt.hide", i.excerpt)),
+        h("div.excerpt", [i.space, day(i.created), how[i.via]].filter(Boolean).join(" · ")), mentions(i), safety(i), !i.held && h("div.excerpt.hide", i.excerpt)),
       h("td.num", compact(i.score)), h("td.num.hide", compact(i.views)), h("td.num.hide", compact(i.comment_count)))));
   }
   draw();
   const filters = h("div.row", search, pick, count);
-  return [h("div.card", filters, h("div.scroll", h("table.items", h("thead", h("tr", h("th", "#"), h("th", "Item"), h("th.num", "Likes"), h("th.num.hide", "Views"), h("th.num.hide", "Comments"))), rows)))];
+  return [h("div.card", filters, h("div.scroll", h("table.items", h("thead", h("tr", h("th", "#"), h("th", "Item"), h("th.num", "Likes or stars"), h("th.num.hide", "Views"), h("th.num.hide", "Comments"))), rows)))];
 }
 
 function sourcesView(project, run) {
@@ -507,7 +512,7 @@ function sourcesView(project, run) {
         h("span.value", safeUrl(source.value) ? external(source.value, source.value) : source.value));
     })),
     h("p"),
-    h("p.muted.small", `Up to ${s.per_source} items per source and ${s.comments} comments per item, ${s.days ? `from the past ${plural(s.days, "day")}` : "from any time"}.`)),
+    h("p.muted.small", `Up to ${s.per_source} items per source and ${s.comments} comments per item, ${s.days ? `from the past ${plural(s.days, "day")}` : "from any time"}.${s.repos ? ` Also up to ${plural(s.repos, "GitHub repo")} that those items mention.` : ""}`)),
   !run && h("p.muted", "Run the project to collect these and get your reports.")].filter(Boolean);
 }
 

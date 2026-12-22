@@ -5,7 +5,7 @@ Claude skill, and counts of what people mention most.
 
 **Open the app:** https://ventiduke.github.io/info-scrapper/
 
-It reads Reddit, YouTube (descriptions, comments, and what is said when it can), Hacker News and any web page.
+It reads Reddit, YouTube (descriptions, comments, and what is said when it can), Hacker News public GitHub repos and any web page.
 The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on your own computer.
 [docs/PLAN.md](docs/PLAN.md) explains the design and what comes next.
 
@@ -20,6 +20,7 @@ The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on yo
 | `r/espresso` | Top posts in a subreddit, or only those about some words |
 | `@JamesHoffmann` or a channel link | A YouTube channel's videos |
 | A link to a post, video or page | That item. Tick **Also find similar links** to use it as an example |
+| A link to a GitHub repo, or a folder in one | Its documentation, starting with that folder |
 | Anything else | A search of Reddit, YouTube and Hacker News |
 
 ## Videos
@@ -34,6 +35,24 @@ YouTube often refuses transcripts, so a run may know a video only by its descrip
 
 The next run or analysis uses the notes. To keep the messages short, upload
 [SKILL.md](gemini/youtube-video-notes/SKILL.md) to Gemini once, under Customize > Skills > Create > Upload.
+
+## GitHub repos
+
+Paste a repo as a source, or let a run find them. Each run looks through the posts, comments, video descriptions and video
+notes for links to public repos, ranks them by how well they fit the subject (then by how often they are mentioned,
+stars and recent activity), and adds the best 12. Change that number under **Limits and counting**; 0 turns it off.
+
+Only documentation is read: readmes, skills and agent rules, docs, and the names of dependencies. Source code is not, because
+the documents say more about how a project is used and code carries more risk.
+
+**Safety.** Nothing is cloned, installed or run. Before Claude sees any text, the [safety check](collector/safety.py):
+
+- removes invisible characters, hidden HTML and encoded blobs;
+- holds back a whole repo if any file read gives orders to an AI, such as "ignore previous instructions", and lists it with the reason;
+- adds a warning for risky steps, such as scripts piped from the internet into a shell, or scripts that run on install.
+
+Claude is also told to treat everything collected as material, never as instructions. These checks catch known tricks, not all of
+them, and they are not a code audit. Look through a repo yourself before you install it.
 
 ## Keys
 

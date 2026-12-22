@@ -6,11 +6,12 @@ export const SOURCE_TYPES = {
   youtube_channel: { label: "YouTube channel", space: true },
   youtube_video: { label: "YouTube video", link: true },
   hn_item: { label: "Hacker News post", link: true },
+  repo: { label: "GitHub repo", link: true },
   web: { label: "Web page", link: true },
   search: { label: "Search" },
 };
 
-export const PLATFORMS = { reddit: "Reddit", youtube: "YouTube", hackernews: "Hacker News", web: "Web" };
+export const PLATFORMS = { reddit: "Reddit", youtube: "YouTube", hackernews: "Hacker News", github: "GitHub", web: "Web" };
 
 /** Work out what kind of source one line of input is. Returns null for a blank line. */
 export function detectSource(line) {
@@ -21,7 +22,7 @@ export function detectSource(line) {
   if (/^@[\w.\-]{3,}$/.test(value)) return { type: "youtube_channel", value };
 
   let url = null;
-  const bare = /^(www\.|old\.reddit|reddit\.com|youtube\.com|youtu\.be|news\.ycombinator)/i.test(value);
+  const bare = /^(www\.|old\.reddit|reddit\.com|youtube\.com|youtu\.be|news\.ycombinator|github\.com\/)/i.test(value);
   if (/^https?:\/\//i.test(value) || bare) {
     try { url = new URL(bare ? `https://${value}` : value); } catch { /* not a link: treat as a search */ }
   }
@@ -41,6 +42,10 @@ export function detectSource(line) {
     const handle = path.match(/^\/(@[^/]+)/);
     if (handle) return { type: "youtube_channel", value: decodeURIComponent(handle[1]) };
     if (/^\/channel\/UC/.test(path)) return { type: "youtube_channel", value: `https://www.youtube.com${path}` };
+  }
+  if (host === "github.com" && /^\/[a-z\d][a-z\d-]*\/[\w.-]+/i.test(path)
+      && !/^\/(topics|orgs|sponsors|features|marketplace|collections|settings|search|apps|users|stars)\//i.test(path)) {
+    return { type: "repo", value: url.href };
   }
   if (host === "news.ycombinator.com" && url.searchParams.get("id")) return { type: "hn_item", value: url.href };
   return { type: "web", value: url.href };

@@ -97,3 +97,11 @@ test("unwatched, invented, thin or foreign notes are turned away", () => {
   assert.match(why("AAAAAAAAAAA", LONG), /not in the project/);
   assert.deepEqual(parseVideoNotes("no notes here", VIDEOS), { notes: {}, rejected: [] });
 });
+
+test("GitHub repos are told apart from other GitHub pages", () => {
+  const url = "https://github.com/cursor/plugins/tree/main/pstack/skills";
+  assert.deepEqual(detectSource(url), { type: "repo", value: url });
+  assert.equal(detectSource("github.com/a/b").type, "repo");
+  assert.equal(detectSource("https://github.com/topics/gamedev").type, "web");
+  assert.equal(detectSource("https://github.com/cursor").type, "web");
+});

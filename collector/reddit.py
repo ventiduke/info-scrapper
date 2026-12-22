@@ -5,6 +5,7 @@ import os
 import re
 
 from .common import Item, SourceError, iso, make_session
+from .repos import find_links
 
 API = "https://oauth.reddit.com"
 PERIODS = ((1, "day"), (7, "week"), (31, "month"), (366, "year"))
@@ -19,12 +20,19 @@ def post_id(url: str) -> str | None:
     return m.group(1).lower() if m else None
 
 
+def comment_id(url: str) -> str | None:
+    """The comment a link points at, if it points at one."""
+    m = re.search(r"/comments/[a-z0-9]+/[^/?#]+/([a-z0-9]+)", url, re.I)
+    return m.group(1).lower() if m else None
+
+
 class Reddit:
     name = "reddit"
 
     def __init__(self):
         self.http = make_session()
         self.token = None
+        self.chains: dict[str, set[str]] = {}  # item id -> comments that links pointed at
 
     @staticmethod
     def available() -> bool:
@@ -74,23 +82,25 @@ class Reddit:
         return self._listing("/search", limit, "search", q=query, sort="relevance", t=period(days), type="link")
 
     def link(self, url: str) -> Item:
+        if not post_id(url) and "/s/" in url:  # share links redirect to the real post
+            url = self.http.head(url, allow_redirects=True, timeout=30).url
         pid = post_id(url)
-        if not pid and "/s/" in url:  # share links redirect to the real post
-            pid = post_id(self.http.head(url, allow_redirects=True, timeout=30).url)
         if not pid:
             raise SourceError(f"Not a Reddit post link: {url}")
         found = self._listing("/api/info", 1, "link", id=f"t3_{pid}")
         if not found:
             raise SourceError(f"Reddit has no post at {url}")
+        if chain := comment_id(url):
+            self.chains.setdefault(found[0].id, set()).add(chain)
         return found[0]
 
     def hydrate(self, item: Item, comments: int) -> None:
         if not comments:
             return
-        data = self._get(f"/comments/{item.id.split(':')[1]}", limit=comments * 2, depth=2, sort="top")
+        path = f"/comments/{item.id.split(':')[1]}"
         found: list[tuple[int, str]] = []
 
-        def walk(children):
+        def walk(children, found):
             for c in children:
                 d = c.get("data", {})
                 body = d.get("body", "")
@@ -99,8 +109,14 @@ class Reddit:
                 if body not in ("", "[deleted]", "[removed]") and d.get("distinguished") != "moderator":
                     found.append((d.get("score") or 0, body))
                 if d.get("replies"):
-                    walk(d["replies"]["data"]["children"])
+                    walk(d["replies"]["data"]["children"], found)
 
-        walk(data[1]["data"]["children"])
+        # One request brings many comments. Only the top ones are kept, but all are checked for repos.
+        walk(self._get(path, limit=max(200, comments * 2), depth=8, sort="top")[1]["data"]["children"], found)
+        chain: list[tuple[int, str]] = []
+        for comment in sorted(self.chains.get(item.id, ())):  # the conversation you linked to comes first, in order
+            walk(self._get(path, comment=comment, context=8, limit=50, depth=10)[1]["data"]["children"], chain)
         found.sort(key=lambda c: -c[0])
-        item.comments = [body for _, body in found[:comments]]
+        item.links = find_links("\n".join(body for _, body in chain + found))
+        kept = [body for _, body in chain[:comments]]
+        item.comments = list(dict.fromkeys(kept + [body for _, body in found]))[:max(comments, len(kept))]
