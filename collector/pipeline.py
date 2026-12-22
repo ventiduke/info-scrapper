@@ -128,8 +128,19 @@ def hydrate(items: list[Item], readers: dict, comments: int, problems: list[str]
         problems.append(f"{len(failures)} of {len(items)} items could not be read in full. First reason: {failures[0][:200]}")
     missing = readers["youtube"].transcript_failures
     if missing:
-        problems.append(f"YouTube refused {missing} transcripts, so those videos were read from their description and "
-                        "comments only. The Videos tab helps you get notes on the ones that matter.")
+        problems.append(unwatched_problem(missing))
+
+
+def unwatched_problem(count: int) -> str:
+    return (f"YouTube refused {count} transcripts, so those videos were read from their description and "
+            "comments only. The Videos tab helps you get notes on the ones that matter.")
+
+
+def recheck_transcripts(problems: list[str], items: list[Item]) -> list[str]:
+    """Notes saved since the run can answer the warning about refused transcripts."""
+    left = sum(1 for i in items if i.source == "youtube" and not watched(i))
+    kept = [unwatched_problem(left) if p.startswith("YouTube refused") else p for p in problems]
+    return [p for p in kept if left or not p.startswith("YouTube refused")]
 
 
 def add_repos(items: list[Item], project: dict, reader, settings: dict, problems: list[str]) -> list[Item]:
@@ -314,7 +325,7 @@ def refresh(project_id: str) -> dict:
     items = rank(apply_notes(items, read_json(folder / "video-notes.json", {}), YouTube(), problems))
     save_collection(project_id, project, items, first_seen, last.get("started", now_iso()))
     return _finish(project_id, project, items, read_json(folder / "entities.json"), last.get("started", now_iso()),
-                   list(dict.fromkeys(last.get("problems", []) + problems)), last.get("analysis"), last.get("new_items", 0))
+                   list(dict.fromkeys(recheck_transcripts(last.get("problems", []), items) + problems)), last.get("analysis"), last.get("new_items", 0))
 
 
 def finish(project_id: str) -> dict:
@@ -327,7 +338,7 @@ def finish(project_id: str) -> dict:
                if p.stem in claude.REPORTS}
     save_reports(project_id, reports, [i.url for i in items], problems)
     previous = read_json(folder / "run.json", {})
-    kept = [p for p in previous.get("problems", []) if "ANTHROPIC_API_KEY" not in p]
+    kept = [p for p in recheck_transcripts(previous.get("problems", []), items) if "ANTHROPIC_API_KEY" not in p]
     analysis = {"by": "Claude Code", **build_corpus(items)[1], "finished": now_iso()}
     return _finish(project_id, read_json(folder / "project.json"), items, read_json(folder / "entities.json"),
                    previous.get("started", now_iso()), kept + problems, analysis, new=previous.get("new_items", 0))

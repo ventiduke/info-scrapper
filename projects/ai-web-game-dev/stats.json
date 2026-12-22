@@ -1,7 +1,7 @@
 {
  "items": 221,
  "comments": 3100,
- "words": 215175,
+ "words": 235364,
  "by_source": [
   {
    "name": "reddit",
@@ -191,247 +191,247 @@
  },
  "mentions": [
   {
-   "name": "Claude",
-   "category": "",
-   "items": 123,
-   "mentions": 621
+   "name": "Three.js",
+   "category": "Watched",
+   "items": 119,
+   "mentions": 638
   },
   {
-   "name": "three.js",
+   "name": "Blender",
    "category": "Watched",
-   "items": 102,
-   "mentions": 356
+   "items": 83,
+   "mentions": 535
   },
   {
-   "name": "blender",
+   "name": "Tripo",
    "category": "Watched",
-   "items": 80,
-   "mentions": 351
+   "items": 66,
+   "mentions": 392
   },
   {
    "name": "Claude Code",
-   "category": "",
+   "category": "AI agent",
    "items": 58,
-   "mentions": 139
-  },
-  {
-   "name": "tripo",
-   "category": "Watched",
-   "items": 51,
-   "mentions": 259
+   "mentions": 189
   },
   {
    "name": "Unity",
-   "category": "",
-   "items": 49,
-   "mentions": 171
-  },
-  {
-   "name": "Opus",
-   "category": "",
-   "items": 44,
-   "mentions": 85
-  },
-  {
-   "name": "MCP",
-   "category": "",
-   "items": 43,
-   "mentions": 125
+   "category": "engine",
+   "items": 50,
+   "mentions": 181
   },
   {
    "name": "Codex",
-   "category": "",
-   "items": 41,
-   "mentions": 86
+   "category": "AI agent",
+   "items": 42,
+   "mentions": 101
   },
   {
    "name": "Godot",
-   "category": "",
+   "category": "engine",
    "items": 40,
-   "mentions": 249
+   "mentions": 272
   },
   {
-   "name": "API",
-   "category": "",
-   "items": 38,
-   "mentions": 120
+   "name": "Claude Opus",
+   "category": "AI model",
+   "items": 37,
+   "mentions": 66
   },
   {
-   "name": "License",
-   "category": "",
-   "items": 38,
-   "mentions": 76
+   "name": "Meshy",
+   "category": "Watched",
+   "items": 29,
+   "mentions": 70
   },
   {
-   "name": "Opus 5.5",
-   "category": "",
-   "items": 33,
-   "mentions": 47
+   "name": "Unreal Engine",
+   "category": "engine",
+   "items": 29,
+   "mentions": 68
   },
   {
-   "name": "GPU",
-   "category": "",
-   "items": 32,
-   "mentions": 60
-  },
-  {
-   "name": "Python",
-   "category": "",
-   "items": 31,
-   "mentions": 67
-  },
-  {
-   "name": "webgpu",
+   "name": "WebGPU",
    "category": "Watched",
    "items": 29,
    "mentions": 51
   },
   {
-   "name": "MIT",
-   "category": "",
-   "items": 29,
-   "mentions": 47
-  },
-  {
    "name": "ChatGPT",
-   "category": "",
-   "items": 25,
-   "mentions": 47
-  },
-  {
-   "name": "JavaScript",
-   "category": "",
-   "items": 25,
-   "mentions": 41
-  },
-  {
-   "name": "meshy",
-   "category": "Watched",
-   "items": 22,
-   "mentions": 63
-  },
-  {
-   "name": "Astra",
-   "category": "",
-   "items": 21,
-   "mentions": 53
-  },
-  {
-   "name": "LLM",
-   "category": "",
-   "items": 21,
-   "mentions": 31
-  },
-  {
-   "name": "CLI",
-   "category": "",
-   "items": 20,
-   "mentions": 72
-  },
-  {
-   "name": "AAA",
-   "category": "",
-   "items": 17,
-   "mentions": 44
-  },
-  {
-   "name": "Android",
-   "category": "",
-   "items": 15,
-   "mentions": 34
-  },
-  {
-   "name": "RPG",
-   "category": "",
-   "items": 15,
-   "mentions": 27
-  },
-  {
-   "name": "CPU",
-   "category": "",
-   "items": 14,
-   "mentions": 16
-  },
-  {
-   "name": "TypeScript",
-   "category": "",
-   "items": 13,
-   "mentions": 43
-  },
-  {
-   "name": "Blender MCP",
-   "category": "",
-   "items": 13,
-   "mentions": 27
-  },
-  {
-   "name": "mixamo",
-   "category": "Watched",
-   "items": 12,
-   "mentions": 44
-  },
-  {
-   "name": "rapier",
-   "category": "Watched",
-   "items": 12,
-   "mentions": 17
-  },
-  {
-   "name": "ElevenLabs",
-   "category": "",
-   "items": 12,
-   "mentions": 16
-  },
-  {
-   "name": "HUD",
-   "category": "",
-   "items": 11,
-   "mentions": 25
-  },
-  {
-   "name": "Unreal Engine",
-   "category": "",
-   "items": 11,
-   "mentions": 20
-  },
-  {
-   "name": "English",
-   "category": "",
-   "items": 11,
-   "mentions": 12
-  },
-  {
-   "name": "VFX",
-   "category": "",
-   "items": 10,
+   "category": "AI model",
+   "items": 27,
    "mentions": 55
   },
   {
-   "name": "phaser",
+   "name": "Hunyuan 3D",
+   "category": "Watched",
+   "items": 23,
+   "mentions": 55
+  },
+  {
+   "name": "WebGL",
+   "category": "browser technology",
+   "items": 23,
+   "mentions": 32
+  },
+  {
+   "name": "Claude Fable",
+   "category": "AI model",
+   "items": 17,
+   "mentions": 37
+  },
+  {
+   "name": "TypeScript",
+   "category": "language",
+   "items": 14,
+   "mentions": 47
+  },
+  {
+   "name": "Nano Banana",
+   "category": "image model",
+   "items": 14,
+   "mentions": 35
+  },
+  {
+   "name": "Mixamo",
+   "category": "Watched",
+   "items": 13,
+   "mentions": 56
+  },
+  {
+   "name": "Rapier",
+   "category": "Watched",
+   "items": 12,
+   "mentions": 25
+  },
+  {
+   "name": "Aseprite",
+   "category": "2D tool",
+   "items": 12,
+   "mentions": 23
+  },
+  {
+   "name": "ElevenLabs",
+   "category": "audio",
+   "items": 12,
+   "mentions": 16
+  },
+  {
+   "name": "Phaser",
+   "category": "Watched",
+   "items": 11,
+   "mentions": 81
+  },
+  {
+   "name": "PixelLab",
+   "category": "Watched",
+   "items": 11,
+   "mentions": 45
+  },
+  {
+   "name": "Vite",
    "category": "Watched",
    "items": 10,
-   "mentions": 39
+   "mentions": 29
   },
   {
-   "name": "pixellab",
+   "name": "GPT Image",
+   "category": "image model",
+   "items": 10,
+   "mentions": 21
+  },
+  {
+   "name": "Suno",
+   "category": "audio",
+   "items": 10,
+   "mentions": 12
+  },
+  {
+   "name": "Playwright",
    "category": "Watched",
-   "items": 10,
-   "mentions": 28
+   "items": 8,
+   "mentions": 118
   },
   {
-   "name": "LLMs",
-   "category": "",
-   "items": 10,
-   "mentions": 13
+   "name": "AutoSprite",
+   "category": "2D generator",
+   "items": 7,
+   "mentions": 34
   },
   {
-   "name": "URL",
-   "category": "",
-   "items": 10,
-   "mentions": 13
+   "name": "Voltane",
+   "category": "game",
+   "items": 7,
+   "mentions": 34
+  },
+  {
+   "name": "Draco",
+   "category": "compression",
+   "items": 4,
+   "mentions": 23
+  },
+  {
+   "name": "Seedance",
+   "category": "video model",
+   "items": 4,
+   "mentions": 12
+  },
+  {
+   "name": "KTX2",
+   "category": "compression",
+   "items": 4,
+   "mentions": 11
+  },
+  {
+   "name": "glTF Transform",
+   "category": "3D tool",
+   "items": 3,
+   "mentions": 155
+  },
+  {
+   "name": "pixelfx",
+   "category": "2D tool",
+   "items": 3,
+   "mentions": 67
+  },
+  {
+   "name": "SpriteCast",
+   "category": "2D generator",
+   "items": 3,
+   "mentions": 23
+  },
+  {
+   "name": "Meshopt",
+   "category": "compression",
+   "items": 3,
+   "mentions": 15
+  },
+  {
+   "name": "Kenney",
+   "category": "asset library",
+   "items": 2,
+   "mentions": 3
+  },
+  {
+   "name": "Poly Haven",
+   "category": "asset library",
+   "items": 2,
+   "mentions": 3
+  },
+  {
+   "name": "Auto-Rig Pro",
+   "category": "animation",
+   "items": 1,
+   "mentions": 10
+  },
+  {
+   "name": "AccuRIG",
+   "category": "animation",
+   "items": 1,
+   "mentions": 4
   }
  ],
- "mentions_from": "capital letters",
+ "mentions_from": "claude",
  "terms": [
   {
    "term": "game",

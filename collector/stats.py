@@ -99,10 +99,13 @@ def timeline(items: list[Item]) -> dict:
 
 
 def build_stats(items: list[Item], entities: list[dict] | None, watch: list[str]) -> dict:
-    watched = [{"name": w, "category": "Watched"} for w in watch]
-    taken = {w.lower() for w in watch}
     names = entities if entities else guess_names(items)
-    names = watched + [e for e in names if e["name"].lower() not in taken]
+    spellings = {s.lower(): e for e in reversed(names) for s in [*e.get("aliases", []), e["name"]]}
+    watched = {}  # a watched name takes the spelling and aliases Claude found for it, so it is counted once
+    for w in watch:
+        entry = {**spellings.get(w.lower(), {"name": w}), "category": "Watched"}
+        watched.setdefault(entry["name"].lower(), entry)
+    names = [*watched.values(), *(e for e in names if e["name"].lower() not in watched)]
     return {
         "items": len(items),
         "comments": sum(len(i.comments) for i in items),

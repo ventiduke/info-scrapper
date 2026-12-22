@@ -325,3 +325,17 @@ def test_earlier_runs_come_newest_first(monkeypatch, tmp_path):
         common.write_json(tmp_path / "earlier" / run / "p.json", [{"id": run}])
     common.write_json(tmp_path / "earlier" / "11" / "other.json", [{"id": "no"}])
     assert pipeline.earlier_runs("p") == [[{"id": "10"}], [{"id": "9"}]]
+
+
+def test_a_watched_name_is_counted_once_with_the_spellings_claude_found():
+    items = [item(1, text="Hunyuan 3D is cheap"), item(2, text="hunyuan again"), item(3, text="Godot")]
+    found = [{"name": "Hunyuan 3D", "aliases": ["Hunyuan"], "category": "3D generator"}]
+    rows = stats.build_stats(items, found, ["hunyuan", "godot"])["mentions"]
+    assert [(r["name"], r["items"]) for r in rows] == [("Hunyuan 3D", 2), ("godot", 1)]
+
+
+def test_saved_notes_answer_the_warning_about_refused_transcripts():
+    items = [video(1, "A", notes="Seen."), video(2, "B")]
+    old = [pipeline.unwatched_problem(2), "Something else"]
+    assert pipeline.recheck_transcripts(old, items) == [pipeline.unwatched_problem(1), "Something else"]
+    assert pipeline.recheck_transcripts(old, items[:1]) == ["Something else"]

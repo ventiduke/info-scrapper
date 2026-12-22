@@ -35,7 +35,7 @@
   "seconds": null,
   "comments_read": 30,
   "excerpt": "Are you struggling to get your Three.js scenes running smoothly? Performance optimization can be a daunting task, but in this video guide, we'll break it down step-by-step. We'll start with an overview of the key factors that can impact performance, including draw calls, geometry…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -55,7 +55,7 @@
   "seconds": null,
   "comments_read": 30,
   "excerpt": "Every step to build a real city that anyone can walk or fly through in a web browser, with Claude Code, Blender and Three.js, from free maps and data. Here it's Rome: 70,000 buildings, the hills and almost 30,000 trees. Then the same code builds Florence, almost 30,000 buildings,…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -75,7 +75,7 @@
   "seconds": null,
   "comments_read": 30,
   "excerpt": "Learn how to connect Claude to Blender and create 3D models and animations using everyday language. In this step-by-step tutorial, we'll install the Blender connector and MCP add-on, build a colorful 3D cookie shop, add objects, change the lighting and textures, animate the camer…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -175,7 +175,7 @@
   "seconds": null,
   "comments_read": 30,
   "excerpt": "You can now generate hyper-realistic, game-ready 3D creatures with AI in just a few hours. 🔹 Try TripoAI and get 500 free credits: https://studio.tripo3d.ai/home?via=st... In just a few hours, I made this hyper-realistic, fully rigged creature using the newest tools. Here is the…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -215,7 +215,7 @@
   "seconds": null,
   "comments_read": 30,
   "excerpt": "Hunyuan 3D 3.6 is finally here, after more than half a year! 🔹 Get free Unlimited access to image and video models on Higgsfield MCP, plus up to 75% off all subscriptions: https://higgsfield.ai/?fpr=stefan84 📄 Full workflow breakdown, prompts and tools: https://www.patreon.com/St…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -235,7 +235,7 @@
   "seconds": null,
   "comments_read": 30,
   "excerpt": "I tested Tripo's new Agentic Canvas by creating two new characters for my game, taking them from concept art to fully rigged and animated characters working in-game. 🔹 Try TripoAI and get 500 free credits: https://studio.tripo3d.ai/home?via=st... 🔹 My Agentic Canvas workflow from…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -275,7 +275,7 @@
   "seconds": null,
   "comments_read": 26,
   "excerpt": "In this tutorial, we are going to cover how to create a clone of the mobile game Crossy Road with Three.js. The goal of this game is to move a character through an endless path of static and moving obstacles. We have to go around the trees and avoid getting hit by a car or a truc…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -335,7 +335,7 @@
   "seconds": null,
   "comments_read": 10,
   "excerpt": "Download the cheat sheet here: https://three-assets.sgp1.cdn.digital... For this video, I wanted to keep it short and simple, focusing on the most common operations. However, I’d love to hear your thoughts in the comments—would you be interested in a more in-depth video? And woul…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -395,7 +395,7 @@
   "seconds": null,
   "comments_read": 9,
   "excerpt": "-- Affiliate links -- 💻 Learn Frontend (20% off) : https://scrimba.com/frontend-path-c0j... Turn JavaScript games into desktop apps easily (15% off) : https://l0om.itch.io/jslegend (KAPLAY version) Live demo : https://jslegend.itch.io/sonic-ring-run Source code : https://github.c…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -455,7 +455,7 @@
   "seconds": 2160,
   "comments_read": 16,
   "excerpt": "Learn how to bake ambient occlusion, PBR textures from custom Nodes and high to low poly in Blender for your Three.js projects. 🚀 Learn React Three Fiber with the Ultimate Guide to 3D Web Development ✨ https://wawasensei.dev/courses/react-three-fiber/ Demo 🔗 https://baking-advanc…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -515,7 +515,7 @@
   "seconds": null,
   "comments_read": 12,
   "excerpt": "Creating consistent AI sprites was one of the most frustrating parts of building Mirevale. Every time I tried generating a walk cycle, something would change — the character's position, clothing, proportions, lighting or equipment. Getting multiple directions and animations to ac…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -555,7 +555,7 @@
   "seconds": null,
   "comments_read": 11,
   "excerpt": "Tutorial on how to use the tileset tool to generate a tileset and using extend map to generate a house Find out more about the project here www.pixellab.ai 0:00 Introduction 0:30 Tileset explanation 4:00 Generating tileset 4:40 Using reference tiles 7:00 Exporting as Tileset 8:25…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
@@ -581,6 +581,46 @@
  },
  {
   "n": 30,
+  "id": "youtube:e7OuakMC4cA",
+  "source": "youtube",
+  "title": "244 Pixel Art Animations Made with Claude Code | Free VFX Library + AI Skill",
+  "url": "https://www.youtube.com/watch?v=e7OuakMC4cA",
+  "space": "ABV | AI, Technology & Creativity",
+  "created": "",
+  "score": 111,
+  "views": 8230,
+  "comment_count": null,
+  "via": "similar",
+  "similar_to": "https://www.reddit.com/r/ClaudeGameDev/comments/1y9ashi/how_to_make_good_pixel_art_effects_with_claude/",
+  "seconds": 41,
+  "comments_read": 2,
+  "excerpt": "What if you could create hundreds of beautiful pixel art animations without drawing a single sprite? No Photoshop. No Aseprite. No pre-made image assets. Just Claude Code, JavaScript, and a surprisingly effective creative workflow. Meet PixelFX, an open-source collection of 244 c…",
+  "watched": "notes",
+  "importance": 13,
+  "first_seen": "2026-12-22T21:08:50+00:00"
+ },
+ {
+  "n": 31,
+  "id": "youtube:aI6vPW03pig",
+  "source": "youtube",
+  "title": "Creating 3D Game-ready low poly HOUSE & Foliage / Vegetation in Blender & Unity (Part 11)",
+  "url": "https://www.youtube.com/watch?v=aI6vPW03pig",
+  "space": "brainchildpl",
+  "created": "",
+  "score": 86,
+  "views": 4058,
+  "comment_count": null,
+  "via": "similar",
+  "similar_to": "https://www.reddit.com/r/TopologyAI/comments/1y1xp6n/i_built_a_workflow_that_turns_photos_into/",
+  "seconds": 623,
+  "comments_read": 4,
+  "excerpt": "Other Videos: ( http://brainchild.pl/ ) In this video you will learn how to model and texture simple modular game ready assets in Substance Designer, Blender and Substance Painter for any game engine. PBR Texture workflow in Blender to Substance Designer to Unity HDRP. Very Simpl…",
+  "watched": "notes",
+  "importance": 39,
+  "first_seen": "2026-12-22T21:08:50+00:00"
+ },
+ {
+  "n": 32,
   "id": "youtube:vfWnsyWqhT4",
   "source": "youtube",
   "title": "[ Tutorials ] Blender mesh optimization for threejs experiences",
@@ -595,12 +635,12 @@
   "seconds": null,
   "comments_read": 4,
   "excerpt": "In this quick tutorial I show how to optimize a complex model, with 9.3 million triangles and 250MB so that it is only 2.7MB. it is live here: https://era-collection.vercel.app/",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 31,
+  "n": 33,
   "id": "reddit:12qe5jf",
   "source": "reddit",
   "title": "I just released a video guide on three.js optimization techniques! I've been wanting to create threejs tutorials for years, but I always shied away and found excuses not to do it. Since I had very little knowledge of After Effects, it took me many hours to figure it out but I hope it turned out ok!",
@@ -620,7 +660,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 32,
+  "n": 34,
   "id": "reddit:1xry4oc",
   "source": "reddit",
   "title": "Could you recommend the best AI for generating sprites—one that ensures the sprites remain stylistically consistent with each other for a game? Something along the lines of the aesthetic/art style seen in the work of \"Nano Banana.\"",
@@ -640,7 +680,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 33,
+  "n": 35,
   "id": "reddit:1xh4w6k",
   "source": "reddit",
   "title": "For 3D assets, does using a pipeline of tools actually work?",
@@ -660,7 +700,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 34,
+  "n": 36,
   "id": "youtube:3VwOOwgId50",
   "source": "youtube",
   "title": "🎥 Tripo Studio Tutorial | Retopology",
@@ -675,12 +715,12 @@
   "seconds": null,
   "comments_read": 4,
   "excerpt": "Streamline your 3D workflow with Tripo Studio’s Retopology feature! In this tutorial, we’ll walk you through how to generate clean, low-poly meshes optimized for real-time use without the manual work. 🔧 In this video, you’ll learn: ✅ How to apply Smart Low Poly remeshing ✅ How to…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 35,
+  "n": 37,
   "id": "reddit:1vxl85q",
   "source": "reddit",
   "title": "img2threejs 1.5.1: Turning a GLB into editable Three.js code",
@@ -700,7 +740,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 36,
+  "n": 38,
   "id": "reddit:1yh3ka1",
   "source": "reddit",
   "title": "Image-to-3D vs Blender MCP: which is actually better for game assets?",
@@ -720,7 +760,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 37,
+  "n": 39,
   "id": "reddit:142oiug",
   "source": "reddit",
   "title": "Optimization checklist GLTF models in Three.js?",
@@ -740,7 +780,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 38,
+  "n": 40,
   "id": "reddit:1x0yqin",
   "source": "reddit",
   "title": "I made an app that runs three.js games on $100 retro handhelds, here's what the hardware can actually draw",
@@ -760,7 +800,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 39,
+  "n": 41,
   "id": "reddit:1ta2tv6",
   "source": "reddit",
   "title": "Question about 3D asset generation - best tool?",
@@ -780,7 +820,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 40,
+  "n": 42,
   "id": "reddit:1uxfivc",
   "source": "reddit",
   "title": "How to use AI generate a looping walk cycle sprite animation?",
@@ -800,7 +840,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 41,
+  "n": 43,
   "id": "youtube:hZJFFHIXS-w",
   "source": "youtube",
   "title": "Walk Cycle in 2 Minutes + Jump, Attack & Idle - AI Spritesheet Generation Workflow",
@@ -815,12 +855,12 @@
   "seconds": null,
   "comments_read": 4,
   "excerpt": "Sorceress Game Suite ⚡ https://sorceress.games Discord ⚡ / discord Beginners AI Game Dev Course ⚡ https://gamemaker.academy/courses/ai-... Play My Games ⚡ https://magicka.games",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 42,
+  "n": 44,
   "id": "reddit:1wy5plm",
   "source": "reddit",
   "title": "Why is maintaining consistency across frames still so difficult in generated sprite sheets?",
@@ -840,7 +880,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 43,
+  "n": 45,
   "id": "reddit:1xcjzun",
   "source": "reddit",
   "title": "How to optimize dense Tripo AI models without losing quality?",
@@ -860,7 +900,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 44,
+  "n": 46,
   "id": "reddit:1xd2pam",
   "source": "reddit",
   "title": "What are your tips for creating assets via Blender mcp?",
@@ -880,7 +920,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 45,
+  "n": 47,
   "id": "reddit:1yk7ul7",
   "source": "reddit",
   "title": "Coping with mobile performance",
@@ -900,7 +940,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 46,
+  "n": 48,
   "id": "reddit:1xxnnep",
   "source": "reddit",
   "title": "Frame drops on phones in my three.js browser game. Here's what I've tried so far. What would you do next?",
@@ -920,7 +960,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 47,
+  "n": 49,
   "id": "reddit:1x44b9e",
   "source": "reddit",
   "title": "Mobile frame hitching in a very light Three.js game has anyone seen this on Android/WebGL?",
@@ -940,7 +980,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 48,
+  "n": 50,
   "id": "reddit:1yela6a",
   "source": "reddit",
   "title": "I shipped a 3D mobile game built with React + Three.js. Every model is made in code, no GLB files. Here's what I learned getting it smooth on budget phones",
@@ -960,7 +1000,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 49,
+  "n": 51,
   "id": "youtube:x9BXy8PqsBs",
   "source": "youtube",
   "title": "Export a 3D Model from Tripo to Blender | Launchpad Station",
@@ -975,12 +1015,12 @@
   "seconds": null,
   "comments_read": 0,
   "excerpt": "Welcome aboard Tripo Station: Zero to 3D — a step-by-step series for exploring 3D creation with Tripo Studio. In Episode 4, we arrive at Launchpad Station and learn two ways to move a finished 3D model from Tripo Studio into Blender—manual GLB export or a direct transfer with Tri…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 50,
+  "n": 52,
   "id": "reddit:1x351yb",
   "source": "reddit",
   "title": "Workflow: Retopology and texture baking for dense triangulated meshes in 3ds Max",
@@ -1000,7 +1040,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 51,
+  "n": 53,
   "id": "reddit:1ygqqom",
   "source": "reddit",
   "title": "I got tired of AI sprite sheets breaking character consistency between frames, so I built a Claude / Antigravity → 3D → Pixel Art pipeline",
@@ -1020,7 +1060,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 52,
+  "n": 54,
   "id": "reddit:1q38fx1",
   "source": "reddit",
   "title": "Using Claude Code/Codex to build Phaser games as a learning project or something else? Good idea?",
@@ -1040,7 +1080,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 53,
+  "n": 55,
   "id": "reddit:1x97ipo",
   "source": "reddit",
   "title": "AI-built Three.js scenes often look great on desktop and crawl on phones. My mobile checklist before I call one done",
@@ -1060,7 +1100,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 54,
+  "n": 56,
   "id": "reddit:1xvq8rk",
   "source": "reddit",
   "title": "I shipped a 3v3 tactical shooter to iPhone and Android with three.js r187: WebGPU + TSL inside React Native",
@@ -1080,7 +1120,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 55,
+  "n": 57,
   "id": "youtube:PJGjP-aeCOo",
   "source": "youtube",
   "title": "How to Make a Sprite Walk Cycle with AI | Makko Tutorial",
@@ -1095,12 +1135,12 @@
   "seconds": null,
   "comments_read": 1,
   "excerpt": "Make an AI sprite walk cycle in Makko—from character references to a looping sprite sheet, then test it with held movement, idle and obstacles. Try Makko: https://go.makko.ai/Vl-walk-cycle In this tutorial, Tony shows how to organize character art in Collections, create a referen…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 56,
+  "n": 58,
   "id": "youtube:oYoi67-O1B8",
   "source": "youtube",
   "title": "Claude Code Built My 3D Game: Full Three.js Tutorial",
@@ -1115,12 +1155,12 @@
   "seconds": null,
   "comments_read": 0,
   "excerpt": "I built \"Out of Bounds\", a voxel smash racer, from an empty folder with Claude Code, Three.js, Rapier physics and custom GLSL shaders. Every building shatters into hundreds of cubes, and every cube flies into your ball. It still runs at 60 FPS because the explosions are calculate…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 57,
+  "n": 59,
   "id": "reddit:1sto0d8",
   "source": "reddit",
   "title": "Question about rig and animation",
@@ -1140,7 +1180,27 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 58,
+  "n": 60,
+  "id": "youtube:gjrvp1kwj1I",
+  "source": "youtube",
+  "title": "How to Make Pixel Art Effects with Claude Code (pixelfx)",
+  "url": "https://www.youtube.com/watch?v=gjrvp1kwj1I",
+  "space": "Skill Liner",
+  "created": "",
+  "score": 7,
+  "views": 1677,
+  "comment_count": null,
+  "via": "similar",
+  "similar_to": "https://www.reddit.com/r/ClaudeGameDev/comments/1y9ashi/how_to_make_good_pixel_art_effects_with_claude/",
+  "seconds": 314,
+  "comments_read": 0,
+  "excerpt": "How to make pixel art effects with Claude Code and pixelfx, a free skill (MIT). I typed one sentence and Claude made a meteor strike game effect from scratch, then an ice version and Godot sprite sheets. pixelfx: https://github.com/patch-gg/pixelfx COMMANDS (copy these) 1) Get th…",
+  "watched": "notes",
+  "importance": 34,
+  "first_seen": "2026-12-22T21:08:50+00:00"
+ },
+ {
+  "n": 61,
   "id": "youtube:i-2NlEHaGjI",
   "source": "youtube",
   "title": "Your First 3D Game Assets with Claude and Blender",
@@ -1155,12 +1215,12 @@
   "seconds": null,
   "comments_read": 3,
   "excerpt": "Three simple 3D assets for a game, built with Blender and an AI agent, then checked by numbers instead of by trust. This is the whole assignment in one film: learn Blender's window first, write the brief before you build, connect Claude to Blender, build a crate, a lantern, and a…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 59,
+  "n": 62,
   "id": "youtube:g-cu5h0UH6M",
   "source": "youtube",
   "title": "How to retarget auto-rig pro rig to a MIXAMO animation",
@@ -1175,12 +1235,12 @@
   "seconds": null,
   "comments_read": 1,
   "excerpt": "3D MODEL DOWNLOAD https://superhivemarket.com/creator/p... You can download the remap preset files here: https://drive.google.com/file/d/1_Csc...",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 60,
+  "n": 63,
   "id": "youtube:fVYXAHkuVQ4",
   "source": "youtube",
   "title": "How to Make an AI Sprite Walk Cycle Without Flicker in Godot",
@@ -1195,12 +1255,12 @@
   "seconds": null,
   "comments_read": 0,
   "excerpt": "AI-generated sprite sheets can look amazing until you start animating them. Changing colors, inconsistent shapes, jumping limbs, and flickering details can quickly ruin a walk cycle. In this tutorial, I'll use Codex and Python to transform eight AI-generated Dragon Knight poses i…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 61,
+  "n": 64,
   "id": "reddit:1q38gm2",
   "source": "reddit",
   "title": "Using Claude Code/Codex to build Phaser games as a learning project or something else? Good idea?",
@@ -1220,7 +1280,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 62,
+  "n": 65,
   "id": "youtube:SRJIccNbnh0",
   "source": "youtube",
   "title": "Make a game with 79 AI agent skills: full tutorial (Claude Code + Phaser, open source)",
@@ -1235,12 +1295,12 @@
   "seconds": null,
   "comments_read": 1,
   "excerpt": "🎮 Step-by-step: from the awesome-gamedev-agent-skills repo to a playable pixel-art platformer, made by Claude Code following the skills. Everything was really run on my PC. ✨ 79 game-dev skills for AI agents + a router that detects your engine and loads only the 2–3 skills you ne…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 63,
+  "n": 66,
   "id": "reddit:1wwb3cn",
   "source": "reddit",
   "title": "Extending a Phaser zombie game with Claude Code without creating a second combat system",
@@ -1260,7 +1320,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 64,
+  "n": 67,
   "id": "reddit:1swtpx0",
   "source": "reddit",
   "title": "My experience using Blender MCP and Claude Code as a beginner - YouTube",
@@ -1280,7 +1340,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 65,
+  "n": 68,
   "id": "youtube:urtH2VynIfA",
   "source": "youtube",
   "title": "How I Built a 3D Game With AI (Claude Code + Three.js)",
@@ -1295,12 +1355,12 @@
   "seconds": null,
   "comments_read": 0,
   "excerpt": "Chapters: 0:00 The 3D game I built with AI 0:42 The steps I followed 0:50 Step 1: Three.js (no game engine) 1:20 Step 2: The prompt I gave the AI 2:14 Building in phases 2:31 Checking the browser console after each phase 3:03 Using Opus 5.5 Extra 3:29 Saving versions with GitHub…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 66,
+  "n": 69,
   "id": "youtube:NGMXRNxV9Yo",
   "source": "youtube",
   "title": "Three.js 10,000 cubes at 9 FPS? 10,000 draw calls to 1 #shorts",
@@ -1315,12 +1375,12 @@
   "seconds": null,
   "comments_read": 1,
   "excerpt": "Your Three.js scene has thousands of small objects and crawls? Count your draw calls first: console.log(renderer.info.render.calls); Every Mesh is its own draw call. 10,000 buildings = 10,000 calls per frame, and the CPU overhead of issuing them is usually what kills the frame ra…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 67,
+  "n": 70,
   "id": "github:majidmanzarpour/threejs-game-skills",
   "source": "github",
   "title": "majidmanzarpour/threejs-game-skills",
@@ -1340,7 +1400,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 68,
+  "n": 71,
   "id": "github:majidmanzarpour/threejs-procedural-dungeon",
   "source": "github",
   "title": "majidmanzarpour/threejs-procedural-dungeon",
@@ -1360,7 +1420,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 69,
+  "n": 72,
   "id": "github:achimala/dream-loop",
   "source": "github",
   "title": "achimala/dream-loop",
@@ -1380,7 +1440,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 70,
+  "n": 73,
   "id": "github:starknightt/world-taste",
   "source": "github",
   "title": "StarKnightt/world-taste",
@@ -1400,7 +1460,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 71,
+  "n": 74,
   "id": "github:patch-gg/pixelfx",
   "source": "github",
   "title": "patch-gg/pixelfx",
@@ -1423,7 +1483,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 72,
+  "n": 75,
   "id": "github:hugo-dz/spritefusion-sprite-normals",
   "source": "github",
   "title": "Hugo-Dz/spritefusion-sprite-normals",
@@ -1443,7 +1503,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 73,
+  "n": 76,
   "id": "youtube:dzDgLvjT3zY",
   "source": "youtube",
   "title": "Claude Code + Tripo Built This Entire 3D Game (No Blender)",
@@ -1458,12 +1518,12 @@
   "seconds": null,
   "comments_read": 3,
   "excerpt": "I made a full 3D arena game without a 3D artist, without Blender, and without writing a single line of code myself. Claude Code used Tripo CLI to create the concept art, 3D models, rigging and animations, then built the game in the browser with Three.js. 🎁 Click my exclusive link…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 74,
+  "n": 77,
   "id": "web:https://gltf-transform.dev/cli",
   "source": "web",
   "title": "glTF Transform",
@@ -1483,7 +1543,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 75,
+  "n": 78,
   "id": "github:donmccurdy/gltf-transform",
   "source": "github",
   "title": "donmccurdy/glTF-Transform",
@@ -1503,7 +1563,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 76,
+  "n": 79,
   "id": "web:https://threejs.org/manual/pages/load-gltf.html",
   "source": "web",
   "title": "Loading a .GLTF File",
@@ -1523,7 +1583,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 77,
+  "n": 80,
   "id": "web:https://www.tripo3d.ai/product-doc/getting-started/pricing-credits",
   "source": "web",
   "title": "Pricing & Credits",
@@ -1543,7 +1603,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 78,
+  "n": 81,
   "id": "web:https://www.pixellab.ai/mcp",
   "source": "web",
   "title": "Vibe CodingVibe Coding AI Toolkit",
@@ -1563,7 +1623,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 79,
+  "n": 82,
   "id": "web:https://community.openai.com/t/developing-sprite-sheets-with-gpt-image-2/1379831",
   "source": "web",
   "title": "Developing sprite sheets with gpt-image-2",
@@ -1583,7 +1643,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 80,
+  "n": 83,
   "id": "web:https://dev.to/alanwest/how-to-stop-getting-garbage-sprite-sheets-from-ai-image-generators-3pli",
   "source": "web",
   "title": "How to Stop Getting Garbage Sprite Sheets from AI Image Generators",
@@ -1603,7 +1663,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 81,
+  "n": 84,
   "id": "web:https://dev.to/kenjidev9662/practical-workflow-for-ai-pixel-art-gemini-2d-animation-experiment-21le",
   "source": "web",
   "title": "Practical Workflow for AI Pixel Art: Gemini 2D Animation Experiment",
@@ -1623,7 +1683,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 82,
+  "n": 85,
   "id": "github:blendi-remade/sprite-sheet-creator",
   "source": "github",
   "title": "blendi-remade/sprite-sheet-creator",
@@ -1643,7 +1703,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 83,
+  "n": 86,
   "id": "github:gamedev-skills/awesome-gamedev-agent-skills",
   "source": "github",
   "title": "gamedev-skills/awesome-gamedev-agent-skills",
@@ -1663,7 +1723,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 84,
+  "n": 87,
   "id": "youtube:dP8yHfIQHSE",
   "source": "youtube",
   "title": "Turn your drawing into a playable game: reference-to-game tutorial (Claude Code + Three.js)",
@@ -1678,12 +1738,12 @@
   "seconds": null,
   "comments_read": 0,
   "excerpt": "🎮 Step by step: from a koi pond I drew myself to a playable Three.js game that keeps its colors and line work, built by Claude Code with the reference-to-game skill. Everything was really run on my PC. ✨ Install (plugin or npx) → self-drawn reference → init + inspect → palette by…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 85,
+  "n": 88,
   "id": "reddit:1wqbiru",
   "source": "reddit",
   "title": "I made a game using Claude (whole game) Sonnet 5 & Opus 5.5",
@@ -1703,7 +1763,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 86,
+  "n": 89,
   "id": "youtube:Blu9ZDyThY4",
   "source": "youtube",
   "title": "How to Make AI Games with Claude + Three.js (Beginner Tutorial)",
@@ -1718,12 +1778,12 @@
   "seconds": null,
   "comments_read": 0,
   "excerpt": "Claude AI Game Tutorial: Build a 3D Browser Game with Three.js and OpenArt Try OpenArt: https://openart.ai/home?utm_source=yo... Hey guys :)) Today we're making a Claude AI games: The Last Delivery, a cozy 3D browser game where a robot courier races to deliver three mysterious pa…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 87,
+  "n": 90,
   "id": "youtube:gDRixKiXOI4",
   "source": "youtube",
   "title": "Build a Phaser Game with Claude Code (Free AI Game Art, $0)",
@@ -1738,12 +1798,12 @@
   "seconds": null,
   "comments_read": 1,
   "excerpt": "Build a Phaser game with Claude Code: free AI game art from a local open model, MIDI music in code, and why our tester said it plays itself. ℹ️ Disclosure: made by the Catalora editorial desk, the team behind catalora.ai. ▶️ Play Lambslide free in your browser: https://catalora.a…",
-  "watched": "",
+  "watched": "notes",
   "importance": 95,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 88,
+  "n": 91,
   "id": "web:https://playwright.dev/docs/test-snapshots",
   "source": "web",
   "title": "Visual comparisons",
@@ -1763,7 +1823,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 89,
+  "n": 92,
   "id": "web:https://momentic.ai/resources/the-definitive-guide-to-webgl-and-canvas-test-automation-from-pixels-to-pipelines",
   "source": "web",
   "title": "Visual Regression Testing Tools: 10 Compared for 2026",
@@ -1783,7 +1843,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 90,
+  "n": 93,
   "id": "reddit:1y2i9ry",
   "source": "reddit",
   "title": "I Built a Workflow That Turns Photos Into AAA-Quality Foliage for Unity. Full Guide and Costs.",
@@ -1803,27 +1863,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 91,
-  "id": "youtube:e7OuakMC4cA",
-  "source": "youtube",
-  "title": "244 Pixel Art Animations Made with Claude Code | Free VFX Library + AI Skill",
-  "url": "https://www.youtube.com/watch?v=e7OuakMC4cA",
-  "space": "ABV | AI, Technology & Creativity",
-  "created": "",
-  "score": 111,
-  "views": 8230,
-  "comment_count": null,
-  "via": "similar",
-  "similar_to": "https://www.reddit.com/r/ClaudeGameDev/comments/1y9ashi/how_to_make_good_pixel_art_effects_with_claude/",
-  "seconds": 41,
-  "comments_read": 2,
-  "excerpt": "What if you could create hundreds of beautiful pixel art animations without drawing a single sprite? No Photoshop. No Aseprite. No pre-made image assets. Just Claude Code, JavaScript, and a surprisingly effective creative workflow. Meet PixelFX, an open-source collection of 244 c…",
-  "watched": "",
-  "importance": 13,
-  "first_seen": "2026-12-22T21:08:50+00:00"
- },
- {
-  "n": 92,
+  "n": 94,
   "id": "github:sifuintheshell/effigy",
   "source": "github",
   "title": "SifuInTheShell/Effigy",
@@ -1846,7 +1886,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 93,
+  "n": 95,
   "id": "hackernews:50278088",
   "source": "hackernews",
   "title": "How to make (good) pixel art effects with Claude",
@@ -1866,7 +1906,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 94,
+  "n": 96,
   "id": "reddit:1yk3fqn",
   "source": "reddit",
   "title": "Better than gta 6 water ! THREEJS / webGPU is so amazing !",
@@ -1886,27 +1926,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 95,
-  "id": "youtube:aI6vPW03pig",
-  "source": "youtube",
-  "title": "Creating 3D Game-ready low poly HOUSE & Foliage / Vegetation in Blender & Unity (Part 11)",
-  "url": "https://www.youtube.com/watch?v=aI6vPW03pig",
-  "space": "brainchildpl",
-  "created": "",
-  "score": 86,
-  "views": 4058,
-  "comment_count": null,
-  "via": "similar",
-  "similar_to": "https://www.reddit.com/r/TopologyAI/comments/1y1xp6n/i_built_a_workflow_that_turns_photos_into/",
-  "seconds": 623,
-  "comments_read": 4,
-  "excerpt": "Other Videos: ( http://brainchild.pl/ ) In this video you will learn how to model and texture simple modular game ready assets in Substance Designer, Blender and Substance Painter for any game engine. PBR Texture workflow in Blender to Substance Designer to Unity HDRP. Very Simpl…",
-  "watched": "",
-  "importance": 39,
-  "first_seen": "2026-12-22T21:08:50+00:00"
- },
- {
-  "n": 96,
+  "n": 97,
   "id": "github:sunghwan0112/spritecast",
   "source": "github",
   "title": "Sunghwan0112/spritecast",
@@ -1930,7 +1950,7 @@
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
-  "n": 97,
+  "n": 98,
   "id": "reddit:1tc7ve6",
   "source": "reddit",
   "title": "Built a Three.js multiplayer dogfighting game for VibeJam",
@@ -1947,26 +1967,6 @@
   "excerpt": "Links to: https://v.redd.it/7d06mf914y0h1 I spent April building Null Range for VibeJam: a browser-based sci-fi dogfighting multiplayer prototype built with Three.js. Playable here: [https://nullrange.com](https://nullrange.com) The stack is Three.js/WebGL, Vite, Node, and WebSoc…",
   "watched": "",
   "importance": null,
-  "first_seen": "2026-12-22T21:08:50+00:00"
- },
- {
-  "n": 98,
-  "id": "youtube:gjrvp1kwj1I",
-  "source": "youtube",
-  "title": "How to Make Pixel Art Effects with Claude Code (pixelfx)",
-  "url": "https://www.youtube.com/watch?v=gjrvp1kwj1I",
-  "space": "Skill Liner",
-  "created": "",
-  "score": 7,
-  "views": 1677,
-  "comment_count": null,
-  "via": "similar",
-  "similar_to": "https://www.reddit.com/r/ClaudeGameDev/comments/1y9ashi/how_to_make_good_pixel_art_effects_with_claude/",
-  "seconds": 314,
-  "comments_read": 0,
-  "excerpt": "How to make pixel art effects with Claude Code and pixelfx, a free skill (MIT). I typed one sentence and Claude made a meteor strike game effect from scratch, then an ice version and Godot sprite sheets. pixelfx: https://github.com/patch-gg/pixelfx COMMANDS (copy these) 1) Get th…",
-  "watched": "",
-  "importance": 34,
   "first_seen": "2026-12-22T21:08:50+00:00"
  },
  {
