@@ -217,6 +217,174 @@
   {
    "type": "reddit_post",
    "value": "https://www.reddit.com/r/aigamedev/comments/1uxfivc/how_to_use_ai_generate_a_looping_walk_cycle/"
+  },
+  {
+   "type": "web",
+   "value": "https://www.pixellab.ai/mcp"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=q9z2Vhpz-Z8"
+  },
+  {
+   "type": "web",
+   "value": "https://community.openai.com/t/developing-sprite-sheets-with-gpt-image-2/1379831"
+  },
+  {
+   "type": "web",
+   "value": "https://dev.to/alanwest/how-to-stop-getting-garbage-sprite-sheets-from-ai-image-generators-3pli"
+  },
+  {
+   "type": "web",
+   "value": "https://dev.to/kenjidev9662/practical-workflow-for-ai-pixel-art-gemini-2d-animation-experiment-21le"
+  },
+  {
+   "type": "repo",
+   "value": "https://github.com/blendi-remade/sprite-sheet-creator"
+  },
+  {
+   "type": "repo",
+   "value": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=ErXOEkNMImU"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=oYoi67-O1B8"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=urtH2VynIfA"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=dP8yHfIQHSE"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=SRJIccNbnh0"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1vzo9xa/threejs_claude_code_is_my_new_favourite_way_to/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1wqbiru/i_made_a_game_using_claude_whole_game_sonnet_5/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1vebu74/build_with_threejs_and_claude_code_agentic_loops/"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=Blu9ZDyThY4"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/codex/comments/1q38gm2/using_claude_codecodex_to_build_phaser_games_as_a/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/ClaudeCode/comments/1q38fx1/using_claude_codecodex_to_build_phaser_games_as_a/"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=gDRixKiXOI4"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/ClaudeCoding/comments/1wwb3cn/extending_a_phaser_zombie_game_with_claude_code/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1ta2tv6/question_about_3d_asset_generation_best_tool/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1xh4w6k/for_3d_assets_does_using_a_pipeline_of_tools/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/ClaudeCode/comments/1xd2pam/what_are_your_tips_for_creating_assets_via/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1yh3ka1/imageto3d_vs_blender_mcp_which_is_actually_better/"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=hnpNRoKdneo"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=i-2NlEHaGjI"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/blender/comments/1swtpx0/my_experience_using_blender_mcp_and_claude_code/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/ClaudeCode/comments/1xc130o/i_think_im_most_impressed_by_the_claude_to/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/Tripo_ai/comments/1sto0d8/question_about_rig_and_animation/"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=g-cu5h0UH6M"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=LIIJmVO529E"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=bszsGRtwG0g"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1x97ipo/aibuilt_threejs_scenes_often_look_great_on/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1x0yqin/i_made_an_app_that_runs_threejs_games_on_100/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1xxnnep/frame_drops_on_phones_in_my_threejs_browser_game/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1x44b9e/mobile_frame_hitching_in_a_very_light_threejs/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1yela6a/i_shipped_a_3d_mobile_game_built_with_react/"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/shorts/NGMXRNxV9Yo"
+  },
+  {
+   "type": "youtube_video",
+   "value": "https://www.youtube.com/watch?v=vNr3_hQ3Bws"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1yfw4kv/ama_i_built_a_advanced_3d_timelapse_storytelling/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1yk7ul7/coping_with_mobile_performance/"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/threejs/comments/1xvq8rk/i_shipped_a_3v3_tactical_shooter_to_iphone_and/"
   }
  ],
  "outputs": [
