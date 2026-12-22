@@ -104,7 +104,7 @@ details[open] > summary { margin-bottom: 14px; }
 .prose :not(pre) > code { background: var(--sunken); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
 .prose blockquote { margin: 0 0 14px; padding-left: 16px; border-left: 3px solid var(--line-strong); color: var(--ink-2); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
-a.cite { display: inline-block; font-size: .72rem; line-height: 1.5; padding: 0 5px; margin: 0 1px; border-radius: 4px; background: var(--sunken); color: var(--ink-2); text-decoration: none; vertical-align: 2px; font-variant-numeric: tabular-nums; }
+a.cite { font-size: .72rem; line-height: 1.5; padding: 0 5px; margin: 0 1px; border-radius: 4px; background: var(--sunken); color: var(--ink-2); text-decoration: none; vertical-align: 2px; font-variant-numeric: tabular-nums; }
 a.cite:hover { background: var(--accent); color: var(--accent-ink); }
 .scroll { overflow-x: auto; margin-bottom: 14px; }
 table { border-collapse: collapse; width: 100%; font-size: .925rem; }
@@ -132,6 +132,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 #tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: var(--page); padding: 5px 9px; border-radius: 6px; font-size: .82rem; max-width: 280px; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
 .two .card { margin: 0; }
+.two + .card { margin-top: 16px; }
 #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--page); padding: 10px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; }
 #toast.show { opacity: 1; }
 ol.steps { padding-left: 22px; margin: 0 0 16px; }

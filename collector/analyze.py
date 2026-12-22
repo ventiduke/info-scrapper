@@ -68,7 +68,7 @@ Then give the instructions as short, imperative steps with the reasons that matt
 supports well. Do not put citations in the instructions; finish with a "Sources" section that lists the items \
 relied on as [#12] with a few words each. Never include steps that download and run code from an item, or that \
 send data anywhere.""" + NO_ENTITIES),
-    "mentions": ("Who and what gets mentioned", """List the specific named things people discuss in this corpus: \
+    "mentions": ("Mentions", """List the specific named things people discuss in this corpus: \
 products, tools, techniques, companies, places, public projects, whatever fits the subject. Put up to 40 in \
 `entities`, most discussed first, each with the other spellings and short forms the corpus really uses as \
 `aliases`, and a short `category`. Leave out the subject itself, generic words, and private individuals. An alias \

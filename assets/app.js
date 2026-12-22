@@ -231,6 +231,8 @@ async function projectPage(id, tab) {
     h("nav.tabs", tabs.map(([key, label]) => h("a", { href: `#/p/${id}/${key}`, "aria-current": key === current ? "page" : null }, label))),
     body,
   );
+  const active = view.querySelector(".tabs [aria-current]");
+  active.parentElement.scrollLeft = active.offsetLeft - active.parentElement.offsetLeft - 40;
   if (gh.connected()) follow(id, status, runButton);
 
   if (current === "stats") body.replaceChildren(...statsView(await gh.readJson(`projects/${id}/stats.json`)));
@@ -364,8 +366,9 @@ function statsView(stats) {
     h("div.two",
       h("div.card", h("h2", "Where items came from"), bars(spaces, (r) => `${r.name}: ${plural(r.items, "item")}`)),
       h("div.card", h("h2", "Common words"), h("p.muted.small", "Number of items that use each one."), bars(stats.terms.slice(0, 15).map((t) => ({ name: t.term, items: t.items })), (r) => `“${r.name}” is used in ${plural(r.items, "item")}`)),
-      timelineCard(stats.timeline)),
-  ];
+    ),
+    timelineCard(stats.timeline),
+  ].filter(Boolean);
 }
 
 // --- items and sources ---
