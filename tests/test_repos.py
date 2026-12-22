@@ -194,3 +194,13 @@ def test_a_comment_link_brings_its_conversation_and_every_repo():
     reader.hydrate(post, 3)
     assert post.comments[:2] == ["parent", "see https://github.com/cursor/plugins"] and len(post.comments) == 3
     assert post.links == ["https://github.com/cursor/plugins", "https://github.com/deep/repo"]
+
+
+def test_long_items_are_shortened_so_more_fit(monkeypatch):
+    monkeypatch.setattr(pipeline, "CORPUS_CHARS", 60_000)
+    items = [Item(f"reddit:{n}", "reddit", "T", "u", text="a" * 1000, comments=["b" * 20_000]) for n in range(12)]
+    items[0].notes = "n" * 4000
+    corpus, coverage = pipeline.build_corpus(items)
+    assert coverage["items_read"] >= 6 and coverage["items_read"] + coverage["items_left_out"] == 12 and len(corpus) <= 61_000
+    assert "n" * 4000 in corpus and "a" * 1000 in corpus
+    assert "b" * 20_000 in pipeline.build_corpus(items[:2])[0]  # nothing is cut while there is room

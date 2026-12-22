@@ -27,7 +27,7 @@ NOT_OWNERS = frozenset("""about apps account blog collections contact customer-s
 
 MAX_FILE_BYTES = 100_000
 LINKED = {"files": 60, "chars": 48_000, "per_file": 8_000}   # a repo you chose
-FOUND = {"files": 20, "chars": 12_000, "per_file": 5_000}    # a repo somebody mentioned
+FOUND = {"files": 20, "chars": 8_000, "per_file": 4_000}    # a repo somebody mentioned
 CANDIDATES = 90          # how many mentioned repos to look up; fewer without a token, which allows 60 requests an hour
 CANDIDATES_NO_TOKEN = 25
 

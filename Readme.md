@@ -5,7 +5,7 @@ Claude skill, and counts of what people mention most.
 
 **Open the app:** https://ventiduke.github.io/info-scrapper/
 
-It reads Reddit, YouTube (descriptions, comments, and what is said when it can), Hacker News public GitHub repos and any web page.
+It reads Reddit, YouTube (descriptions, comments, and what is said when it can), Hacker News, public GitHub repos and any web page.
 The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on your own computer.
 [docs/PLAN.md](docs/PLAN.md) explains the design and what comes next.
 

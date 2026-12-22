@@ -83,7 +83,7 @@ def test_citations_are_linked_and_checked():
 
 def test_corpus_reports_what_it_left_out(monkeypatch):
     monkeypatch.setattr(pipeline, "CORPUS_CHARS", 1500)
-    monkeypatch.setattr(pipeline, "ITEM_CHARS", 1000)
+    monkeypatch.setattr(pipeline, "ITEM_CAPS", (1000,))
     text, coverage = pipeline.build_corpus([item(1, text="a" * 5000), item(2, text="b" * 900), item(3, text="c")])
     assert coverage == {"items_read": 2, "items_left_out": 1, "items_shortened": 1}
     assert "=== #1 " in text and "=== #2 " not in text and "=== #3 " in text
