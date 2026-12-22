@@ -23,6 +23,9 @@ The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on yo
 | A link to a GitHub repo, or a folder in one | Its documentation, starting with that folder |
 | Anything else | A search of Reddit, YouTube and Hacker News |
 
+A project can also have a `projects/<id>/start.md`: notes and a list of things to research, written before its first run.
+The app shows it in a **Start here** tab.
+
 ## Videos
 
 YouTube often refuses transcripts, so a run may know a video only by its description and comments. The
