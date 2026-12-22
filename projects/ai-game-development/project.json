@@ -54,6 +54,14 @@
   {
    "type": "subreddit",
    "value": "r/aigamedev"
+  },
+  {
+   "type": "reddit_post",
+   "value": "https://www.reddit.com/r/aigamedev/comments/1ykz3uz/we_have_spells_now/"
+  },
+  {
+   "type": "repo",
+   "value": "https://github.com/cursor/plugins/tree/main/pstack/skills"
   }
  ],
  "outputs": [
@@ -76,7 +84,8 @@
   "days": 365,
   "per_source": 30,
   "similar_per_link": 5,
-  "comments": 20
+  "comments": 20,
+  "repos": 12
  },
  "created": "2026-12-22T16:40:04.775Z"
 }
