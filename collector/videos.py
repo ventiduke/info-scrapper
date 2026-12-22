@@ -50,6 +50,32 @@ def importance(items: list[Item], project: dict) -> dict[str, int]:
     return scores
 
 
+def carry_over(items: list[Item], earlier: list[list[dict]]) -> int:
+    """Fill what YouTube refused this time with what earlier runs read, newest run first.
+    Returns the number of videos that got something back."""
+    gained = set()
+    for run in earlier:
+        known = {i["id"]: i for i in run}
+        for item in items:
+            old = known.get(item.id)
+            if item.source != "youtube" or not old:
+                continue
+            spoken = old["text"].partition(TRANSCRIPT)[2]
+            if not item.text and old["text"]:
+                item.text = old["text"]
+                gained.add(item.id)
+            elif spoken and TRANSCRIPT not in item.text:
+                item.text = f"{item.text}\n\n{TRANSCRIPT}{spoken}"
+                gained.add(item.id)
+            if not item.comments and old["comments"]:
+                item.comments = old["comments"]
+                gained.add(item.id)
+            for field in ("created", "score", "comment_count", "seconds"):
+                if not getattr(item, field):
+                    setattr(item, field, old.get(field) or getattr(item, field))
+    return len(gained)
+
+
 def apply_notes(items: list[Item], notes: dict, youtube, problems: list[str]) -> list[Item]:
     """Attach saved notes, and bring back any noted video that this collection did not find."""
     by_id = {i.id: i for i in items}

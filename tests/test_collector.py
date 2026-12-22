@@ -10,7 +10,7 @@ from collector import analyze, pipeline, stats
 from collector.common import Item, SourceError, project_dir
 from collector.reddit import Reddit, post_id
 from collector.similar import build_query, find_similar
-from collector.videos import apply_notes, importance, watched
+from collector.videos import apply_notes, carry_over, importance, watched
 from collector.youtube import channel_url, video_id
 
 
@@ -289,3 +289,39 @@ def test_refresh_adds_notes_and_keeps_the_rest(monkeypatch, tmp_path):
 def test_video_lengths():
     from collector.youtube import _seconds
     assert [_seconds(d) for d in ("PT1H2M3S", "PT45S", "P1DT1S", "P0D", "")] == [3723, 45, 86401, 0, None]
+
+
+def test_a_refused_video_keeps_what_earlier_runs_read():
+    refused, fresh, post = video(1, "A", text="", seconds=60), video(2, "B", text="New"), item(3, text="", source="reddit")
+    older = [{"id": "youtube:1", "text": "Old\n\nTranscript:\nhello", "comments": ["c"], "created": "2026-01-01T00:00:00+00:00", "score": 4},
+             {"id": "youtube:2", "text": "Stale\n\nTranscript:\nspoken", "comments": []},
+             {"id": "reddit:3", "text": "deleted since", "comments": ["x"]}]
+    assert carry_over([refused, fresh, post], [[{**older[0], "text": "Newer"}], older]) == 2
+    assert refused.text == "Newer\n\nTranscript:\nhello" and refused.comments == ["c"] and refused.seconds == 60
+    assert fresh.text == "New\n\nTranscript:\nspoken" and post.text == "" and post.comments == []
+
+
+def test_keyless_youtube_stops_after_repeated_refusals(monkeypatch):
+    from collector import youtube
+    monkeypatch.delenv("YOUTUBE_API_KEY", raising=False)
+    calls = []
+
+    def refuse(self, *a, **k):
+        calls.append(1)
+        raise youtube.Refused("no")
+    monkeypatch.setattr(youtube.YouTube, "_ytdlp", refuse)
+    reader = youtube.YouTube()
+    for n in range(12):
+        with pytest.raises(SourceError):
+            reader.hydrate(video(n, "x"), 5)
+    assert len(calls) == youtube.MAX_REFUSALS
+
+
+def test_earlier_runs_come_newest_first(monkeypatch, tmp_path):
+    from collector import common
+    monkeypatch.setattr(pipeline, "CORPUS", tmp_path / "corpus")
+    monkeypatch.setattr(pipeline, "EARLIER", tmp_path / "earlier")
+    for run in ("9", "10"):
+        common.write_json(tmp_path / "earlier" / run / "p.json", [{"id": run}])
+    common.write_json(tmp_path / "earlier" / "11" / "other.json", [{"id": "no"}])
+    assert pipeline.earlier_runs("p") == [[{"id": "10"}], [{"id": "9"}]]

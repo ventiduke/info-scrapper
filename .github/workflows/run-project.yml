@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: read
 
 concurrency:
   group: run-${{ inputs.project }}
@@ -33,6 +34,17 @@ jobs:
           python-version: "3.13"
           cache: pip
       - run: pip install -r requirements.txt
+
+      - name: Get the text of earlier runs
+        # Fills the gaps when YouTube refuses to show a video again. Fine to go without.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow run-project.yml --status success --limit 50 --json databaseId,displayTitle \
+            --jq '[.[] | select(.displayTitle == "Run " + env.PROJECT)][:3][].databaseId' |
+          while read -r id; do gh run download "$id" -n corpus -D "earlier/$id" || true; done
+          ls earlier || true
 
       - name: Collect and analyse
         id: collect

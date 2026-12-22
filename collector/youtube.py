@@ -33,6 +33,14 @@ def _number(value) -> int | None:
     return int(value) if value not in (None, "") else None
 
 
+MAX_REFUSALS = 5
+REFUSED = "YouTube blocked this computer's keyless request. A free YOUTUBE_API_KEY avoids this."
+
+
+class Refused(SourceError):
+    """YouTube turned away a request made without a key."""
+
+
 def _seconds(duration: str) -> int | None:
     """YouTube writes lengths as PT1H2M3S."""
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", duration)
@@ -51,6 +59,7 @@ class YouTube:
         self.transcript_failures = 0
         self.transcript_lock = threading.Lock()
         self.blocked = False
+        self.refusals = 0  # keyless refusals in a row
 
     # --- transport ---
 
@@ -75,8 +84,7 @@ class YouTube:
         except yt_dlp.utils.DownloadError as e:
             message = re.sub(r"\x1b\[[0-9;]*m|^ERROR: ", "", str(e))
             if "not a bot" in message or "player response" in message:
-                raise SourceError("YouTube blocked this computer's keyless request. "
-                                  "Add a YOUTUBE_API_KEY, or run the project on your own computer.") from e
+                raise Refused(REFUSED) from e
             raise SourceError(f"YouTube: {message[:200]}") from e
 
     # --- API responses to items ---
@@ -159,9 +167,16 @@ class YouTube:
                 except SourceError:
                     pass  # comments are turned off on this video
         else:
+            if self.refusals >= MAX_REFUSALS:
+                raise Refused(REFUSED)  # asking again only takes time and prolongs the block
             limits = [str(comments), str(comments), "0", "0"]
-            v = self._ytdlp(item.url, getcomments=comments > 0,
-                            extractor_args={"youtube": {"max_comments": limits, "comment_sort": ["top"]}})
+            try:
+                v = self._ytdlp(item.url, getcomments=comments > 0,
+                                extractor_args={"youtube": {"max_comments": limits, "comment_sort": ["top"]}})
+            except Refused:
+                self.refusals += 1
+                raise
+            self.refusals = 0
             item.created = iso(v.get("timestamp")) or item.created
             item.score, item.views = v.get("like_count"), v.get("view_count")
             item.seconds = _number(v.get("duration")) or item.seconds

@@ -16,6 +16,7 @@ from urllib3.util.retry import Retry
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = ROOT / "projects"
 CORPUS = ROOT / "corpus"
+EARLIER = ROOT / "earlier"  # full text of earlier runs, downloaded by the workflow
 USER_AGENT = "info-scrapper/0.1 (personal research tool)"
 EXCERPT_CHARS = 280
 

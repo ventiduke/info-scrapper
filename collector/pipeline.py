@@ -2,17 +2,18 @@
 from __future__ import annotations
 
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 
 from . import analyze as claude
-from .common import (CORPUS, PROJECTS, Item, SourceError, age_days, now_iso, project_dir, read_json,
+from .common import (EARLIER, CORPUS, PROJECTS, Item, SourceError, age_days, now_iso, project_dir, read_json,
                      write_json, write_text)
 from .hackernews import HackerNews
 from .reddit import Reddit
 from .similar import find_similar
 from .stats import build_stats
-from .videos import apply_notes, importance, watched
+from .videos import apply_notes, carry_over, importance, watched
 from .web import Web
 from .youtube import YouTube
 
@@ -91,6 +92,13 @@ def gather(project: dict, readers: dict, problems: list[str]) -> list[Item]:
     return list(unique.values())
 
 
+def earlier_runs(project_id: str) -> list[list[dict]]:
+    """The full items of earlier runs: this computer's own, then those the workflow downloads, newest first."""
+    downloaded = sorted((p for p in EARLIER.glob(f"*/{project_id}.json") if p.parent.name.isdigit()),
+                        key=lambda p: -int(p.parent.name))
+    return [run for p in [CORPUS / f"{project_id}.json", *downloaded] if (run := read_json(p))]
+
+
 def hydrate(items: list[Item], readers: dict, comments: int, problems: list[str]) -> None:
     """Fetch comments, transcripts and full details."""
     failures: list[str] = []
@@ -102,8 +110,17 @@ def hydrate(items: list[Item], readers: dict, comments: int, problems: list[str]
             failures.append(f"{type(e).__name__ if not isinstance(e, SourceError) else ''} {e}".strip())
 
     print(f"Reading {len(items)} items", flush=True)
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        list(pool.map(one, items))
+    # Each source gets its own workers, so a slow one does not hold up the rest.
+    def source(name: str) -> None:
+        start = time.monotonic()
+        mine = [i for i in items if i.source == name]
+        with ThreadPoolExecutor(max_workers=5) as pool:
+            list(pool.map(one, mine))
+        print(f"  {name}: {len(mine)} items in {time.monotonic() - start:.0f}s", flush=True)
+
+    names = sorted({i.source for i in items})
+    with ThreadPoolExecutor(max_workers=max(1, len(names))) as pool:
+        list(pool.map(source, names))
     if failures:
         problems.append(f"{len(failures)} of {len(items)} items could not be read in full. First reason: {failures[0][:200]}")
     missing = readers["youtube"].transcript_failures
@@ -197,6 +214,8 @@ def run(project_id: str, with_analysis: bool = True) -> dict:
     items = gather(project, readers, problems)
     settings = {**DEFAULTS, **project.get("settings", {})}
     hydrate(items, readers, settings["comments"], problems)
+    if kept := carry_over(items, earlier_runs(project_id)):
+        problems.append(f"{kept} videos use the description, comments or transcript from an earlier run, because YouTube refused them this time.")
     items = apply_notes(items, read_json(folder / "video-notes.json", {}), readers["youtube"], problems)
     items = rank(drop_late_dates(items, settings["days"], problems))
     previous_run = read_json(folder / "run.json", {})
