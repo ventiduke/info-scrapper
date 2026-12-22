@@ -1,0 +1,82 @@
+{
+ "id": "ai-game-development",
+ "name": "AI Game Development",
+ "topic": "What workflows and tools are best for AI game development",
+ "sources": [
+  {
+   "type": "youtube_channel",
+   "value": "@Aarimous"
+  },
+  {
+   "type": "youtube_channel",
+   "value": "@bitemegames"
+  },
+  {
+   "type": "youtube_channel",
+   "value": "@mythmaticgames"
+  },
+  {
+   "type": "youtube_channel",
+   "value": "@JSLegendDev"
+  },
+  {
+   "type": "youtube_channel",
+   "value": "@samyam"
+  },
+  {
+   "type": "youtube_channel",
+   "value": "@CodeMonkeyUnity"
+  },
+  {
+   "type": "youtube_channel",
+   "value": "@stefan_3d_ai"
+  },
+  {
+   "type": "subreddit",
+   "value": "r/claudecode"
+  },
+  {
+   "type": "subreddit",
+   "value": "r/claudegamedev"
+  },
+  {
+   "type": "subreddit",
+   "value": "r/claudeai"
+  },
+  {
+   "type": "subreddit",
+   "value": "r/TopologyAI"
+  },
+  {
+   "type": "subreddit",
+   "value": "r/claudeskills"
+  },
+  {
+   "type": "subreddit",
+   "value": "r/aigamedev"
+  }
+ ],
+ "outputs": [
+  "summary",
+  "guide",
+  "skill",
+  "mentions"
+ ],
+ "questions": "What tools are best\nWhat workflows are best",
+ "watch": [
+  "blender",
+  "unity",
+  "godot",
+  "claude",
+  "javascript",
+  "typescript",
+  "tripo"
+ ],
+ "settings": {
+  "days": 365,
+  "per_source": 30,
+  "similar_per_link": 5,
+  "comments": 20
+ },
+ "created": "2026-12-22T16:40:04.775Z"
+}
