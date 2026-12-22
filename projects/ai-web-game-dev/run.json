@@ -1,0 +1,16 @@
+{
+ "started": "2026-12-22T21:08:50+00:00",
+ "finished": "2026-12-22T21:10:03+00:00",
+ "ok": true,
+ "items": 221,
+ "new_items": 0,
+ "videos": 31,
+ "repos": 21,
+ "problems": [
+  "YouTube refused 31 transcripts, so those videos were read from their description and comments only. The Videos tab helps you get notes on the ones that matter.",
+  "31 items came without a date, so some may be older than 365 days. For YouTube, a YOUTUBE_API_KEY fixes this.",
+  "No ANTHROPIC_API_KEY is set, so Claude did not write reports. You can still have Claude Code do it: see “Analysis” in the README."
+ ],
+ "analysis": null,
+ "reports": []
+}

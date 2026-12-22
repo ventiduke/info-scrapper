@@ -1,0 +1,557 @@
+{
+ "items": 221,
+ "comments": 3100,
+ "words": 215175,
+ "by_source": [
+  {
+   "name": "reddit",
+   "items": 159
+  },
+  {
+   "name": "youtube",
+   "items": 31
+  },
+  {
+   "name": "github",
+   "items": 21
+  },
+  {
+   "name": "web",
+   "items": 9
+  },
+  {
+   "name": "hackernews",
+   "items": 1
+  }
+ ],
+ "by_space": [
+  {
+   "name": "r/aigamedev",
+   "items": 60
+  },
+  {
+   "name": "r/threejs",
+   "items": 34
+  },
+  {
+   "name": "r/ClaudeGameDev",
+   "items": 25
+  },
+  {
+   "name": "r/Tripo_ai",
+   "items": 22
+  },
+  {
+   "name": "r/TopologyAI",
+   "items": 5
+  },
+  {
+   "name": "Stefan 3D AI",
+   "items": 3
+  },
+  {
+   "name": "r/ClaudeCode",
+   "items": 3
+  },
+  {
+   "name": "Valentin's coding book",
+   "items": 2
+  },
+  {
+   "name": "Tripo AI",
+   "items": 2
+  },
+  {
+   "name": "VietHung Art",
+   "items": 2
+  },
+  {
+   "name": "dev.to",
+   "items": 2
+  },
+  {
+   "name": "Jordan Gizmos",
+   "items": 1
+  },
+  {
+   "name": "Kevin Stratvert",
+   "items": 1
+  },
+  {
+   "name": "Hunor Márton Borbély",
+   "items": 1
+  },
+  {
+   "name": "JSLegendDev",
+   "items": 1
+  }
+ ],
+ "timeline": {
+  "unit": "month",
+  "buckets": [
+   {
+    "start": "2025-01-01",
+    "items": 0
+   },
+   {
+    "start": "2025-02-01",
+    "items": 0
+   },
+   {
+    "start": "2025-03-01",
+    "items": 0
+   },
+   {
+    "start": "2025-04-01",
+    "items": 0
+   },
+   {
+    "start": "2025-05-01",
+    "items": 1
+   },
+   {
+    "start": "2025-06-01",
+    "items": 0
+   },
+   {
+    "start": "2025-07-01",
+    "items": 0
+   },
+   {
+    "start": "2025-08-01",
+    "items": 0
+   },
+   {
+    "start": "2025-09-01",
+    "items": 0
+   },
+   {
+    "start": "2025-10-01",
+    "items": 0
+   },
+   {
+    "start": "2025-11-01",
+    "items": 0
+   },
+   {
+    "start": "2025-12-01",
+    "items": 0
+   },
+   {
+    "start": "2026-01-01",
+    "items": 5
+   },
+   {
+    "start": "2026-02-01",
+    "items": 3
+   },
+   {
+    "start": "2026-03-01",
+    "items": 3
+   },
+   {
+    "start": "2026-04-01",
+    "items": 6
+   },
+   {
+    "start": "2026-05-01",
+    "items": 5
+   },
+   {
+    "start": "2026-06-01",
+    "items": 7
+   },
+   {
+    "start": "2026-07-01",
+    "items": 5
+   },
+   {
+    "start": "2026-08-01",
+    "items": 10
+   },
+   {
+    "start": "2026-09-01",
+    "items": 15
+   },
+   {
+    "start": "2026-10-01",
+    "items": 32
+   },
+   {
+    "start": "2026-11-01",
+    "items": 43
+   },
+   {
+    "start": "2026-12-01",
+    "items": 30
+   }
+  ],
+  "older": 4,
+  "undated": 31
+ },
+ "mentions": [
+  {
+   "name": "Claude",
+   "category": "",
+   "items": 123,
+   "mentions": 621
+  },
+  {
+   "name": "three.js",
+   "category": "Watched",
+   "items": 102,
+   "mentions": 356
+  },
+  {
+   "name": "blender",
+   "category": "Watched",
+   "items": 80,
+   "mentions": 351
+  },
+  {
+   "name": "Claude Code",
+   "category": "",
+   "items": 58,
+   "mentions": 139
+  },
+  {
+   "name": "tripo",
+   "category": "Watched",
+   "items": 51,
+   "mentions": 259
+  },
+  {
+   "name": "Unity",
+   "category": "",
+   "items": 49,
+   "mentions": 171
+  },
+  {
+   "name": "Opus",
+   "category": "",
+   "items": 44,
+   "mentions": 85
+  },
+  {
+   "name": "MCP",
+   "category": "",
+   "items": 43,
+   "mentions": 125
+  },
+  {
+   "name": "Codex",
+   "category": "",
+   "items": 41,
+   "mentions": 86
+  },
+  {
+   "name": "Godot",
+   "category": "",
+   "items": 40,
+   "mentions": 249
+  },
+  {
+   "name": "API",
+   "category": "",
+   "items": 38,
+   "mentions": 120
+  },
+  {
+   "name": "License",
+   "category": "",
+   "items": 38,
+   "mentions": 76
+  },
+  {
+   "name": "Opus 5.5",
+   "category": "",
+   "items": 33,
+   "mentions": 47
+  },
+  {
+   "name": "GPU",
+   "category": "",
+   "items": 32,
+   "mentions": 60
+  },
+  {
+   "name": "Python",
+   "category": "",
+   "items": 31,
+   "mentions": 67
+  },
+  {
+   "name": "webgpu",
+   "category": "Watched",
+   "items": 29,
+   "mentions": 51
+  },
+  {
+   "name": "MIT",
+   "category": "",
+   "items": 29,
+   "mentions": 47
+  },
+  {
+   "name": "ChatGPT",
+   "category": "",
+   "items": 25,
+   "mentions": 47
+  },
+  {
+   "name": "JavaScript",
+   "category": "",
+   "items": 25,
+   "mentions": 41
+  },
+  {
+   "name": "meshy",
+   "category": "Watched",
+   "items": 22,
+   "mentions": 63
+  },
+  {
+   "name": "Astra",
+   "category": "",
+   "items": 21,
+   "mentions": 53
+  },
+  {
+   "name": "LLM",
+   "category": "",
+   "items": 21,
+   "mentions": 31
+  },
+  {
+   "name": "CLI",
+   "category": "",
+   "items": 20,
+   "mentions": 72
+  },
+  {
+   "name": "AAA",
+   "category": "",
+   "items": 17,
+   "mentions": 44
+  },
+  {
+   "name": "Android",
+   "category": "",
+   "items": 15,
+   "mentions": 34
+  },
+  {
+   "name": "RPG",
+   "category": "",
+   "items": 15,
+   "mentions": 27
+  },
+  {
+   "name": "CPU",
+   "category": "",
+   "items": 14,
+   "mentions": 16
+  },
+  {
+   "name": "TypeScript",
+   "category": "",
+   "items": 13,
+   "mentions": 43
+  },
+  {
+   "name": "Blender MCP",
+   "category": "",
+   "items": 13,
+   "mentions": 27
+  },
+  {
+   "name": "mixamo",
+   "category": "Watched",
+   "items": 12,
+   "mentions": 44
+  },
+  {
+   "name": "rapier",
+   "category": "Watched",
+   "items": 12,
+   "mentions": 17
+  },
+  {
+   "name": "ElevenLabs",
+   "category": "",
+   "items": 12,
+   "mentions": 16
+  },
+  {
+   "name": "HUD",
+   "category": "",
+   "items": 11,
+   "mentions": 25
+  },
+  {
+   "name": "Unreal Engine",
+   "category": "",
+   "items": 11,
+   "mentions": 20
+  },
+  {
+   "name": "English",
+   "category": "",
+   "items": 11,
+   "mentions": 12
+  },
+  {
+   "name": "VFX",
+   "category": "",
+   "items": 10,
+   "mentions": 55
+  },
+  {
+   "name": "phaser",
+   "category": "Watched",
+   "items": 10,
+   "mentions": 39
+  },
+  {
+   "name": "pixellab",
+   "category": "Watched",
+   "items": 10,
+   "mentions": 28
+  },
+  {
+   "name": "LLMs",
+   "category": "",
+   "items": 10,
+   "mentions": 13
+  },
+  {
+   "name": "URL",
+   "category": "",
+   "items": 10,
+   "mentions": 13
+  }
+ ],
+ "mentions_from": "capital letters",
+ "terms": [
+  {
+   "term": "game",
+   "items": 163
+  },
+  {
+   "term": "ai",
+   "items": 160
+  },
+  {
+   "term": "3d",
+   "items": 132
+  },
+  {
+   "term": "code",
+   "items": 131
+  },
+  {
+   "term": "claude",
+   "items": 123
+  },
+  {
+   "term": "model",
+   "items": 114
+  },
+  {
+   "term": "free",
+   "items": 105
+  },
+  {
+   "term": "built",
+   "items": 103
+  },
+  {
+   "term": "build",
+   "items": 102
+  },
+  {
+   "term": "three.js",
+   "items": 102
+  },
+  {
+   "term": "models",
+   "items": 101
+  },
+  {
+   "term": "run",
+   "items": 100
+  },
+  {
+   "term": "project",
+   "items": 93
+  },
+  {
+   "term": "tools",
+   "items": 93
+  },
+  {
+   "term": "create",
+   "items": 92
+  },
+  {
+   "term": "art",
+   "items": 91
+  },
+  {
+   "term": "workflow",
+   "items": 89
+  },
+  {
+   "term": "animation",
+   "items": 88
+  },
+  {
+   "term": "games",
+   "items": 86
+  },
+  {
+   "term": "generate",
+   "items": 86
+  },
+  {
+   "term": "image",
+   "items": 84
+  },
+  {
+   "term": "assets",
+   "items": 83
+  },
+  {
+   "term": "browser",
+   "items": 83
+  },
+  {
+   "term": "open",
+   "items": 82
+  },
+  {
+   "term": "small",
+   "items": 81
+  },
+  {
+   "term": "blender",
+   "items": 80
+  },
+  {
+   "term": "different",
+   "items": 77
+  },
+  {
+   "term": "building",
+   "items": 76
+  },
+  {
+   "term": "tool",
+   "items": 75
+  },
+  {
+   "term": "add",
+   "items": 73
+  }
+ ]
+}
