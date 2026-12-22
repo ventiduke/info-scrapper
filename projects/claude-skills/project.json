@@ -1,0 +1,14 @@
+{
+ "id": "claude-skills",
+ "name": "Writing good Claude skills",
+ "topic": "How to write Claude skills (SKILL.md) that trigger reliably and are worth having, what people build with them, and what goes wrong",
+ "sources": [
+  {"type": "youtube_video", "value": "https://www.youtube.com/watch?v=mKqDoEfcEC4", "similar": true},
+  {"type": "search", "value": "Claude skills SKILL.md", "where": ["youtube", "hackernews"]}
+ ],
+ "outputs": ["summary", "guide", "skill", "mentions"],
+ "questions": "",
+ "watch": [],
+ "settings": {"days": 365, "per_source": 12, "similar_per_link": 6, "comments": 20},
+ "created": "2026-12-22T00:00:00+00:00"
+}

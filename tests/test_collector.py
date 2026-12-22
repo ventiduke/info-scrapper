@@ -51,7 +51,7 @@ def test_project_id_cannot_leave_the_folder(bad):
 
 
 def test_mentions_are_exact():
-    items = [item(1, text="Cursor is fine. cursor again."), item(2, text="precursor", comments=["VS Code, VSCode"]),
+    items = [item(1, text="Cursor is fine. cursor again. https://cursor.com/cursor"), item(2, text="precursor", comments=["VS Code, VSCode"]),
              item(3, text="Go home. I go. R and r.")]
     rows = {r["name"]: r for r in stats.count_mentions(items, [
         {"name": "Cursor"}, {"name": "VS Code", "aliases": ["VSCode"]}, {"name": "Go"}, {"name": "R"}, {"name": "Zed"}])}

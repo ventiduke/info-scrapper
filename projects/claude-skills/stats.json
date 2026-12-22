@@ -1,0 +1,505 @@
+{
+ "items": 28,
+ "comments": 298,
+ "words": 14859,
+ "by_source": [
+  {
+   "name": "youtube",
+   "items": 16
+  },
+  {
+   "name": "hackernews",
+   "items": 12
+  }
+ ],
+ "by_space": [
+  {
+   "name": "Hacker News",
+   "items": 12
+  },
+  {
+   "name": "Kevin Stratvert",
+   "items": 3
+  },
+  {
+   "name": "Anthropic",
+   "items": 2
+  },
+  {
+   "name": "Claude",
+   "items": 1
+  },
+  {
+   "name": "Duncan Rogoff | Learn Claude Code",
+   "items": 1
+  },
+  {
+   "name": "AI School 101",
+   "items": 1
+  },
+  {
+   "name": "Nate Herk | AI Automation",
+   "items": 1
+  },
+  {
+   "name": "Tristen O'Brien",
+   "items": 1
+  },
+  {
+   "name": "Eliot Prince",
+   "items": 1
+  },
+  {
+   "name": "Futurepedia",
+   "items": 1
+  },
+  {
+   "name": "AI Master",
+   "items": 1
+  },
+  {
+   "name": "Brooke Wright - AI Strategist + Educator",
+   "items": 1
+  },
+  {
+   "name": "Julian Goldie SEO",
+   "items": 1
+  },
+  {
+   "name": "Matthew Esposito | AI",
+   "items": 1
+  }
+ ],
+ "timeline": {
+  "unit": "month",
+  "buckets": [
+   {
+    "start": "2025-10-01",
+    "items": 1
+   },
+   {
+    "start": "2025-11-01",
+    "items": 2
+   },
+   {
+    "start": "2025-12-01",
+    "items": 0
+   },
+   {
+    "start": "2026-01-01",
+    "items": 2
+   },
+   {
+    "start": "2026-02-01",
+    "items": 5
+   },
+   {
+    "start": "2026-03-01",
+    "items": 3
+   },
+   {
+    "start": "2026-04-01",
+    "items": 1
+   },
+   {
+    "start": "2026-05-01",
+    "items": 2
+   },
+   {
+    "start": "2026-06-01",
+    "items": 0
+   },
+   {
+    "start": "2026-07-01",
+    "items": 2
+   },
+   {
+    "start": "2026-08-01",
+    "items": 0
+   },
+   {
+    "start": "2026-09-01",
+    "items": 3
+   },
+   {
+    "start": "2026-10-01",
+    "items": 1
+   },
+   {
+    "start": "2026-11-01",
+    "items": 2
+   },
+   {
+    "start": "2026-12-01",
+    "items": 4
+   }
+  ],
+  "older": 0,
+  "undated": 0
+ },
+ "mentions": [
+  {
+   "name": "Claude Code",
+   "category": "Claude product",
+   "items": 21,
+   "mentions": 51
+  },
+  {
+   "name": "Plugins",
+   "category": "Claude feature",
+   "items": 8,
+   "mentions": 22
+  },
+  {
+   "name": "MCP",
+   "category": "Standard",
+   "items": 5,
+   "mentions": 14
+  },
+  {
+   "name": "Codex",
+   "category": "AI coding tool",
+   "items": 5,
+   "mentions": 9
+  },
+  {
+   "name": "Claude Pro",
+   "category": "Plan",
+   "items": 5,
+   "mentions": 8
+  },
+  {
+   "name": "Opus",
+   "category": "Model",
+   "items": 5,
+   "mentions": 7
+  },
+  {
+   "name": "Notion",
+   "category": "App",
+   "items": 5,
+   "mentions": 5
+  },
+  {
+   "name": "Cowork",
+   "category": "Claude product",
+   "items": 4,
+   "mentions": 10
+  },
+  {
+   "name": "skill-creator",
+   "category": "Skill",
+   "items": 4,
+   "mentions": 7
+  },
+  {
+   "name": "Code execution",
+   "category": "Claude feature",
+   "items": 4,
+   "mentions": 6
+  },
+  {
+   "name": "Claude Desktop",
+   "category": "Claude product",
+   "items": 4,
+   "mentions": 4
+  },
+  {
+   "name": "GitHub Copilot",
+   "category": "AI coding tool",
+   "items": 4,
+   "mentions": 4
+  },
+  {
+   "name": "Gmail",
+   "category": "App",
+   "items": 3,
+   "mentions": 11
+  },
+  {
+   "name": "QuickBooks",
+   "category": "App",
+   "items": 3,
+   "mentions": 11
+  },
+  {
+   "name": "Usage limits",
+   "category": "Complaint",
+   "items": 3,
+   "mentions": 11
+  },
+  {
+   "name": "CLAUDE.md",
+   "category": "File format",
+   "items": 3,
+   "mentions": 9
+  },
+  {
+   "name": "Subagents",
+   "category": "Claude feature",
+   "items": 3,
+   "mentions": 9
+  },
+  {
+   "name": "Connectors",
+   "category": "Claude feature",
+   "items": 3,
+   "mentions": 8
+  },
+  {
+   "name": "VS Code",
+   "category": "Editor",
+   "items": 3,
+   "mentions": 7
+  },
+  {
+   "name": "Cursor",
+   "category": "AI coding tool",
+   "items": 3,
+   "mentions": 4
+  },
+  {
+   "name": "Zapier",
+   "category": "Automation tool",
+   "items": 2,
+   "mentions": 8
+  },
+  {
+   "name": "Skool",
+   "category": "Community platform",
+   "items": 2,
+   "mentions": 4
+  },
+  {
+   "name": "Google Drive",
+   "category": "App",
+   "items": 2,
+   "mentions": 3
+  },
+  {
+   "name": "n8n",
+   "category": "Automation tool",
+   "items": 2,
+   "mentions": 3
+  },
+  {
+   "name": "Cloudy Traff",
+   "category": "Suspected comment advertising",
+   "items": 2,
+   "mentions": 2
+  },
+  {
+   "name": "Fable",
+   "category": "Model",
+   "items": 2,
+   "mentions": 2
+  },
+  {
+   "name": "HubSpot",
+   "category": "App",
+   "items": 2,
+   "mentions": 2
+  },
+  {
+   "name": "Operator Playbook",
+   "category": "Suspected comment advertising",
+   "items": 2,
+   "mentions": 2
+  },
+  {
+   "name": "Shopify",
+   "category": "App",
+   "items": 2,
+   "mentions": 2
+  },
+  {
+   "name": "TeamoRouter",
+   "category": "Suspected comment advertising",
+   "items": 2,
+   "mentions": 2
+  },
+  {
+   "name": "pw-repl",
+   "category": "Developer tool",
+   "items": 1,
+   "mentions": 10
+  },
+  {
+   "name": "AGENTS.md",
+   "category": "File format",
+   "items": 1,
+   "mentions": 6
+  },
+  {
+   "name": "Playwright",
+   "category": "Developer tool",
+   "items": 1,
+   "mentions": 5
+  },
+  {
+   "name": "Lipo",
+   "category": "App",
+   "items": 1,
+   "mentions": 4
+  },
+  {
+   "name": "ZeroRank",
+   "category": "App",
+   "items": 1,
+   "mentions": 4
+  },
+  {
+   "name": "Schematra",
+   "category": "Web framework",
+   "items": 1,
+   "mentions": 3
+  },
+  {
+   "name": "autoresearch",
+   "category": "Technique",
+   "items": 1,
+   "mentions": 2
+  },
+  {
+   "name": "Skales",
+   "category": "AI agent app",
+   "items": 1,
+   "mentions": 2
+  },
+  {
+   "name": "Skillland validator",
+   "category": "Skill checker",
+   "items": 1,
+   "mentions": 2
+  },
+  {
+   "name": "Skillcrossroads",
+   "category": "Skill checker",
+   "items": 1,
+   "mentions": 1
+  }
+ ],
+ "mentions_from": "claude",
+ "terms": [
+  {
+   "term": "claude",
+   "items": 28
+  },
+  {
+   "term": "skills",
+   "items": 25
+  },
+  {
+   "term": "claude code",
+   "items": 21
+  },
+  {
+   "term": "skill",
+   "items": 21
+  },
+  {
+   "term": "free",
+   "items": 17
+  },
+  {
+   "term": "claude skills",
+   "items": 16
+  },
+  {
+   "term": "build",
+   "items": 14
+  },
+  {
+   "term": "create",
+   "items": 13
+  },
+  {
+   "term": "skill.md",
+   "items": 13
+  },
+  {
+   "term": "tools",
+   "items": 13
+  },
+  {
+   "term": "files",
+   "items": 12
+  },
+  {
+   "term": "videos",
+   "items": 12
+  },
+  {
+   "term": "learn",
+   "items": 11
+  },
+  {
+   "term": "run",
+   "items": 11
+  },
+  {
+   "term": "agent",
+   "items": 10
+  },
+  {
+   "term": "context",
+   "items": 10
+  },
+  {
+   "term": "different",
+   "items": 10
+  },
+  {
+   "term": "example",
+   "items": 10
+  },
+  {
+   "term": "guide",
+   "items": 10
+  },
+  {
+   "term": "helpful",
+   "items": 10
+  },
+  {
+   "term": "live",
+   "items": 10
+  },
+  {
+   "term": "project",
+   "items": 10
+  },
+  {
+   "term": "prompt",
+   "items": 10
+  },
+  {
+   "term": "tasks",
+   "items": 10
+  },
+  {
+   "term": "voice",
+   "items": 10
+  },
+  {
+   "term": "beginner",
+   "items": 9
+  },
+  {
+   "term": "building",
+   "items": 9
+  },
+  {
+   "term": "built",
+   "items": 9
+  },
+  {
+   "term": "coding",
+   "items": 9
+  },
+  {
+   "term": "file",
+   "items": 9
+  }
+ ]
+}

@@ -5,14 +5,14 @@ import re
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
-from .common import STOPWORDS, Item, tokens
+from .common import STOPWORDS, URL, Item, tokens
 
 MAX_BUCKETS = 24
 
 
 def count_mentions(items: list[Item], names: list[dict]) -> list[dict]:
     """How many items, and how many times, each name comes up. Aliases count as the same name."""
-    texts = [i.full_text() for i in items]
+    texts = [URL.sub(" ", i.full_text()) for i in items]  # a name inside a link is not a mention
     rows = []
     for entry in names:
         forms = {f.strip() for f in [entry["name"], *entry.get("aliases", [])] if f.strip()}

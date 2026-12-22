@@ -65,7 +65,7 @@ class YouTube:
                 return ydl.extract_info(target, download=False) or {}
         except yt_dlp.utils.DownloadError as e:
             message = re.sub(r"\x1b\[[0-9;]*m|^ERROR: ", "", str(e))
-            if "not a bot" in message:
+            if "not a bot" in message or "player response" in message:
                 raise SourceError("YouTube blocked this computer's keyless request. "
                                   "Add a YOUTUBE_API_KEY, or run the project on your own computer.") from e
             raise SourceError(f"YouTube: {message[:200]}") from e
