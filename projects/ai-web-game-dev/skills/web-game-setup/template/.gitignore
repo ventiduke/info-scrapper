@@ -1,0 +1,6 @@
+node_modules
+dist
+shots
+game.zip
+# Mixamo allows its characters and clips inside a game, not as files for others to download.
+art/mixamo

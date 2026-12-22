@@ -47,10 +47,10 @@ The popular community add-on `mcp-for-blender` [#113](https://github.com/ahujasi
 For repeatable parts, have the agent write a script and run Blender without its window [#61](https://www.youtube.com/watch?v=i-2NlEHaGjI):
 
 ```
-blender -b --factory-startup --python make_part.py --python-exit-code 1
+blender -b --factory-startup --python-exit-code 1 --python make_part.py
 ```
 
-Without the last option, a crashed script still reports success. Ask for these rules:
+Keep `--python-exit-code 1` before `--python`. Without it, or with it at the end, a crashed script still reports success (tested on Blender 5.3.1). Ask for these rules:
 
 - One unit is one metre, with the origin at the centre of the base.
 - Apply rotation and scale, then export with +Y up.
@@ -101,7 +101,7 @@ gltf-transform optimize hero.glb hero-web.glb --compress draco --texture-compres
 
 **9. Load it and look.** Print the scene's parts to the console first, so you know what can be moved separately [#79](https://threejs.org/manual/pages/load-gltf.html). Then test in a small walkable room before it goes in the game [#175](https://www.reddit.com/r/ClaudeGameDev/comments/1vpmcur/we_run_this_exact_chain_for_3d_browser_games/).
 
-**A gap to plan for:** a Draco, Meshopt or KTX2 file needs a matching decoder in Three.js, and no source here shows that set-up. Have the agent read the current Three.js documentation, and keep an uncompressed copy to compare.
+**Decoders:** a Draco, Meshopt or KTX2 file needs a matching decoder in Three.js, and no source here shows that set-up. The [web-3d-assets skill](https://ventiduke.github.io/info-scrapper/#/p/ai-web-game-dev/skills/web-3d-assets) and the starter project now include one. It was tested with all three on Three.js 0.188. Keep an uncompressed copy to compare.
 
 **Check joints up close.** A whole-body picture gives a shoulder about 60 pixels. Ask for each joint from the front and at an angle [#175](https://www.reddit.com/r/ClaudeGameDev/comments/1vpmcur/we_run_this_exact_chain_for_3d_browser_games/).
 

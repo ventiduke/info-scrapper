@@ -34,7 +34,7 @@ Ask before anything that spends credits. State the likely cost, make one test as
 
 - One unit is one metre. Put the origin at the centre of the base. Apply rotation and scale. Export with +Y up.
 - Give each asset a triangle budget, and lower the default detail of round shapes.
-- When running Blender without its window, pass `--python-exit-code 1`. Otherwise a crashed script reports success.
+- When running Blender without its window, pass `--python-exit-code 1` before `--python`. Otherwise a crashed script reports success.
 - Check size, scale, up axis and floor contact by script. Then render the asset and look at it.
 - Save the user's file before changing an open scene.
 

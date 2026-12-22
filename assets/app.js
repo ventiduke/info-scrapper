@@ -208,12 +208,14 @@ async function edit(id) {
 
 // --- one project ---
 
-async function projectPage(id, tab) {
-  const [project, run, plan] = await Promise.all([gh.readJson(`projects/${id}/project.json`), gh.readJson(`projects/${id}/run.json`), gh.readText(`projects/${id}/start.md`)]);
+async function projectPage(id, tab, part) {
+  const [project, run, plan, toolkit] = await Promise.all([gh.readJson(`projects/${id}/project.json`), gh.readJson(`projects/${id}/run.json`), gh.readText(`projects/${id}/start.md`), gh.readJson(`projects/${id}/toolkit.json`)]);
   if (!project) return notFound();
   const reports = run?.reports || [];
   const has = Boolean(run?.items);
-  const tabs = [...reports.map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ...(run.videos ? [["videos", "Videos"]] : []), ["items", "Items"]] : []), ...(plan ? [["start", "Start here"]] : []), ["sources", "Sources"]];
+  // Finished skills replace the draft one, so only they are shown.
+  const kit = [...(toolkit?.guides?.length ? [["setup", "Setup guides"]] : []), ...(toolkit?.skills?.length ? [["skills", "Skills"]] : [])];
+  const tabs = [...kit, ...reports.filter((r) => r.key !== "skill" || !toolkit?.skills?.length).map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ...(run.videos ? [["videos", "Videos"]] : []), ["items", "Items"]] : []), ...(plan ? [["start", "Start here"]] : []), ["sources", "Sources"]];
   const current = tabs.some(([key]) => key === tab) ? tab : tabs[0][0];
   const status = h("span.status.muted.small", run ? `Updated ${when(run.finished)}` : "Not run yet");
   const runButton = h("button.primary", { onclick: (e) => busy(e.target, "Starting…", async () => {
@@ -227,8 +229,8 @@ async function projectPage(id, tab) {
     h("div.head",
       h("div.row.between", h("h1", project.name),
         h("div.row", status, gh.connected() && [h("a.button", { href: `#/p/${id}/edit` }, "Edit"), runButton])),
-      project.topic && h("p.muted", project.topic)),
-    run?.problems?.length ? h("div.notice", h("details", { open: !run.ok }, h("summary", run.ok ? `The last run finished with ${plural(run.problems.length, "note")}` : "The last run did not finish"),
+      !part && project.topic && h("p.muted", project.topic)),
+    !part && run?.problems?.length ? h("div.notice", h("details", { open: !run.ok }, h("summary", run.ok ? `The last run finished with ${plural(run.problems.length, "note")}` : "The last run did not finish"),
       h("ul", run.problems.map((p) => h("li", p))))) : null,
     h("nav.tabs", tabs.map(([key, label]) => h("a", { href: `#/p/${id}/${key}`, "aria-current": key === current ? "page" : null }, label))),
     body,
@@ -243,6 +245,8 @@ async function projectPage(id, tab) {
     const [items, notes] = await Promise.all([gh.readJson(`projects/${id}/items.json`), gh.readJson(`projects/${id}/video-notes.json`)]);
     body.replaceChildren(...videosView(id, project, items, notes || {}));
   } else if (current === "sources") body.replaceChildren(...sourcesView(project, run));
+  else if (current === "setup") body.replaceChildren(...await setupView(id, toolkit.guides, part));
+  else if (current === "skills") body.replaceChildren(...await skillsView(id, toolkit.skills, part));
   else if (current === "start") body.replaceChildren(...reportView(current, plan, run));
   else body.replaceChildren(...reportView(current, await gh.readText(`projects/${id}/reports/${current}.md`), run));
 }
@@ -292,7 +296,7 @@ function reportView(key, text, run) {
     h("div.row.between", h("p.muted.small", key === "skill" ? "A draft written from strangers’ posts. Read it through before you install it."
       : a && `Written by ${a.by === "Claude Code" ? a.by : "Claude"} from ${plural(a.items_read, "item")}${a.items_left_out ? `; ${a.items_left_out} did not fit` : ""}${a.items_shortened ? `; ${a.items_shortened} long ones shortened` : ""}. Numbers link to sources.${a.estimated_cost_usd ? ` About $${a.estimated_cost_usd.toFixed(2)}.` : ""}`),
     h("div.row",
-      h("button.quiet", { onclick: () => navigator.clipboard.writeText(text).then(() => toast("Copied"), () => toast("Your browser did not allow copying")) }, "Copy"),
+      h("button.quiet", { onclick: () => copyText(text) }, "Copy"),
       h("button.quiet", { onclick: () => {
         const link = h("a", { href: URL.createObjectURL(new Blob([text], { type: "text/markdown" })), download: file });
         link.click();
@@ -300,6 +304,103 @@ function reportView(key, text, run) {
       } }, `Download ${file}`))),
     h("article.report", frontmatter && h("div.prose", h("pre", h("code", frontmatter))), article),
   ];
+}
+
+// --- setup guides and skills ---
+
+const GUIDE_TAGS = new Set("H2 H3 P UL OL LI PRE CODE STRONG EM A TABLE THEAD TBODY TR TH TD ASIDE SPAN BR".split(" "));
+
+function copyText(text) {
+  return navigator.clipboard.writeText(text).then(() => toast("Copied"), () => toast("Your browser did not allow copying"));
+}
+
+/** Gives every block of code or prompt text its own Copy button. */
+function addCopyButtons(root) {
+  for (const block of root.querySelectorAll("pre")) {
+    const text = block.textContent;
+    const box = h("div.copybox");
+    block.replaceWith(box);
+    box.append(block, h("button.quiet", { type: "button", onclick: () => copyText(text) }, "Copy"));
+  }
+}
+
+/** The body of a guide's HTML file, with only plain formatting and links let through. */
+function guideBody(html, id) {
+  const body = new DOMParser().parseFromString(html, "text/html").querySelector("main");
+  if (!body) return null;
+  body.querySelector("h1")?.remove(); // shown by the page
+  for (const el of [...body.querySelectorAll("*")]) {
+    if (!GUIDE_TAGS.has(el.tagName)) { el.remove(); continue; }
+    const href = el.getAttribute("href") || "";
+    for (const { name } of [...el.attributes]) if (name !== "class") el.removeAttribute(name);
+    const inside = href.match(/^([a-z0-9-]+)\.html$/);
+    if (inside) el.href = `#/p/${id}/setup/${inside[1]}`;
+    else if (safeUrl(href)) Object.assign(el, { href: safeUrl(href), target: "_blank", rel: "noopener noreferrer" });
+  }
+  return h("div.prose.guide", ...body.childNodes);
+}
+
+const ticksKey = (id, guide) => `ticks:${id}/${guide}`;
+function readTicks(id, guide) {
+  try { return new Set(JSON.parse(localStorage.getItem(ticksKey(id, guide))) || []); } catch { return new Set(); }
+}
+
+async function setupView(id, guides, chosen) {
+  const guide = guides.find((g) => g.id === chosen);
+  if (!guide) {
+    return [h("p.muted", "Do these in order. Your ticks are kept in this browser."),
+      h("ol.projects", guides.map((g, n) => {
+        const done = readTicks(id, g.id).size;
+        return h("li", h("a", { href: `#/p/${id}/setup/${g.id}` }, h("strong", `${n + 1}. ${g.title}`),
+          h("span.facts", `About ${g.minutes} minutes`, done > 0 && [h("br"), `${plural(done, "step")} done`]), h("span.topic", g.about)));
+      }))];
+  }
+  const html = await gh.readText(`projects/${id}/guides/${guide.id}.html`);
+  const body = html && guideBody(html, id);
+  if (!body) return [h("p.muted", "This guide is missing.")];
+  addCopyButtons(body);
+  const steps = [...body.querySelectorAll("ol.tasks > li")];
+  const ticks = readTicks(id, guide.id);
+  const count = h("span.muted.small", { role: "status" });
+  const tell = () => { count.textContent = `${ticks.size} of ${plural(steps.length, "step")} done`; };
+  steps.forEach((step, n) => {
+    const box = h("input", { type: "checkbox", checked: ticks.has(n), "aria-label": `Step ${n + 1} done`, onchange: () => {
+      ticks[box.checked ? "add" : "delete"](n);
+      step.classList.toggle("done", box.checked);
+      localStorage.setItem(ticksKey(id, guide.id), JSON.stringify([...ticks]));
+      tell();
+    } });
+    step.classList.toggle("done", box.checked);
+    step.replaceChildren(box, h("div.what", ...step.childNodes));
+  });
+  tell();
+  return [h("div.row.between", h("a.back", { href: `#/p/${id}/setup` }, "← All setup guides"), count),
+    h("article.report", h("h2.title", guide.title), body)];
+}
+
+async function skillsView(id, skills, chosen) {
+  const folder = `projects/${id}/skills`;
+  const skill = skills.find((s) => s.id === chosen);
+  if (!skill) {
+    const install = h("div", h("pre", `Copy-Item -Recurse -Force "$HOME\\GitHub\\${gh.REPO.split("/")[1]}\\projects\\${id}\\skills\\*" "$HOME\\.claude\\skills"`));
+    addCopyButtons(install);
+    return [h("p.muted", "Claude Code picks the right one from what you ask. They are listed in the order you would use them."),
+      h("ul.projects", skills.map((s) => h("li", h("a", { href: `#/p/${id}/skills/${s.id}` }, h("strong", s.id),
+        h("span.facts", plural(s.files.length, "file")), h("span.topic", s.about))))),
+      h("div.card.after", h("h2", "Install or update them"), h("p", "Run this in PowerShell. It replaces older copies. ",
+        h("a", { href: `#/p/${id}/setup` }, "The first setup guide"), " explains each step."), install)];
+  }
+  const text = await gh.readText(`${folder}/${skill.id}/SKILL.md`);
+  if (text === null) return [h("p.muted", "This skill is missing.")];
+  const { frontmatter, body } = splitFrontmatter(text);
+  const article = h("div.prose");
+  article.innerHTML = renderMarkdown(body); // renderMarkdown escapes everything it is given
+  addCopyButtons(article);
+  const others = skill.files.filter((f) => f !== "SKILL.md");
+  return [h("a.back", { href: `#/p/${id}/skills` }, "← All skills"),
+    h("article.report", h("div.prose", h("pre.wrap", h("code", frontmatter))), article),
+    others.length > 0 && h("div.card.after", h("h2", "Files that come with it"),
+      h("ul", others.map((f) => h("li", external(`https://github.com/${gh.REPO}/blob/${gh.BRANCH}/${folder}/${skill.id}/${f}`, f)))))].filter(Boolean);
 }
 
 // --- stats ---
@@ -565,13 +666,13 @@ function notFound() { show(h("a.back", { href: "#/" }, "← Projects"), h("h1", 
 async function route() {
   document.getElementById("tip")?.remove();
   document.getElementById("connection").textContent = gh.connected() ? "Connected" : "Connect GitHub";
-  const [page, id, tab] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const [page, id, tab, part] = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
   const asked = location.hash;
   try {
     if (!page) await home();
     else if (page === "new") await edit(null);
     else if (page === "settings") settings();
-    else if (page === "p" && /^[a-z0-9-]+$/.test(id || "")) await (tab === "edit" ? edit(id) : projectPage(id, tab));
+    else if (page === "p" && /^[a-z0-9-]+$/.test(id || "")) await (tab === "edit" ? edit(id) : projectPage(id, tab, part));
     else notFound();
   } catch (error) {
     if (location.hash === asked) show(h("h1", "Something went wrong"), h("p", error.message), error.status === 401 && h("a.button", { href: "#/settings" }, "Open settings"));

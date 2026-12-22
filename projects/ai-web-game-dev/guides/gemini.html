@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini pictures</title>
+<link rel="stylesheet" href="../../../assets/app.css">
+</head>
+<body>
+<main class="prose">
+<h1>Gemini pictures</h1>
+<p>Every generated model starts as a picture. A clear picture saves credits later, so take your time here. You type the prompts yourself in the Gemini app; no API is needed.</p>
+
+<h2>1. Get ready</h2>
+<ol class="tasks">
+<li><p>Open <a href="https://gemini.google.com">gemini.google.com</a> and sign in with the account that has your paid plan.</p></li>
+<li><p>Open the sidebar and choose <strong>Images</strong>. You can also type a request that starts with “create an image” in a normal chat.</p></li>
+<li><p>Turn off the visible mark on your pictures: <strong>Settings</strong> (bottom left), then <strong>Media Watermark</strong>. An invisible mark always stays.</p></li>
+</ol>
+
+<h2>2. Make a character reference</h2>
+<ol class="tasks">
+<li><p>Start a new chat for each character. Copy this and replace everything in brackets:</p>
+<pre>A full-body character reference for 3D modelling: [who they are, age, build], wearing [clothes, with materials and hex colours]. Style: [style in a few words].
+Pose: standing upright in a wide A-pose. Arms straight and held 40 degrees away from the body, palms facing the thighs, all fingers spread apart. Feet shoulder-width apart, toes forward. Neutral face, mouth closed.
+View: exactly from the front at chest height, no perspective distortion, the whole body visible from hair to shoes with space all around.
+Background: one flat light grey, no floor, no cast shadow. Soft even lighting with no strong shadows on the body.
+Nothing in the hands. No cape, no loose straps, no floating parts. One character only, no text.
+Aspect ratio 3:4.</pre></li>
+<li><p>Check it before you go on. Every answer should be yes:</p>
+<ul>
+<li>Is there clear background between each arm and the body?</li>
+<li>Can you count separate fingers?</li>
+<li>Are both shoes completely in the picture?</li>
+<li>Is the character facing you squarely?</li>
+</ul></li>
+<li><p>If something is wrong, stay in the chat and change <strong>one</strong> thing:</p>
+<pre>Move both arms further from the body so there is a clear gap at the waist. Change nothing else.</pre></li>
+<li><p>If your Tripo plan accepts several views, ask for them one at a time, once the front is right:</p>
+<pre>Show the same character from exactly behind. Keep the same pose, height, proportions, clothes, colours, lighting and background. Change nothing else.</pre></li>
+</ol>
+
+<h2>3. Make a sheet of props</h2>
+<p>One picture can hold up to nine small props. The skill later splits the model into separate files.</p>
+<pre>A 3D asset reference sheet: 9 separate props for [game or place]: [list them]. Style: [style], palette [hex colours].
+Arrange them in a tidy grid on one plain, flat, neutral grey floor, like items in a showroom. Leave a wide empty gap around every prop. Nothing touches, overlaps, leans or stacks.
+View: raised three-quarter view, all props fully visible. Soft light from directly above, only faint shadows.
+Simple solid shapes, no thin wires, no transparent parts, no text, no labels.
+Aspect ratio 4:3.</pre>
+
+<h2>4. Save it where Claude looks</h2>
+<ol class="tasks">
+<li><p>Point at the picture and choose <strong>Download full size</strong>. Do not take a screenshot.</p></li>
+<li><p>Save it in your game's folder as <code>art\reference\hero.png</code>, with a name that fits.</p></li>
+<li><p>Tell Claude Code it is there. It looks at the picture and says whether it will make a good model.</p></li>
+</ol>
+
+<h2>Keep one style</h2>
+<ul>
+<li>Attach an approved picture to each new request: “Use image 1 for style and colours only.”</li>
+<li>Use the same hex colours every time.</li>
+<li>Gemini has replaced Gems with <strong>Skills</strong> for personal accounts. Under <strong>Customize</strong>, then <strong>Skills</strong>, then <strong>Create</strong>, you can save your style rules and start them with <code>/</code> in a chat.</li>
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>Google gives no fixed number of pictures a day. The paid plan has a higher limit that refreshes every five hours, plus a weekly one.</li>
+<li>Google's terms say it does not claim ownership of what you make. They do not promise that a picture is free of other people's rights, so avoid named characters, brands and living artists' styles.</li>
+</ul>
+<p>Next: <a href="tripo.html">Tripo</a>.</p>
+</main>
+</body>
+</html>

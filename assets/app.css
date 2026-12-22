@@ -142,6 +142,28 @@ textarea + .row, .check + .row { margin-top: 10px; }
 details + details { margin-top: 10px; }
 ol.steps { padding-left: 22px; margin: 0 0 16px; }
 ol.steps li { margin-bottom: 8px; }
+.copybox { position: relative; }
+.copybox pre { padding-right: 76px; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sunken); border-radius: 8px; padding-top: 12px; padding-bottom: 12px; padding-left: 14px; margin: 0 0 12px; }
+.copybox button { position: absolute; top: 5px; right: 5px; font-size: .8125rem; background: var(--surface); border-color: var(--line); }
+pre.wrap { white-space: pre-wrap; }
+.after { margin-top: 16px; }
+ol.projects { list-style: none; }
+h2.title { font-size: 1.5rem; line-height: 1.25; margin: 0 0 14px; }
+.guide h2 { margin-top: 34px; }
+.guide ol.tasks { list-style: none; padding: 0; }
+.guide ol.tasks > li { display: flex; gap: 12px; padding: 12px 0; margin: 0; border-top: 1px solid var(--line); }
+.guide ol.tasks > li > input { width: 20px; height: 20px; margin-top: 2px; }
+.guide .what { flex: 1; min-width: 0; }
+.guide .what > :last-child { margin-bottom: 0; }
+.guide li.done > .what { opacity: .55; }
+.guide table { margin-bottom: 14px; }
+.guide aside { background: var(--sunken); border-left: 3px solid var(--line-strong); padding: 10px 14px; margin: 0 0 16px; border-radius: 0 8px 8px 0; }
+.guide aside.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+.guide ol.flow { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 20px; }
+.guide ol.flow li { position: relative; background: var(--sunken); border-radius: 8px; padding: 8px 14px; margin: 0; }
+.guide ol.flow li:not(:last-child)::after { content: "→"; position: absolute; right: -21px; top: 50%; transform: translateY(-50%); color: var(--ink-2); }
+.guide ol.flow span { display: block; color: var(--ink-2); font-size: .85rem; }
+@media (min-width: 601px) { .tabs { flex-wrap: wrap; } }
 @media (max-width: 600px) {
   main { padding: 20px 14px 60px; }
   .report { padding: 20px 18px; }

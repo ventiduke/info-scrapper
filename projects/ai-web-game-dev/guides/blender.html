@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender with Claude</title>
+<link rel="stylesheet" href="../../../assets/app.css">
+</head>
+<body>
+<main class="prose">
+<h1>Blender with Claude</h1>
+<p>There are two ways for Claude to use Blender. <strong>You only need the first</strong>, and if Blender is installed it already works.</p>
+<table>
+<thead><tr><th></th><th>Scripts</th><th>Live connection</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>Claude runs Blender in the background, with no window</td><td>Claude works in the Blender window you have open</td></tr>
+<tr><td>Good for</td><td>Checking, reducing, rigging files, making props from code</td><td>Changing a scene together while you watch</td></tr>
+<tr><td>Set-up</td><td>None</td><td>An add-on and a connector</td></tr>
+</tbody></table>
+
+<h2>1. Check that scripts work</h2>
+<ol class="tasks">
+<li><p>Install the skills first, from <a href="computer.html">Set up your computer</a>.</p></li>
+<li><p>Ask Claude Code, in your game's folder:</p>
+<pre>Use the web-3d-assets skill. Write a Blender script that makes a wooden crate, 1 m wide, under 500 triangles, with the origin at the centre of its base. Run it, check the file, and show me pictures from every side.</pre></li>
+<li><p>You should get five pictures and a report with no problems. This tests everything except Tripo and Mixamo, and costs no credits.</p></li>
+</ol>
+
+<h2>2. Learn five things in Blender</h2>
+<p>You will want to look at models yourself. This is enough to start:</p>
+<table>
+<thead><tr><th>To do this</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Open a model</td><td><strong>File</strong>, <strong>Import</strong>, <strong>glTF 2.0</strong></td></tr>
+<tr><td>Turn, move and zoom the view</td><td>Middle mouse button, Shift + middle button, wheel</td></tr>
+<tr><td>Zoom to the selected part</td><td>Full stop on the number pad, or <strong>View</strong>, <strong>Frame Selected</strong></td></tr>
+<tr><td>See the colours</td><td>Hold <strong>Z</strong> and choose <strong>Material Preview</strong></td></tr>
+<tr><td>See the triangles, and count them</td><td><strong>Viewport Overlays</strong> at the top right: <strong>Wireframe</strong> and <strong>Statistics</strong></td></tr>
+</tbody></table>
+
+<h2>3. Optional: the live connection</h2>
+<p>Blender's own developers make this one. It needs Blender 5.1 or newer. Leave it until you miss it.</p>
+<aside class="warn"><strong>It lets Claude run any code in Blender, with no safety limits.</strong> Blender's makers say so themselves. Save your file first, work on a copy, and stop the server when you finish.</aside>
+<ol class="tasks">
+<li><p>In the Claude desktop app, open <strong>Customize</strong>, then <strong>Connectors</strong>. Search for <strong>Blender</strong> and add it.</p></li>
+<li><p>In Blender, open <strong>Edit</strong>, <strong>Preferences</strong>, <strong>System</strong>, and turn on <strong>Allow Online Access</strong> under Network.</p></li>
+<li><p>Open <a href="https://www.blender.org/lab/mcp-server/">blender.org/lab/mcp-server</a> next to Blender. Drag its install link into the Blender window. The first time adds the place it comes from. Drag it again to install.</p></li>
+<li><p>In <strong>Preferences</strong>, <strong>Add-ons</strong>, open the MCP entry and start its server.</p></li>
+<li><p>Ask Claude: “In Blender, how many objects are in my scene?” If the answer is right, it works.</p></li>
+</ol>
+<ul>
+<li>Many tutorials show an older community add-on, <code>mcp-for-blender</code>. It is a different project. Do not run both.</li>
+<li>If Windows Smart App Control blocks it, stay with scripts. Turning that protection off is not worth it for this.</li>
+</ul>
+<p>I tested the script route on Blender 5.3.1. I did not set up the live connection; its steps come from Anthropic's tutorial and Blender's pages. Next: <a href="first-character.html">Your first character</a>.</p>
+</main>
+</body>
+</html>

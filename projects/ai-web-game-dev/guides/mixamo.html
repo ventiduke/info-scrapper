@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixamo: skeleton and animations</title>
+<link rel="stylesheet" href="../../../assets/app.css">
+</head>
+<body>
+<main class="prose">
+<h1>Mixamo: skeleton and animations</h1>
+<p>Mixamo is Adobe's free website that puts a skeleton in a character and gives it ready-made animations. You need a file from Claude first: <code>art\mixamo\hero.fbx</code>, made in the <a href="tripo.html">Tripo guide</a>.</p>
+
+<h2>1. Create an account</h2>
+<ol class="tasks">
+<li><p>Open <a href="https://www.mixamo.com">mixamo.com</a> and choose <strong>Sign Up for Free</strong>. A free Adobe account is enough. You do not need Creative Cloud.</p></li>
+</ol>
+
+<h2>2. Add the skeleton</h2>
+<ol class="tasks">
+<li><p>Choose <strong>Upload Character</strong> and drop in <code>hero.fbx</code>. It appears plain grey. That is right: the colours go back on later.</p></li>
+<li><p>If it is not facing you, turn it with the arrows at the bottom left, then choose <strong>Next</strong>.</p></li>
+<li><p>Drag the circles to the <strong>chin, wrists, elbows, knees and groin</strong>. Keep <strong>Use Symmetry</strong> on. Put elbows and knees exactly where the bend should be.</p></li>
+<li><p>For <strong>Skeleton LOD</strong>, keep <strong>Standard Skeleton</strong>. Choose <strong>No Fingers</strong> for small or distant characters.</p></li>
+<li><p>Choose <strong>Next</strong> and wait a minute or two. Watch the shoulders and hips in the preview. If they tear, go <strong>Back</strong> and move the circles.</p></li>
+</ol>
+
+<h2>3. Download the character</h2>
+<ol class="tasks">
+<li><p>Search for <code>idle</code> and pick a calm standing animation.</p></li>
+<li><p>Choose <strong>Download</strong> with these settings, and save it as <code>art\mixamo\hero-idle.fbx</code>:</p>
+<table>
+<thead><tr><th>Setting</th><th>First file</th><th>Every other animation</th></tr></thead>
+<tbody>
+<tr><td>Format</td><td>FBX Binary</td><td>FBX Binary</td></tr>
+<tr><td>Skin</td><td><strong>With Skin</strong></td><td><strong>Without Skin</strong></td></tr>
+<tr><td>Frames per Second</td><td>30</td><td>30</td></tr>
+<tr><td>Keyframe Reduction</td><td>none</td><td>none</td></tr>
+</tbody></table></li>
+</ol>
+
+<h2>4. Download the other animations</h2>
+<ol class="tasks">
+<li><p>Pick a walk, a run and whatever else the game needs. For anything that travels, tick <strong>In Place</strong>, because the game moves the character.</p></li>
+<li><p>Download each one with the settings in the last column. Save them in <code>art\mixamo\clips</code> as <code>walk.fbx</code>, <code>run.fbx</code> and so on. The file names become the animation names in the game.</p></li>
+<li><p>Get them all in one visit. Mixamo keeps only the last character you uploaded.</p></li>
+</ol>
+
+<h2>5. Hand it back</h2>
+<ol class="tasks">
+<li><p>Tell Claude Code:</p>
+<pre>Use the web-3d-assets skill. The Mixamo files are in art/mixamo and art/mixamo/clips. Combine them into one GLB with the real textures, compress a copy, and show me every animation in the test room.</pre></li>
+</ol>
+
+<h2>If something goes wrong</h2>
+<table>
+<thead><tr><th>Problem</th><th>Try</th></tr></thead>
+<tbody>
+<tr><td>The upload stops or fails</td><td>Another browser, VPN off, or ask Claude for fewer triangles</td></tr>
+<tr><td>“Unable to map skeleton”</td><td>The file already has bones. Upload the one Claude made</td></tr>
+<tr><td>Fingers move as one</td><td>Choose No Fingers, or make the picture again with fingers spread</td></tr>
+<tr><td>The body stretches with the arms</td><td>The arms were too close to the body. Make the picture again</td></tr>
+</tbody></table>
+
+<h2>Good to know</h2>
+<ul>
+<li>You may use the characters and animations in games you sell. Do not share the files on their own. The starter keeps <code>art\mixamo</code> out of Git for this reason.</li>
+<li>Mixamo is sometimes down for hours or days. If it will not load, try again later.</li>
+</ul>
+<p>I could not sign in to Mixamo, so the download steps come from Adobe's pages and two recent tutorials, checked on 22 December 2026. Next: <a href="blender.html">Blender</a>.</p>
+</main>
+</body>
+</html>

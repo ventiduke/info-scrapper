@@ -1,4 +1,4 @@
-This is the starting point for learning to build browser games with an AI agent. It covers the tools to use, a first version of the pipeline, and what still needs research. It comes from the 395 items already collected for the [AI Game Development](https://ventiduke.github.io/info-scrapper/#/p/ai-game-development) project, plus a check of the tools' own pages on 22 December 2026. Nothing here has been tested by building a game yet.
+This is the starting point for learning to build browser games with an AI agent. It covers the tools to use, a first version of the pipeline, and what still needs research. It comes from the 395 items already collected for the [AI Game Development](https://ventiduke.github.io/info-scrapper/#/p/ai-game-development) project, plus a check of the tools' own pages on 22 December 2026. The five skills planned at the end now exist: see **Skills** and **Setup guides** on this page. Where this page and those differ, trust those, because they are newer and were tested.
 
 ## Which tools to use
 
@@ -226,7 +226,7 @@ r/threejs
 
 Four or five strong sources per topic are enough. For each video, the app can prepare a request for Gemini, as before.
 
-## The skills this should become
+## The skills this became
 
 One skill per part of the work, so each loads only when needed:
 

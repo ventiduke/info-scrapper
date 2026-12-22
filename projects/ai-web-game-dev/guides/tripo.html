@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripo: picture to 3D model</title>
+<link rel="stylesheet" href="../../../assets/app.css">
+</head>
+<body>
+<main class="prose">
+<h1>Tripo: picture to 3D model</h1>
+<p>Tripo turns a picture into a 3D model on its website. You can start free.</p>
+
+<h2>1. Create an account</h2>
+<ol class="tasks">
+<li><p>Open <a href="https://studio.tripo3d.ai">studio.tripo3d.ai</a> and choose <strong>Sign up / Log in</strong>.</p></li>
+<li><p>Pick one way to sign in, such as Google or an email code, and always use the same one. Tripo does not join accounts made in different ways.</p></li>
+</ol>
+
+<h2>2. Choose a plan</h2>
+<table>
+<thead><tr><th></th><th>Free</th><th>Starter, $5 a month</th></tr></thead>
+<tbody>
+<tr><td>Credits a month</td><td>200</td><td>750</td></tr>
+<tr><td>What you can export</td><td>HD Model H2.5 only (15 credits each, so about 13)</td><td>All versions</td></tr>
+<tr><td>Smart Mesh P2.0, the low-poly mode</td><td>2 trials</td><td>100 credits each</td></tr>
+<tr><td>Who sees your models</td><td>Public</td><td>You can choose Private</td></tr>
+</tbody></table>
+<p><strong>My advice:</strong> learn on the free plan with a character you do not mind losing. Move to Starter before you make anything for a game you will release.</p>
+<aside class="warn"><strong>Rights on the free plan are unclear.</strong> Tripo's price page says the free plan leaves the rights with Tripo. Its terms and another of its pages say different things. On a paid plan the model is yours when it is set to Private.</aside>
+<p>You do not need the API. It is paid for separately, and website credits do not cover it.</p>
+
+<h2>3. Make a model</h2>
+<ol class="tasks">
+<li><p>Open <strong>3D Workspace</strong>.</p></li>
+<li><p>Choose the kind of model:</p>
+<ul>
+<li><strong>Free plan:</strong> HD Model, version H2.5. It is much too detailed for a game. That is fine, because the skill reduces it in Blender.</li>
+<li><strong>Paid plan:</strong> Smart Mesh, triangles, with the count Claude gives you. It makes the shape only, so add colour afterwards on the <strong>Texture</strong> tab.</li>
+</ul></li>
+<li><p>Upload your picture from <code>art\reference</code>. If you use several views, check that Front, Left, Back and Right each hold the correct picture. Swapped sides ruin the model.</p></li>
+<li><p>Open <strong>Privacy</strong> and choose <strong>Private</strong> if your plan allows it.</p></li>
+<li><p>Read the credit cost, then choose <strong>Generate</strong>.</p></li>
+</ol>
+
+<h2>4. Look before you keep it</h2>
+<ol class="tasks">
+<li><p>Turn the model all the way round. Reject it if the arms are joined to the body, the fingers are one lump, or the back is wrong.</p></li>
+<li><p>If it is wrong, improve the <strong>picture</strong> first. Making the model again from the same picture mostly repeats the fault and costs credits.</p></li>
+</ol>
+
+<h2>5. Export</h2>
+<ol class="tasks">
+<li><p>Choose <strong>Export</strong>, then <strong>GLB</strong>, with textures, then <strong>Download</strong>.</p></li>
+<li><p>Save it in your game's folder as <code>art\tripo\hero.glb</code>.</p></li>
+<li><p>Tell Claude Code:</p>
+<pre>Use the web-3d-assets skill. The Tripo model is in art/tripo/hero.glb. The character is 1.78 m tall and the budget is 6,000 triangles. Check it, show me the pictures, then prepare it for Mixamo.</pre></li>
+</ol>
+<aside>For a prop or an animal, skip Mixamo and leave out the last four words. Mixamo only handles people-shaped characters.</aside>
+
+<p>I could not sign in to Tripo, so these steps come from its help pages on 22 December 2026. Names of buttons may differ a little. Next: <a href="mixamo.html">Mixamo</a>.</p>
+</main>
+</body>
+</html>

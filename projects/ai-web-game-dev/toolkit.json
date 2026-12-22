@@ -1,0 +1,99 @@
+{
+ "guides": [
+  {
+   "id": "computer",
+   "title": "Set up your computer",
+   "about": "Check the free tools, install the five skills, and run the starter game",
+   "minutes": 20
+  },
+  {
+   "id": "gemini",
+   "title": "Gemini pictures",
+   "about": "Make reference pictures by hand, with prompts to copy",
+   "minutes": 15
+  },
+  {
+   "id": "tripo",
+   "title": "Tripo: picture to 3D model",
+   "about": "Create an account, choose a plan, and get your first model out",
+   "minutes": 20
+  },
+  {
+   "id": "mixamo",
+   "title": "Mixamo: skeleton and animations",
+   "about": "Free rigging and motion for people-shaped characters",
+   "minutes": 15
+  },
+  {
+   "id": "blender",
+   "title": "Blender with Claude",
+   "about": "What works already, and the optional live connection",
+   "minutes": 15
+  },
+  {
+   "id": "first-character",
+   "title": "Your first character, start to finish",
+   "about": "The whole chain once, with the folder and message for every step",
+   "minutes": 60
+  }
+ ],
+ "skills": [
+  {
+   "id": "web-game-setup",
+   "about": "Starts a game from a tested Three.js starter and gets it fun with plain boxes.",
+   "files": [
+    "SKILL.md",
+    "template/.gitignore",
+    "template/ASSETS.md",
+    "template/index.html",
+    "template/package.json",
+    "template/public/models/.gitkeep",
+    "template/src/assets.ts",
+    "template/src/main.ts",
+    "template/src/options.ts",
+    "template/src/rng.ts",
+    "template/src/sim.ts",
+    "template/src/viewer.ts",
+    "template/tests/sim.test.ts",
+    "template/tsconfig.json",
+    "template/viewer.html",
+    "template/vite.config.ts"
+   ]
+  },
+  {
+   "id": "web-3d-assets",
+   "about": "Takes a character or prop from Gemini and Tripo, through Blender and Mixamo, to a small file in the game.",
+   "files": [
+    "SKILL.md",
+    "references/prompts.md",
+    "references/tripo-and-mixamo.md",
+    "scripts/model.py"
+   ]
+  },
+  {
+   "id": "web-2d-assets",
+   "about": "Makes sprites and tiles that match, from a 3D model or from Gemini pictures.",
+   "files": [
+    "SKILL.md",
+    "references/prompts.md",
+    "scripts/render_frames.py",
+    "scripts/sprites.py"
+   ]
+  },
+  {
+   "id": "web-game-look",
+   "about": "Improves light, colour and feel towards one target picture, one change at a time.",
+   "files": [
+    "SKILL.md"
+   ]
+  },
+  {
+   "id": "web-game-check",
+   "about": "Tests the game in a real browser, finds what is slow, and prepares it for publishing.",
+   "files": [
+    "SKILL.md",
+    "scripts/check.mjs"
+   ]
+  }
+ ]
+}

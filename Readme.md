@@ -24,6 +24,10 @@ The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on yo
 | Anything else | A search of Reddit, YouTube and Hacker News |
 
 A project can also have a `projects/<id>/start.md`: notes and a list of things to research, written before its first run.
+
+Two more tabs appear if a project has a `projects/<id>/toolkit.json`. **Setup guides** are HTML files in `guides/`, with
+steps you can tick off. **Skills** are finished Claude skills in `skills/`, ready to copy to `~/.claude/skills`. The
+listing must name every file; `tests/test_toolkit.py` checks that.
 The app shows it in a **Start here** tab.
 
 ## Videos

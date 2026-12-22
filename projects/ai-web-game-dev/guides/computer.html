@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your computer</title>
+<link rel="stylesheet" href="../../../assets/app.css">
+</head>
+<body>
+<main class="prose">
+<h1>Set up your computer</h1>
+<p>Do this one first. At the end you have a small game running in your browser and Claude Code knows the five workflow skills.</p>
+
+<h2>1. Check what you already have</h2>
+<ol class="tasks">
+<li><p>Open <strong>PowerShell</strong> from the Start menu and run these one at a time. Each should answer with a version number.</p>
+<pre>node --version</pre>
+<pre>git --version</pre>
+<pre>python --version</pre>
+<pre>claude --version</pre>
+<p>You need Node.js 22.12 or newer, and Python 3.10 or newer.</p></li>
+<li><p>Install only what is missing: <a href="https://nodejs.org/en/download">Node.js</a> (the LTS version), <a href="https://git-scm.com/download/win">Git</a>, <a href="https://www.python.org/downloads/windows/">Python</a> (tick <strong>Add python.exe to PATH</strong>). Then close PowerShell and open it again.</p></li>
+<li><p>Add the two picture tools the sprite script needs:</p>
+<pre>python -m pip install pillow numpy</pre></li>
+<li><p>Check that Blender answers. If your version is newer, change the number in the path.</p>
+<pre>&amp; "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --version</pre></li>
+</ol>
+
+<h2>2. Install the five skills</h2>
+<p>These commands copy the skills from this project to your personal skills folder, so they work in every project. They expect your copy of info-scrapper in <code>GitHub\info-scrapper</code> in your user folder.</p>
+<ol class="tasks">
+<li><p>Get the newest version:</p>
+<pre>git -C "$HOME\GitHub\info-scrapper" pull</pre></li>
+<li><p>Make sure the skills folder exists:</p>
+<pre>New-Item -ItemType Directory -Force "$HOME\.claude\skills"</pre></li>
+<li><p>Copy them. Run this again whenever the skills change; it replaces the older copies.</p>
+<pre>Copy-Item -Recurse -Force "$HOME\GitHub\info-scrapper\projects\ai-web-game-dev\skills\*" "$HOME\.claude\skills"</pre></li>
+<li><p>In Claude Code, type <code>/web</code>. You should see <code>web-game-setup</code> and the others. If not, start a new session.</p></li>
+</ol>
+
+<h2>3. Start your first game</h2>
+<ol class="tasks">
+<li><p>Make an empty folder for the game and open it in Claude Code:</p>
+<pre>New-Item -ItemType Directory -Force "$HOME\GitHub\my-first-game"</pre></li>
+<li><p>Paste this, with your own idea in the brackets:</p>
+<pre>Use the web-game-setup skill to start a browser game in this folder.
+Idea: [what the player does]. Camera: [follow / top-down / side-on]. For: [phone / computer / both].
+Get the starter running first and show it to me before you change anything.</pre></li>
+<li><p>Claude gives you an address such as <code>http://localhost:5173/</code>. Open it. You should see an orange block and yellow balls on a grey floor. Collect them with the arrow keys or by holding the mouse button.</p></li>
+</ol>
+<aside><strong>Stay with plain boxes until it is fun.</strong> Art takes far longer than rules, and it is wasted on a game that changes.</aside>
+
+<h2>If something goes wrong</h2>
+<table>
+<thead><tr><th>You see</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td>“not recognized as the name of a cmdlet”</td><td>That tool is missing, or PowerShell was open while you installed it. Open a new window.</td></tr>
+<tr><td>“running scripts is disabled on this system”</td><td>Type <code>npm.cmd</code> instead of <code>npm</code>, and <code>npx.cmd</code> instead of <code>npx</code>.</td></tr>
+<tr><td>“Cannot find path” when copying the skills</td><td>Your copy of info-scrapper is in another folder. Change the first path.</td></tr>
+</tbody></table>
+
+<p>Next: <a href="gemini.html">Gemini pictures</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first character, start to finish</title>
+<link rel="stylesheet" href="../../../assets/app.css">
+</head>
+<body>
+<main class="prose">
+<h1>Your first character, start to finish</h1>
+<p>Go through the whole chain once with a simple character before you plan any others. Read the other guides first. Use a person with short hair, plain clothes and nothing in their hands.</p>
+
+<ol class="flow">
+<li><strong>Gemini</strong><span>picture</span></li>
+<li><strong>Tripo</strong><span>model</span></li>
+<li><strong>Blender</strong><span>reduce</span></li>
+<li><strong>Mixamo</strong><span>move</span></li>
+<li><strong>Blender</strong><span>combine</span></li>
+<li><strong>Browser</strong><span>check</span></li>
+</ol>
+
+<table>
+<thead><tr><th>Step</th><th>Who</th><th>File it makes</th></tr></thead>
+<tbody>
+<tr><td>1. Picture</td><td>You, in Gemini</td><td><code>art\reference\hero.png</code></td></tr>
+<tr><td>2. Model</td><td>You, in Tripo</td><td><code>art\tripo\hero.glb</code></td></tr>
+<tr><td>3. Reduce, scale, stand on the floor</td><td>Claude, in Blender</td><td><code>art\hero-ready.glb</code> and <code>art\mixamo\hero.fbx</code></td></tr>
+<tr><td>4. Skeleton and animations</td><td>You, in Mixamo</td><td><code>art\mixamo\hero-idle.fbx</code> and <code>art\mixamo\clips</code></td></tr>
+<tr><td>5. Combine and shrink</td><td>Claude, in Blender</td><td><code>public\models\hero.glb</code></td></tr>
+<tr><td>6. Look at it</td><td>Both, in the browser</td><td></td></tr>
+</tbody></table>
+
+<h2>Do it</h2>
+<ol class="tasks">
+<li><p>Have the starter game running, from <a href="computer.html">Set up your computer</a>.</p></li>
+<li><p>Start in Claude Code with this message. It asks you for each file when it needs one.</p>
+<pre>Use the web-3d-assets skill to make one player character with me, from picture to game.
+Character: [who, clothes, colours, style]. Height: 1.78 m. Budget: 6,000 triangles, under 1 MB.
+Animations: idle, walk, run. I have the [free / Starter] Tripo plan and I paste all prompts by hand.
+Give me one step at a time and wait for my file.</pre></li>
+<li><p>Follow its cards. Keep <a href="gemini.html">Gemini</a>, <a href="tripo.html">Tripo</a> and <a href="mixamo.html">Mixamo</a> open for the clicks.</p></li>
+<li><p>When it is combined, open the test room address Claude gives you. Look at each animation from the front and side, then close up at shoulders, elbows, hips and wrists.</p></li>
+<li><p>Ask for it in the game:</p>
+<pre>Replace the orange box with the character. Fade between idle, walk and run by speed, and match the speed to the feet so they do not slide. Then run the web-game-check skill.</pre></li>
+</ol>
+
+<h2>What good looks like</h2>
+<ul>
+<li>It stands on the floor, faces the right way, and is the right height beside a 1 m box.</li>
+<li>Joints bend without tearing or thinning.</li>
+<li>Feet do not slide when it walks.</li>
+<li>The file is under 1 MB. In my test a plain character with three animations went from 343 KB to 96 KB.</li>
+</ul>
+
+<h2>When to start again</h2>
+<p>Go back to the picture if arms or fingers are fused, the back is wrong, or Mixamo fails twice. Repairing a bad model takes longer than making a good one.</p>
+
+<h2>After this</h2>
+<ul>
+<li><strong>More animations:</strong> only step 4 and 5 again.</li>
+<li><strong>Props:</strong> the sheet prompt in <a href="gemini.html">Gemini pictures</a>, then Tripo, then ask Claude to split it.</li>
+<li><strong>2D sprites of this character:</strong> ask for the <code>web-2d-assets</code> skill. It draws matching frames from the 3D model.</li>
+<li><strong>A better look:</strong> ask for the <code>web-game-look</code> skill.</li>
+</ul>
+<aside>I tested Claude's part of this chain with a simple test character and stand-ins for Mixamo's files. Your character will be the first real one through it, so expect to adjust something.</aside>
+</main>
+</body>
+</html>

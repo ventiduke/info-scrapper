@@ -29,7 +29,7 @@ gltf-transform optimize hero.glb hero-web.glb --compress draco --texture-compres
 
 **With Hunyuan:** split the character into parts at the image stage, assemble in Blender, and expect retopology to detach parts and reset positions. One creator made a 36,000-triangle character this way in just over a day, almost free [#11](https://www.youtube.com/watch?v=WcJBCMwj6yk).
 
-**What is missing:** no source shows how to set up the Three.js decoders for Draco, Meshopt or KTX2 files.
+**What was missing:** no source shows how to set up the Three.js decoders for Draco, Meshopt or KTX2 files. The [web-3d-assets skill](https://ventiduke.github.io/info-scrapper/#/p/ai-web-game-dev/skills/web-3d-assets) now covers it, tested on Three.js 0.188.
 
 ## When is it better to have the agent build models in code than to generate them with Tripo, Meshy or Hunyuan?
 
