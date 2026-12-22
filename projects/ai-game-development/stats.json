@@ -130,9 +130,9 @@
   },
   {
    "name": "Steam",
-   "category": "",
+   "category": "Game store",
    "items": 175,
-   "mentions": 677
+   "mentions": 683
   },
   {
    "name": "unity",
@@ -142,51 +142,39 @@
   },
   {
    "name": "Claude Code",
-   "category": "",
+   "category": "AI coding agent",
    "items": 84,
    "mentions": 269
   },
   {
-   "name": "API",
-   "category": "",
-   "items": 68,
-   "mentions": 141
+   "name": "Claude Opus",
+   "category": "AI model",
+   "items": 78,
+   "mentions": 236
+  },
+  {
+   "name": "Claude Fable",
+   "category": "AI model",
+   "items": 70,
+   "mentions": 235
+  },
+  {
+   "name": "Unreal Engine",
+   "category": "Game engine",
+   "items": 67,
+   "mentions": 246
   },
   {
    "name": "MCP",
-   "category": "",
+   "category": "Standard",
    "items": 65,
-   "mentions": 170
+   "mentions": 171
   },
   {
    "name": "blender",
    "category": "Watched",
    "items": 62,
    "mentions": 220
-  },
-  {
-   "name": "Code Monkey",
-   "category": "",
-   "items": 59,
-   "mentions": 123
-  },
-  {
-   "name": "Patreon",
-   "category": "",
-   "items": 58,
-   "mentions": 78
-  },
-  {
-   "name": "Opus 5.5",
-   "category": "",
-   "items": 52,
-   "mentions": 130
-  },
-  {
-   "name": "Unreal Engine",
-   "category": "",
-   "items": 51,
-   "mentions": 127
   },
   {
    "name": "godot",
@@ -196,21 +184,15 @@
   },
   {
    "name": "Codex",
-   "category": "",
+   "category": "AI coding agent",
    "items": 44,
    "mentions": 130
   },
   {
-   "name": "LLM",
-   "category": "",
-   "items": 41,
-   "mentions": 66
-  },
-  {
-   "name": "Daniel",
-   "category": "",
-   "items": 37,
-   "mentions": 41
+   "name": "GPT Astra",
+   "category": "AI model",
+   "items": 36,
+   "mentions": 174
   },
   {
    "name": "tripo",
@@ -219,151 +201,169 @@
    "mentions": 101
   },
   {
-   "name": "Andrew",
-   "category": "",
-   "items": 31,
-   "mentions": 31
+   "name": "Higgsfield",
+   "category": "Asset service",
+   "items": 28,
+   "mentions": 114
   },
   {
-   "name": "Michael",
-   "category": "",
-   "items": 31,
-   "mentions": 31
+   "name": "Three.js",
+   "category": "Browser graphics library",
+   "items": 28,
+   "mentions": 89
   },
   {
-   "name": "Nick",
-   "category": "",
-   "items": 31,
-   "mentions": 31
+   "name": "javascript",
+   "category": "Watched",
+   "items": 26,
+   "mentions": 69
   },
   {
-   "name": "FREE Game Dev",
-   "category": "",
-   "items": 30,
-   "mentions": 41
+   "name": "CLAUDE.md",
+   "category": "File format",
+   "items": 17,
+   "mentions": 33
   },
   {
-   "name": "Benjamin",
-   "category": "",
-   "items": 30,
-   "mentions": 31
+   "name": "typescript",
+   "category": "Watched",
+   "items": 16,
+   "mentions": 23
   },
   {
-   "name": "Best 3D AI",
-   "category": "",
-   "items": 30,
-   "mentions": 31
+   "name": "DeepSeek",
+   "category": "AI model",
+   "items": 12,
+   "mentions": 18
   },
   {
-   "name": "Patrons",
-   "category": "",
-   "items": 30,
-   "mentions": 31
+   "name": "ElevenLabs",
+   "category": "Audio generator",
+   "items": 11,
+   "mentions": 18
   },
   {
-   "name": "Adrián",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "WebGPU",
+   "category": "Graphics technology",
+   "items": 11,
+   "mentions": 13
   },
   {
-   "name": "Aetherna Games",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Gemini Neon",
+   "category": "AI model",
+   "items": 9,
+   "mentions": 24
   },
   {
-   "name": "Alessandr",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "itch.io",
+   "category": "Game store",
+   "items": 9,
+   "mentions": 14
   },
   {
-   "name": "Alexander",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Nano Banana",
+   "category": "Image model",
+   "items": 8,
+   "mentions": 25
   },
   {
-   "name": "Anthony",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Hunyuan 3D",
+   "category": "3D generator",
+   "items": 8,
+   "mentions": 22
   },
   {
-   "name": "Artur",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Roblox",
+   "category": "Game platform",
+   "items": 7,
+   "mentions": 33
   },
   {
-   "name": "Coda",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "MiniMax",
+   "category": "AI model",
+   "items": 7,
+   "mentions": 19
   },
   {
-   "name": "Cole",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "OpenCode",
+   "category": "AI coding agent",
+   "items": 7,
+   "mentions": 12
   },
   {
-   "name": "Dakota",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Aura",
+   "category": "Game engine agent",
+   "items": 6,
+   "mentions": 44
   },
   {
-   "name": "David",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Kimi",
+   "category": "AI model",
+   "items": 6,
+   "mentions": 20
   },
   {
-   "name": "Daykoo",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Mixamo",
+   "category": "Animation library",
+   "items": 6,
+   "mentions": 16
   },
   {
-   "name": "Dobrx",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Fiverr",
+   "category": "Freelance marketplace",
+   "items": 5,
+   "mentions": 96
   },
   {
-   "name": "DopplerFrog",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Bezi",
+   "category": "Game engine agent",
+   "items": 4,
+   "mentions": 22
   },
   {
-   "name": "Eliane",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Mr. Mak Workspace",
+   "category": "Agent workspace",
+   "items": 4,
+   "mentions": 11
   },
   {
-   "name": "Elmo",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "Playwright",
+   "category": "Testing tool",
+   "items": 4,
+   "mentions": 7
   },
   {
-   "name": "Ero Dungeons",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "GPT Image",
+   "category": "Image model",
+   "items": 4,
+   "mentions": 5
   },
   {
-   "name": "Ero Hunters",
-   "category": "",
-   "items": 30,
-   "mentions": 30
+   "name": "RGB MoCap",
+   "category": "Motion capture",
+   "items": 3,
+   "mentions": 24
+  },
+  {
+   "name": "GameMaker",
+   "category": "Game engine",
+   "items": 3,
+   "mentions": 6
+  },
+  {
+   "name": "Rodin",
+   "category": "3D generator",
+   "items": 3,
+   "mentions": 6
+  },
+  {
+   "name": "pstack",
+   "category": "Skill collection",
+   "items": 2,
+   "mentions": 71
   }
  ],
- "mentions_from": "capital letters",
+ "mentions_from": "claude",
  "terms": [
   {
    "term": "game",
