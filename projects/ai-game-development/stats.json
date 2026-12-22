@@ -1,7 +1,7 @@
 {
- "items": 381,
- "comments": 7142,
- "words": 318810,
+ "items": 393,
+ "comments": 7161,
+ "words": 365339,
  "by_source": [
   {
    "name": "youtube",
@@ -10,23 +10,19 @@
   {
    "name": "reddit",
    "items": 180
+  },
+  {
+   "name": "github",
+   "items": 12
   }
  ],
  "by_space": [
-  {
-   "name": "r/ClaudeAI",
-   "items": 30
-  },
-  {
-   "name": "samyam",
-   "items": 30
-  },
   {
    "name": "Stefan 3D AI",
    "items": 30
   },
   {
-   "name": "r/ClaudeCode",
+   "name": "samyam",
    "items": 30
   },
   {
@@ -35,6 +31,14 @@
   },
   {
    "name": "BiteMe Games",
+   "items": 30
+  },
+  {
+   "name": "r/ClaudeAI",
+   "items": 30
+  },
+  {
+   "name": "r/ClaudeCode",
    "items": 30
   },
   {
@@ -99,7 +103,7 @@
    },
    {
     "start": "2026-09-01",
-    "items": 13
+    "items": 14
    },
    {
     "start": "2026-10-01",
@@ -115,86 +119,110 @@
    }
   ],
   "older": 0,
-  "undated": 200
+  "undated": 199
  },
  "mentions": [
   {
    "name": "claude",
    "category": "Watched",
-   "items": 200,
-   "mentions": 933
+   "items": 210,
+   "mentions": 1228
   },
   {
    "name": "Steam",
    "category": "",
-   "items": 171,
-   "mentions": 604
+   "items": 173,
+   "mentions": 678
   },
   {
    "name": "unity",
    "category": "Watched",
-   "items": 130,
-   "mentions": 654
+   "items": 127,
+   "mentions": 867
   },
   {
    "name": "Claude Code",
    "category": "",
-   "items": 77,
-   "mentions": 183
+   "items": 82,
+   "mentions": 272
+  },
+  {
+   "name": "API",
+   "category": "",
+   "items": 66,
+   "mentions": 146
+  },
+  {
+   "name": "blender",
+   "category": "Watched",
+   "items": 65,
+   "mentions": 238
+  },
+  {
+   "name": "MCP",
+   "category": "",
+   "items": 65,
+   "mentions": 171
+  },
+  {
+   "name": "Courses",
+   "category": "",
+   "items": 63,
+   "mentions": 78
   },
   {
    "name": "Code Monkey",
    "category": "",
    "items": 59,
-   "mentions": 107
+   "mentions": 123
   },
   {
-   "name": "blender",
-   "category": "Watched",
-   "items": 55,
-   "mentions": 148
-  },
-  {
-   "name": "API",
+   "name": "Patreon",
    "category": "",
-   "items": 55,
-   "mentions": 99
+   "items": 58,
+   "mentions": 78
+  },
+  {
+   "name": "Opus 5.5",
+   "category": "",
+   "items": 51,
+   "mentions": 129
   },
   {
    "name": "Unreal Engine",
    "category": "",
    "items": 51,
-   "mentions": 92
-  },
-  {
-   "name": "MCP",
-   "category": "",
-   "items": 49,
-   "mentions": 88
-  },
-  {
-   "name": "Opus 5.5",
-   "category": "",
-   "items": 48,
-   "mentions": 100
+   "mentions": 126
   },
   {
    "name": "godot",
    "category": "Watched",
-   "items": 46,
-   "mentions": 89
+   "items": 45,
+   "mentions": 110
   },
   {
    "name": "LLM",
    "category": "",
-   "items": 40,
-   "mentions": 59
+   "items": 45,
+   "mentions": 74
+  },
+  {
+   "name": "Codex",
+   "category": "",
+   "items": 44,
+   "mentions": 132
   },
   {
    "name": "Daniel",
    "category": "",
+   "items": 37,
+   "mentions": 41
+  },
+  {
+   "name": "tripo",
+   "category": "Watched",
    "items": 33,
-   "mentions": 35
+   "mentions": 93
   },
   {
    "name": "Thomas",
@@ -333,45 +361,21 @@
    "category": "",
    "items": 30,
    "mentions": 30
-  },
-  {
-   "name": "Ero Hunters",
-   "category": "",
-   "items": 30,
-   "mentions": 30
-  },
-  {
-   "name": "Evgeny",
-   "category": "",
-   "items": 30,
-   "mentions": 30
-  },
-  {
-   "name": "FlorianAlushajGames",
-   "category": "",
-   "items": 30,
-   "mentions": 30
-  },
-  {
-   "name": "GoragarX GameDev",
-   "category": "",
-   "items": 30,
-   "mentions": 30
   }
  ],
  "mentions_from": "capital letters",
  "terms": [
   {
    "term": "game",
-   "items": 297
+   "items": 299
   },
   {
    "term": "code",
-   "items": 246
+   "items": 256
   },
   {
    "term": "ai",
-   "items": 243
+   "items": 254
   },
   {
    "term": "games",
@@ -379,107 +383,107 @@
   },
   {
    "term": "claude",
-   "items": 198
-  },
-  {
-   "term": "free",
-   "items": 183
+   "items": 202
   },
   {
    "term": "project",
-   "items": 179
+   "items": 189
   },
   {
-   "term": "steam",
-   "items": 171
-  },
-  {
-   "term": "dev",
-   "items": 169
+   "term": "free",
+   "items": 187
   },
   {
    "term": "build",
-   "items": 161
+   "items": 176
   },
   {
-   "term": "cool",
-   "items": 145
+   "term": "dev",
+   "items": 173
+  },
+  {
+   "term": "steam",
+   "items": 170
   },
   {
    "term": "learn",
-   "items": 143
+   "items": 146
   },
   {
    "term": "play",
-   "items": 141
+   "items": 143
   },
   {
    "term": "development",
-   "items": 138
+   "items": 142
   },
   {
    "term": "tools",
-   "items": 133
+   "items": 142
   },
   {
    "term": "assets",
-   "items": 132
+   "items": 140
+  },
+  {
+   "term": "cool",
+   "items": 136
   },
   {
    "term": "built",
+   "items": 134
+  },
+  {
+   "term": "create",
+   "items": 133
+  },
+  {
+   "term": "start",
    "items": 131
   },
   {
-   "term": "unity",
-   "items": 130
+   "term": "discord",
+   "items": 129
   },
   {
    "term": "idea",
    "items": 126
   },
   {
-   "term": "discord",
-   "items": 125
+   "term": "lol",
+   "items": 126
   },
   {
-   "term": "lol",
+   "term": "unity",
+   "items": 126
+  },
+  {
+   "term": "3d",
    "items": 125
   },
   {
    "term": "small",
-   "items": 124
-  },
-  {
-   "term": "start",
-   "items": 123
-  },
-  {
-   "term": "man",
-   "items": 122
-  },
-  {
-   "term": "3d",
-   "items": 121
+   "items": 125
   },
   {
    "term": "game dev",
-   "items": 121
-  },
-  {
-   "term": "create",
-   "items": 120
-  },
-  {
-   "term": "videos",
-   "items": 120
-  },
-  {
-   "term": "fun",
-   "items": 119
+   "items": 123
   },
   {
    "term": "high",
-   "items": 119
+   "items": 123
+  },
+  {
+   "term": "videos",
+   "items": 123
+  },
+  {
+   "term": "demo",
+   "items": 117
+  },
+  {
+   "term": "different",
+   "items": 117
   }
  ]
 }
