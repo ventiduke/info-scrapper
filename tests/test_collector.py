@@ -10,6 +10,7 @@ from collector import analyze, pipeline, stats
 from collector.common import Item, SourceError, project_dir
 from collector.reddit import Reddit, post_id
 from collector.similar import build_query, find_similar
+from collector.videos import apply_notes, importance, watched
 from collector.youtube import channel_url, video_id
 
 
@@ -234,3 +235,57 @@ def test_transcripts_are_kept_and_a_refusal_ends_the_attempts(monkeypatch, tmp_p
     reader = youtube.YouTube()
     assert [reader._transcript(v) for v in ("good", "good", "a", "b", "good")] == ["hello", "hello", "", "", "hello"]
     assert asked == ["good", "a"] and reader.transcript_failures == 2
+
+
+# --- videos ---
+
+def video(n, title, **extra):
+    return item(n, title=title, **{"source": "youtube", "space": "Chan", "via": "space", **extra})
+
+
+def test_the_most_relevant_videos_come_first():
+    items = [video(1, "Parallax scrolling in canvas", views=900000), video(2, "My AI game workflow with Claude", views=1000),
+             video(3, "AI game workflow teaser", views=1000, seconds=30), video(4, "Selling games on Steam", views=5000), item(5)]
+    scores = importance(items, {"name": "AI games", "topic": "best AI workflow for games"})
+    assert max(scores, key=scores.get) == "youtube:2" and scores["youtube:3"] < scores["youtube:2"]
+    assert "web:5" not in scores and all(0 <= s <= 100 for s in scores.values())
+
+
+def test_notes_reach_the_corpus_but_not_the_public_list():
+    items = [video(1, "Popular", score=999), video(2, "Noted")]
+    reader = FakeReader("youtube", [video(3, "Gone from the channel")])
+    items = apply_notes(items, {"2": {"text": "They used Blender."}, "3": {"text": "Older notes."}}, reader, problems := [])
+    ranked = pipeline.rank(items)
+    assert {i.id for i in ranked[:2]} == {"youtube:2", "youtube:3"} and problems == []
+    corpus, _ = pipeline.build_corpus(ranked)
+    assert "Notes from watching the video:\nThey used Blender." in corpus
+    assert "Blender" not in json.dumps(items[1].public()) and watched(items[1]) == "notes" and watched(items[0]) == ""
+    assert stats.count_mentions(items, [{"name": "Blender"}])[0]["items"] == 1
+
+
+def test_a_noted_video_that_cannot_be_reopened_is_reported():
+    items = apply_notes([], {"9": {"text": "x"}}, FakeReader("youtube", error=SourceError("blocked")), problems := [])
+    assert items == [] and "1 videos with saved notes" in problems[0]
+
+
+def test_refresh_adds_notes_and_keeps_the_rest(monkeypatch, tmp_path):
+    from collector import common
+    monkeypatch.setattr(common, "PROJECTS", tmp_path / "projects")
+    monkeypatch.setattr(pipeline, "PROJECTS", tmp_path / "projects")
+    monkeypatch.setattr(pipeline, "CORPUS", tmp_path / "corpus")
+    folder = tmp_path / "projects" / "p"
+    common.write_json(folder / "project.json", {"name": "P", "sources": []})
+    common.write_json(folder / "run.json", {"started": "2026-01-01T00:00:00+00:00", "problems": ["old"], "ok": True})
+    items = [video(1, "One", score=5), video(2, "Two")]
+    pipeline.save_collection("p", {"name": "P"}, items, {}, "2026-01-01T00:00:00+00:00")
+    common.write_json(folder / "video-notes.json", {"2": {"text": "Seen."}})
+    result = pipeline.refresh("p")
+    public = common.read_json(folder / "items.json")
+    assert [(i["id"], i["watched"]) for i in public] == [("youtube:2", "notes"), ("youtube:1", "")]
+    assert result["problems"] == ["old"] and public[0]["first_seen"].startswith("2026-01-01")
+    assert pipeline.finish("p")["items"] == 2
+
+
+def test_video_lengths():
+    from collector.youtube import _seconds
+    assert [_seconds(d) for d in ("PT1H2M3S", "PT45S", "P1DT1S", "P0D", "")] == [3723, 45, 86401, 0, None]

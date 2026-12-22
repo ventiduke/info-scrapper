@@ -1,5 +1,5 @@
 import * as gh from "./github.js";
-import { SOURCE_TYPES, PLATFORMS, detectSource, slugify, safeUrl, renderMarkdown, splitFrontmatter, compact } from "./lib.js";
+import { SOURCE_TYPES, PLATFORMS, detectSource, slugify, safeUrl, renderMarkdown, splitFrontmatter, compact, clock, videoRequest, parseVideoNotes } from "./lib.js";
 
 const view = document.getElementById("view");
 const OUTPUTS = [
@@ -211,7 +211,7 @@ async function projectPage(id, tab) {
   if (!project) return notFound();
   const reports = run?.reports || [];
   const has = Boolean(run?.items);
-  const tabs = [...reports.map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ["items", "Items"]] : []), ["sources", "Sources"]];
+  const tabs = [...reports.map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ...(run.videos ? [["videos", "Videos"]] : []), ["items", "Items"]] : []), ["sources", "Sources"]];
   const current = tabs.some(([key]) => key === tab) ? tab : tabs[0][0];
   const status = h("span.status.muted.small", run ? `Updated ${when(run.finished)}` : "Not run yet");
   const runButton = h("button.primary", { onclick: (e) => busy(e.target, "Starting…", async () => {
@@ -237,7 +237,10 @@ async function projectPage(id, tab) {
 
   if (current === "stats") body.replaceChildren(...statsView(await gh.readJson(`projects/${id}/stats.json`)));
   else if (current === "items") body.replaceChildren(...itemsView(await gh.readJson(`projects/${id}/items.json`)));
-  else if (current === "sources") body.replaceChildren(...sourcesView(project, run));
+  else if (current === "videos") {
+    const [items, notes] = await Promise.all([gh.readJson(`projects/${id}/items.json`), gh.readJson(`projects/${id}/video-notes.json`)]);
+    body.replaceChildren(...videosView(id, project, items, notes || {}));
+  } else if (current === "sources") body.replaceChildren(...sourcesView(project, run));
   else body.replaceChildren(...reportView(current, await gh.readText(`projects/${id}/reports/${current}.md`), run));
 }
 
@@ -369,6 +372,103 @@ function statsView(stats) {
     ),
     timelineCard(stats.timeline),
   ].filter(Boolean);
+}
+
+// --- videos ---
+
+const BATCH = 10;
+const SKILL_FILE = "gemini/youtube-video-notes/SKILL.md";
+
+function videosView(id, project, items, notes) {
+  const videos = items.filter((i) => i.source === "youtube");
+  const key = (v) => v.id.split(":")[1];
+  const read = videos.filter((v) => notes[key(v)] || v.watched);
+  const waiting = videos.filter((v) => !notes[key(v)] && !v.watched).sort((a, b) => (b.importance ?? 0) - (a.importance ?? 0));
+  const unused = videos.filter((v) => notes[key(v)] && v.watched !== "notes").length;
+  const chosen = new Set(waiting.slice(0, BATCH));
+
+  const total = h("span.muted.small");
+  const copy = h("button.primary", { onclick: async () => {
+    const list = waiting.filter((v) => chosen.has(v));
+    try {
+      const instructions = installed.checked ? "" : await gh.readText(SKILL_FILE);
+      await navigator.clipboard.writeText(videoRequest(project, list, instructions));
+      toast("Copied. Paste it into a new Gemini chat.");
+    } catch { toast("Your browser did not allow copying"); }
+  } });
+  const installed = h("input", { type: "checkbox", checked: localStorage.getItem("gemini-skill") === "yes",
+    onchange: (e) => localStorage.setItem("gemini-skill", e.target.checked ? "yes" : "no") });
+  function count() {
+    const picked = [...chosen];
+    const seconds = picked.reduce((sum, v) => sum + (v.seconds || 0), 0);
+    copy.textContent = `Copy message for ${plural(picked.length, "video")}`;
+    copy.disabled = !picked.length;
+    total.textContent = seconds ? `${clock(seconds)} of video` : "";
+  }
+
+  const rows = h("tbody");
+  let all = false;
+  const more = h("button.quiet", { onclick: () => { all = !all; draw(); } });
+  function draw() {
+    rows.replaceChildren(...waiting.slice(0, all ? undefined : BATCH * 2).map((v) => h("tr",
+      h("td", h("input", { type: "checkbox", checked: chosen.has(v), "aria-label": `Include ${v.title}`, onchange: (e) => { chosen[e.target.checked ? "add" : "delete"](v); count(); } })),
+      h("td", external(v.url, v.title), h("div.excerpt", [v.space, day(v.created), clock(v.seconds), v.views && `${compact(v.views)} views`].filter(Boolean).join(" · "))),
+      h("td.num", v.importance ?? ""))));
+    more.hidden = waiting.length <= BATCH * 2;
+    more.textContent = all ? "Show fewer" : `Show all ${waiting.length}`;
+  }
+
+  const answer = h("textarea", { rows: 7, "aria-label": "Gemini’s answer", placeholder: "=== VIDEO … ===" });
+  const outcome = h("div", { role: "status" });
+  const save = h("button.primary", { disabled: !gh.connected(), onclick: (e) => busy(e.target, "Saving…", async () => {
+    const found = parseVideoNotes(answer.value, videos);
+    const ids = Object.keys(found.notes);
+    if (!ids.length && !found.rejected.length) {
+      outcome.replaceChildren(h("p.error", "No notes found. Copy Gemini’s whole answer, including the lines that start with === VIDEO."));
+      return;
+    }
+    if (ids.length) {
+      const path = `projects/${id}/video-notes.json`;
+      const saved = (await gh.readJson(path)) || {}; // read again, in case another tab saved meanwhile
+      for (const video of ids) saved[video] = { text: found.notes[video], added: new Date().toISOString() };
+      await gh.writeFile(path, `${JSON.stringify(saved, null, 1)}\n`, `Add notes on ${plural(ids.length, "video")}`);
+      view.querySelector("[data-videos]").replaceWith(h("div", { "data-videos": "" }, videosView(id, project, items, saved)));
+    }
+    const result = view.querySelector("[data-outcome]") || outcome;
+    result.replaceChildren(...[
+      ids.length && h("p", h("strong", `Saved notes on ${plural(ids.length, "video")}.`)),
+      found.rejected.length && h("div.notice", "Not saved, and still in the list:", h("ul", found.rejected.map((r) => h("li", h("strong", r.title), `: ${r.why}.`)))),
+    ].filter(Boolean));
+    result.scrollIntoView({ block: "center" });
+  }) }, "Save notes");
+  outcome.setAttribute("data-outcome", "");
+
+  count();
+  draw();
+  return [h("div", { "data-videos": "" },
+    h("p", h("strong", `${read.length} of ${plural(videos.length, "video")} read.`), " YouTube does not let this app read what is said in a video, so Gemini watches the important ones for you. Ten at a time is plenty: you do not need to do them all."),
+    unused > 0 && h("div.notice", `Notes on ${plural(unused, "video")} are saved but not in the results yet. Run the project again, or ask Claude Code to analyze it.`),
+    h("div.card", h("h2", "1. Hand a batch to Gemini"),
+      h("details", h("summary", "First time: teach Gemini the format"),
+        h("ol.steps",
+          h("li", h("a", { href: SKILL_FILE, download: "SKILL.md" }, "Download SKILL.md"), "."),
+          h("li", "In Gemini, open ", h("strong", "Customize"), ", then ", h("strong", "Skills"), ", ", h("strong", "Create"), " and ", h("strong", "Upload"), ", and choose the file."),
+          h("li", "Tick the box below. Until you do, the full instructions are included in every message."))),
+      waiting.length ? [
+        h("label.check", installed, h("span", "Gemini has the skill")),
+        h("div.row", copy, h("a.button", { href: "https://gemini.google.com/app", target: "_blank", rel: "noopener noreferrer" }, "Open Gemini"), total),
+        h("div.scroll", h("table.items", h("thead", h("tr", h("th", ""), h("th", "Most promising first"), h("th.num", "Score"))), rows)), more,
+      ] : h("p", "Every video has been read.")),
+    h("div.card", h("h2", "2. Paste the answer back"),
+      h("p.muted.small", "Copy Gemini’s whole answer. Each video’s notes are checked and filed separately. They are public, like the rest of this project."),
+      answer, h("div.row", save, !gh.connected() && h("a", { href: "#/settings" }, "Connect GitHub to save")), outcome),
+    read.length > 0 && h("div.card", h("h2", "Videos read"), read.map((v) => {
+      const note = notes[key(v)];
+      if (!note) return h("p", external(v.url, v.title), h("span.muted.small", " from its transcript"));
+      const text = h("div.prose");
+      text.innerHTML = renderMarkdown(note.text); // escapes everything it is given
+      return h("details", h("summary", v.title), h("p", external(v.url, "Open the video")), text);
+    })))];
 }
 
 // --- items and sources ---

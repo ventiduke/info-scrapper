@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { detectSource, renderMarkdown, safeUrl, slugify, splitFrontmatter } from "../assets/lib.js";
+import { detectSource, parseVideoNotes, renderMarkdown, safeUrl, slugify, splitFrontmatter, videoRequest } from "../assets/lib.js";
 
 test("sources are recognised from what people paste", () => {
   const cases = {
@@ -61,4 +61,39 @@ test("reports render as expected", () => {
 test("a skill's frontmatter is split off", () => {
   assert.deepEqual(splitFrontmatter("---\nname: x\n---\n\n# Hi"), { frontmatter: "name: x", body: "\n# Hi" });
   assert.equal(splitFrontmatter("# Hi").frontmatter, "");
+});
+
+const VIDEOS = [
+  { id: "youtube:mKqDoEfcEC4", title: "One", space: "Chan", seconds: 390, url: "https://www.youtube.com/watch?v=mKqDoEfcEC4" },
+  { id: "youtube:-Dawh_UKiOg", title: "Two", space: "Chan", seconds: 9000, url: "https://www.youtube.com/watch?v=-Dawh_UKiOg" },
+];
+const LONG = "useful detail ".repeat(60);
+
+test("the message for Gemini carries the instructions only when needed", () => {
+  const project = { name: "N", topic: "T", questions: "Why?\n\nHow?" };
+  const short = videoRequest(project, VIDEOS);
+  assert.match(short, /youtube-video-notes skill/);
+  assert.match(short, /- Why\?\n- How\?\n/);
+  assert.match(short, /1\. id mKqDoEfcEC4 \| One \| Chan \| 6:30\n {3}https/);
+  assert.match(short, /2\. id -Dawh_UKiOg \| Two \| Chan \| 2:30:00/);
+  const full = videoRequest(project, VIDEOS, "---\nname: x\n---\n\n# Rules here");
+  assert.ok(full.startsWith("# Rules here") && !full.includes("name: x"));
+});
+
+test("Gemini's answer is split per video, whatever its formatting", () => {
+  const answer = `Sure!\r\n**=== VIDEO mKqDoEfcEC4 ===**\r\nTitle: One\nWatched: full\n${LONG} [6:12]\n=== END ===\n\n### VIDEO: -Dawh\\_UKiOg\nWatched: partly\n${LONG} [1:02:03]`;
+  const { notes, rejected } = parseVideoNotes(answer, VIDEOS);
+  assert.deepEqual(Object.keys(notes), ["mKqDoEfcEC4", "-Dawh_UKiOg"]);
+  assert.deepEqual(rejected, []);
+  assert.ok(notes.mKqDoEfcEC4.startsWith("Title: One") && notes.mKqDoEfcEC4.endsWith("[6:12]"));
+});
+
+test("unwatched, invented, thin or foreign notes are turned away", () => {
+  const block = (id, body) => `=== VIDEO ${id} ===\n${body}\n=== END ===\n`;
+  const why = (id, body) => { const r = parseVideoNotes(block(id, body), VIDEOS); assert.deepEqual(r.notes, {}); return r.rejected[0].why; };
+  assert.match(why("mKqDoEfcEC4", "**Watched:** no, the link did not open"), /could not watch/);
+  assert.match(why("mKqDoEfcEC4", `${LONG} [14:20]`), /after the video ends \(6:30\)/);
+  assert.match(why("mKqDoEfcEC4", "Watched: full\nNice video."), /too short/);
+  assert.match(why("AAAAAAAAAAA", LONG), /not in the project/);
+  assert.deepEqual(parseVideoNotes("no notes here", VIDEOS), { notes: {}, rejected: [] });
 });

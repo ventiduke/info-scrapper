@@ -39,13 +39,16 @@ class Item:
     comments: list[str] = field(default_factory=list)
     via: str = "link"       # link | space | search | similar
     similar_to: str = ""
+    seconds: int | None = None  # length of a video
+    notes: str = ""             # written by someone who watched the video
 
     def full_text(self) -> str:
-        return "\n".join([self.title, self.text, *self.comments])
+        return "\n".join([self.title, self.notes, self.text, *self.comments])
 
     def public(self) -> dict:
         """The version that is committed: no comments, only an excerpt."""
         data = asdict(self)
+        del data["notes"]
         text = re.sub(r"\s+", " ", data.pop("text")).strip()
         data["comments_read"] = len(data.pop("comments"))
         data["excerpt"] = text[:EXCERPT_CHARS].rstrip() + ("…" if len(text) > EXCERPT_CHARS else "")
@@ -105,13 +108,15 @@ transcript link links linkedin twitter instagram facebook tiktok newsletter spon
 """.split())
 
 WORD = re.compile(r"[a-z0-9][a-z0-9+#.\-]*[a-z0-9+#]|[a-z]", re.I)
+# Two-letter words that carry a subject. Other very short words are dropped.
+SHORT_WORDS = frozenset("ai ar vr xr ui ux ml 2d 3d 4k pc js ts c# c+ qa hr tv".split())
 URL = re.compile(r"https?://\S+")
 
 
 def tokens(text: str) -> list[str]:
     """Lower-case words with links and stopwords removed."""
     words = (w.lower() for w in WORD.findall(URL.sub(" ", text).replace("’", "'")))
-    return [w for w in words if len(w) > 2 and w not in STOPWORDS and not w.isdigit()]
+    return [w for w in words if (len(w) > 2 or w in SHORT_WORDS) and w not in STOPWORDS and not w.isdigit()]
 
 
 def tfidf(texts: list[str]) -> list[dict[str, float]]:

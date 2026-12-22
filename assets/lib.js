@@ -165,6 +165,56 @@ export function renderMarkdown(source) {
   return out.join("\n");
 }
 
+/** A length in seconds as 4:35 or 1:02:03. */
+export function clock(seconds) {
+  if (!seconds) return "";
+  const parts = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, Math.floor(seconds % 60)];
+  if (!parts[0]) parts.shift();
+  return parts.map((n, i) => (i ? String(n).padStart(2, "0") : n)).join(":");
+}
+
+/** The list of videos to hand to Gemini. The full instructions come first unless its skill has them. */
+export function videoRequest(project, videos, instructions = "") {
+  const lines = [instructions ? splitFrontmatter(instructions).body.trim() + "\n\n---\n" : "Use the youtube-video-notes skill to write video notes on the videos below.\n",
+    `Subject: ${project.name}`];
+  if (project.topic) lines.push(`What I want to know: ${project.topic}`);
+  if (project.questions) lines.push("Questions:", ...project.questions.split("\n").filter((q) => q.trim()).map((q) => `- ${q.trim()}`));
+  lines.push("", `Videos (${videos.length}):`);
+  videos.forEach((v, i) => {
+    const facts = [v.title.replace(/\s+/g, " "), v.space, clock(v.seconds)].filter(Boolean).join(" | ");
+    lines.push(`${i + 1}. id ${v.id.split(":")[1]} | ${facts}`, `   ${v.url}`);
+  });
+  return lines.join("\n");
+}
+
+/**
+ * Reads Gemini's answer back into notes per video. `videos` are the project's items.
+ * Anything that looks unwatched or invented is turned away with a reason.
+ */
+export function parseVideoNotes(answer, videos) {
+  const known = new Map(videos.map((v) => [v.id.split(":")[1], v]));
+  const text = answer.replace(/\r\n?/g, "\n").replace(/\\([_\-=*[\]])/g, "$1");
+  const heads = [...text.matchAll(/^[^\w\n]*VIDEO[ :]+<?([\w-]{11})(?![\w-]).*$/gim)];
+  const notes = {};
+  const rejected = [];
+  heads.forEach((head, i) => {
+    const id = head[1];
+    const video = known.get(id);
+    let body = text.slice(head.index + head[0].length, heads[i + 1]?.index ?? text.length);
+    body = body.split(/^[^\w\n]*END(?: VIDEO)?[^\w\n]*$/im)[0].trim();
+    const reject = (why) => rejected.push({ id, title: video?.title || id, why });
+    if (!video) return reject("this video is not in the project");
+    if (/^\W*Watched\W+no\b/im.test(body)) return reject("Gemini said it could not watch it");
+    if (body.split(/\s+/).length < 80) return reject("the notes are too short to be useful");
+    const times = [...body.matchAll(/\[(?:(\d+):)?(\d{1,2}):(\d{2})\b/g)].map(([, h, m, s]) => (h || 0) * 3600 + m * 60 + Number(s));
+    if (video.seconds && times.some((t) => t > video.seconds + 5)) {
+      return reject(`it mentions moments after the video ends (${clock(video.seconds)}), so it may be made up`);
+    }
+    notes[id] = body;
+  });
+  return { notes, rejected };
+}
+
 /** Splits the YAML block off the top of a SKILL.md so it can be shown as text. */
 export function splitFrontmatter(text) {
   const m = text.match(/^---\n([\s\S]*?)\n---\n?/);

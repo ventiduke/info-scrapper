@@ -1,11 +1,11 @@
-"""Command line: python -m collector run <project> | finish <project> | index"""
+"""Command line: python -m collector run <project> | refresh <project> | finish <project> | index"""
 from __future__ import annotations
 
 import argparse
 import os
 
 from .common import ROOT
-from .pipeline import build_index, finish, run
+from .pipeline import build_index, finish, refresh, run
 
 
 def load_env() -> None:
@@ -23,6 +23,8 @@ def main() -> None:
     p = commands.add_parser("run", help="collect a project's sources and analyse them")
     p.add_argument("project")
     p.add_argument("--no-analysis", action="store_true", help="collect and count only")
+    p = commands.add_parser("refresh", help="add newly saved video notes to the corpus on this computer")
+    p.add_argument("project")
     p = commands.add_parser("finish", help="link citations and recount after writing reports by hand")
     p.add_argument("project")
     commands.add_parser("index", help="rebuild projects/index.json")
@@ -30,7 +32,10 @@ def main() -> None:
     load_env()
     if args.command == "index":
         return build_index()
-    result = run(args.project, not args.no_analysis) if args.command == "run" else finish(args.project)
+    if args.command == "run":
+        result = run(args.project, not args.no_analysis)
+    else:
+        result = {"refresh": refresh, "finish": finish}[args.command](args.project)
     print(f"\n{result.get('items', 0)} items, {len(result.get('reports', []))} reports")
     for problem in result["problems"]:
         print(f"  ! {problem}")

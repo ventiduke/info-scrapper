@@ -5,7 +5,7 @@ Claude skill, and counts of what people mention most.
 
 **Open the app:** https://ventiduke.github.io/info-scrapper/
 
-It reads Reddit, YouTube (descriptions, comments and transcripts), Hacker News and any web page.
+It reads Reddit, YouTube (descriptions, comments, and what is said when it can), Hacker News and any web page.
 The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on your own computer.
 [docs/PLAN.md](docs/PLAN.md) explains the design and what comes next.
 
@@ -21,6 +21,19 @@ The app runs on GitHub Pages; the collecting happens in GitHub Actions, or on yo
 | `@JamesHoffmann` or a channel link | A YouTube channel's videos |
 | A link to a post, video or page | That item. Tick **Also find similar links** to use it as an example |
 | Anything else | A search of Reddit, YouTube and Hacker News |
+
+## Videos
+
+YouTube often refuses transcripts, so a run may know a video only by its description and comments. The
+**Videos** tab of a project fills that gap with your own Gemini subscription, with no API key:
+
+1. It ranks the videos by how well they fit the subject, then by popularity and age, and ticks the top 10.
+2. **Copy message** gives you a prompt to paste into a [Gemini](https://gemini.google.com/app) chat.
+3. Paste Gemini's answer back. Each video's notes are checked and saved to `projects/<id>/video-notes.json`.
+   Notes that are very short, or that mention moments after the video ends, are turned away.
+
+The next run or analysis uses the notes. To keep the messages short, upload
+[SKILL.md](gemini/youtube-video-notes/SKILL.md) to Gemini once, under Customize > Skills > Create > Upload.
 
 ## Keys
 
@@ -45,7 +58,7 @@ requires 30-day data retention; set `CLAUDE_MODEL` to use another.
 
 ## On your own computer
 
-This is the best way to get YouTube transcripts, which YouTube often refuses to cloud servers.
+YouTube sometimes gives transcripts to a home computer that it refuses to cloud servers.
 
 ```
 pip install -r requirements.txt
@@ -60,5 +73,5 @@ Tests: `python -m pytest` and `node --test tests/lib.test.mjs`.
 
 ## What is public
 
-This repository is public, so project names, sources, reports and item excerpts are too. Usernames and
+This repository is public, so project names, sources, reports, video notes and item excerpts are too. Usernames and
 full comments are never committed. The full text of a run is kept as a workflow artifact for 14 days.

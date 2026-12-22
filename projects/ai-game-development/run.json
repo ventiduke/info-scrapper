@@ -1,9 +1,10 @@
 {
  "started": "2026-12-22T16:40:33+00:00",
- "finished": "2026-12-22T16:41:45+00:00",
+ "finished": "2026-12-22T17:36:56+00:00",
  "ok": true,
  "items": 201,
  "new_items": 0,
+ "videos": 201,
  "problems": [
   "r/claudecode: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
   "r/claudegamedev: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",

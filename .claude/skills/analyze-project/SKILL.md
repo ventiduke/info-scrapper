@@ -11,7 +11,8 @@ the folders and ask which one.
 ## 1. Make sure the corpus is on this computer
 
 You need `corpus/<id>.md` and `corpus/<id>.json`, both from the same run as `projects/<id>/items.json`.
-Run `git pull` first if the working tree is clean. If the corpus files are missing or older, get the ones from
+Run `git pull` first: notes on videos are saved to GitHub
+from the app. If local changes are in the way, show the user what they are before doing anything to them. If the corpus files are missing or older, get the ones from
 the project's last run on GitHub, which are kept for 14 days:
 
 ```
@@ -20,6 +21,13 @@ gh run download <databaseId of the newest successful "Run <id>"> -n corpus -D co
 ```
 
 Only if that fails, collect again on this computer with `python -m collector run <id> --no-analysis`.
+
+If `projects/<id>/video-notes.json` exists, bring its notes into the corpus. This can renumber the items, so
+do it before you read anything:
+
+```
+python -m collector refresh <id>
+```
 
 Lines marked `!`, also saved as `problems` in `projects/<id>/run.json`, say what could not be read. Check them
 before you write: if videos have no transcript, for example, you know them only from their description and

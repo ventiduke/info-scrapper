@@ -12,6 +12,7 @@ from .hackernews import HackerNews
 from .reddit import Reddit
 from .similar import find_similar
 from .stats import build_stats
+from .videos import apply_notes, importance, watched
 from .web import Web
 from .youtube import YouTube
 
@@ -30,7 +31,7 @@ def too_old(item: Item, days: int | None) -> bool:
 
 def drop_late_dates(items: list[Item], days: int | None, problems: list[str]) -> list[Item]:
     """Some videos only get a date once they are read in full, so the limit is applied again here."""
-    kept = [i for i in items if i.via == "link" or not too_old(i, days)]
+    kept = [i for i in items if i.via == "link" or i.notes or not too_old(i, days)]
     undated = sum(1 for i in kept if not i.created)
     if days and undated:
         problems.append(f"{undated} items came without a date, so some may be older than {days} days. "
@@ -108,15 +109,15 @@ def hydrate(items: list[Item], readers: dict, comments: int, problems: list[str]
     missing = readers["youtube"].transcript_failures
     if missing:
         problems.append(f"YouTube refused {missing} transcripts, so those videos were read from their description and "
-                        "comments only. It does this to cloud servers and after many requests; running the project "
-                        "later on your own computer usually gets them.")
+                        "comments only. The Videos tab helps you get notes on the ones that matter.")
 
 
 def rank(items: list[Item]) -> list[Item]:
-    """Your own links first, then the best of each source in turn, so no source crowds out another."""
+    """Your links and the videos someone watched first, then the best of each source in turn,
+    so no source crowds out another."""
     groups: dict[str, list[Item]] = {}
     for item in sorted(items, key=lambda i: -((i.score or 0) + 2 * (i.comment_count or 0))):
-        groups.setdefault("" if item.via == "link" else item.source, []).append(item)
+        groups.setdefault("" if item.via == "link" or item.notes else item.source, []).append(item)
     ordered = groups.pop("", [])
     while groups:
         for name in list(groups):
@@ -132,6 +133,8 @@ def build_corpus(items: list[Item]) -> tuple[str, dict]:
     for number, item in enumerate(items, 1):
         body = item.text.strip()
         comments = "\n".join(f"- {re.sub(r'\s+', ' ', c).strip()}" for c in item.comments)
+        if item.notes:
+            body = f"Notes from watching the video:\n{item.notes.strip()}\n\nDescription:\n{body}"
         if len(body) + len(comments) > ITEM_CHARS:
             shortened += 1
             comments = comments[:ITEM_CHARS // 3]
@@ -194,6 +197,7 @@ def run(project_id: str, with_analysis: bool = True) -> dict:
     items = gather(project, readers, problems)
     settings = {**DEFAULTS, **project.get("settings", {})}
     hydrate(items, readers, settings["comments"], problems)
+    items = apply_notes(items, read_json(folder / "video-notes.json", {}), readers["youtube"], problems)
     items = rank(drop_late_dates(items, settings["days"], problems))
     previous_run = read_json(folder / "run.json", {})
     if not items:
@@ -203,12 +207,8 @@ def run(project_id: str, with_analysis: bool = True) -> dict:
         build_index()
         return result
 
-    corpus, coverage = build_corpus(items)
-    write_text(CORPUS / f"{project_id}.md", corpus)
-    write_json(CORPUS / f"{project_id}.json", [asdict(i) for i in items])
     first_seen = {i["id"]: i["first_seen"] for i in read_json(folder / "items.json", [])}
-    write_json(folder / "items.json",
-               [{"n": n, **i.public(), "first_seen": first_seen.get(i.id, started)} for n, i in enumerate(items, 1)])
+    corpus, coverage = save_collection(project_id, project, items, first_seen, started)
 
     entities, analysis = read_json(folder / "entities.json"), previous_run.get("analysis")
     if with_analysis and claude.available():
@@ -225,16 +225,46 @@ def run(project_id: str, with_analysis: bool = True) -> dict:
                    new=sum(1 for i in items if i.id not in first_seen) if first_seen else 0)
 
 
-def finish(project_id: str) -> dict:
-    """After Claude Code has written the reports by hand: link citations and count mentions."""
-    folder = project_dir(project_id)
+def save_collection(project_id, project, items, first_seen, started) -> tuple[str, dict]:
+    """Write the full text for analysis, and the public list of items."""
+    corpus, coverage = build_corpus(items)
+    write_text(CORPUS / f"{project_id}.md", corpus)
+    write_json(CORPUS / f"{project_id}.json", [asdict(i) for i in items])
+    scores = importance(items, project)
+    write_json(project_dir(project_id) / "items.json",
+               [{"n": n, **i.public(), "watched": watched(i), "importance": scores.get(i.id),
+                 "first_seen": first_seen.get(i.id, started)} for n, i in enumerate(items, 1)])
+    return corpus, coverage
+
+
+def load_corpus(project_id: str) -> list[Item]:
+    """The full items on this computer, checked against the published list."""
     saved = read_json(CORPUS / f"{project_id}.json")
     if saved is None:
         raise SystemExit(f"corpus/{project_id}.json is missing. Collect the project on this computer first.")
-    items, problems = [Item(**i) for i in saved], []
-    public = read_json(folder / "items.json", [])
-    if [i["id"] for i in public] != [i.id for i in items]:
+    if {i["id"] for i in read_json(project_dir(project_id) / "items.json", [])} != {i["id"] for i in saved}:
         raise SystemExit("The corpus on this computer is from a different run than items.json. Collect again first.")
+    return [Item(**i) for i in saved]
+
+
+def refresh(project_id: str) -> dict:
+    """Bring newly saved video notes into the corpus without collecting everything again."""
+    folder = project_dir(project_id)
+    project, last = read_json(folder / "project.json"), read_json(folder / "run.json", {})
+    items, problems = load_corpus(project_id), []
+    first_seen = {i["id"]: i["first_seen"] for i in read_json(folder / "items.json", [])}
+    items = rank(apply_notes(items, read_json(folder / "video-notes.json", {}), YouTube(), problems))
+    save_collection(project_id, project, items, first_seen, last.get("started", now_iso()))
+    return _finish(project_id, project, items, read_json(folder / "entities.json"), last.get("started", now_iso()),
+                   list(dict.fromkeys(last.get("problems", []) + problems)), last.get("analysis"), last.get("new_items", 0))
+
+
+def finish(project_id: str) -> dict:
+    """After Claude Code has written the reports by hand: link citations and count mentions."""
+    folder = project_dir(project_id)
+    items, problems = load_corpus(project_id), []
+    if [i["id"] for i in read_json(folder / "items.json", [])] != [i.id for i in items]:
+        raise SystemExit("The numbering in the corpus and in items.json differs. Run the refresh command first.")
     reports = {p.stem: p.read_text(encoding="utf-8") for p in (folder / "reports").glob("*.md")
                if p.stem in claude.REPORTS}
     save_reports(project_id, reports, [i.url for i in items], problems)
@@ -249,6 +279,7 @@ def _finish(project_id, project, items, entities, started, problems, analysis, n
     folder = project_dir(project_id)
     write_json(folder / "stats.json", build_stats(items, entities, project.get("watch", [])))
     result = {"started": started, "finished": now_iso(), "ok": True, "items": len(items), "new_items": new,
+              "videos": sum(1 for i in items if i.source == "youtube"),
               "problems": problems, "analysis": analysis, "reports": list_reports(project_id)}
     write_json(folder / "run.json", result)
     build_index()

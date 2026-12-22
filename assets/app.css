@@ -135,6 +135,9 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-sp
 .two + .card { margin-top: 16px; }
 #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--page); padding: 10px 16px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: 90vw; }
 #toast.show { opacity: 1; }
+textarea + .row, .check + .row { margin-top: 10px; }
+.row + .scroll { margin-top: 14px; }
+details + details { margin-top: 10px; }
 ol.steps { padding-left: 22px; margin: 0 0 16px; }
 ol.steps li { margin-bottom: 8px; }
 @media (max-width: 600px) {

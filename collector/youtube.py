@@ -33,6 +33,15 @@ def _number(value) -> int | None:
     return int(value) if value not in (None, "") else None
 
 
+def _seconds(duration: str) -> int | None:
+    """YouTube writes lengths as PT1H2M3S."""
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", duration)
+    if not m or not any(m.groups()):
+        return None
+    d, h, mins, s = (int(g or 0) for g in m.groups())
+    return ((d * 24 + h) * 60 + mins) * 60 + s
+
+
 class YouTube:
     name = "youtube"
 
@@ -75,7 +84,7 @@ class YouTube:
     def _details(self, ids: list[str], via: str) -> list[Item]:
         items = []
         for start in range(0, len(ids), 50):
-            data = self._api("videos", part="snippet,statistics", id=",".join(ids[start:start + 50]))
+            data = self._api("videos", part="snippet,statistics,contentDetails", id=",".join(ids[start:start + 50]))
             for v in data.get("items", []):
                 s, n = v["snippet"], v.get("statistics", {})
                 items.append(Item(
@@ -83,7 +92,8 @@ class YouTube:
                     url=f"https://www.youtube.com/watch?v={v['id']}", space=s.get("channelTitle", ""),
                     created=s.get("publishedAt", "").replace("Z", "+00:00"), score=_number(n.get("likeCount")),
                     views=_number(n.get("viewCount")), comment_count=_number(n.get("commentCount")),
-                    text=s.get("description", ""), via=via))
+                    text=s.get("description", ""), via=via,
+                    seconds=_seconds(v.get("contentDetails", {}).get("duration", ""))))
         return items
 
     @staticmethod
@@ -91,7 +101,7 @@ class YouTube:
         return Item(id=f"youtube:{e['id']}", source="youtube", title=e.get("title") or "",
                     url=f"https://www.youtube.com/watch?v={e['id']}", space=e.get("channel") or channel,
                     created=iso(e.get("timestamp")), views=_number(e.get("view_count")),
-                    text=e.get("description") or "", via=via)
+                    text=e.get("description") or "", via=via, seconds=_number(e.get("duration")))
 
     # --- the source interface ---
 
@@ -154,6 +164,7 @@ class YouTube:
                             extractor_args={"youtube": {"max_comments": limits, "comment_sort": ["top"]}})
             item.created = iso(v.get("timestamp")) or item.created
             item.score, item.views = v.get("like_count"), v.get("view_count")
+            item.seconds = _number(v.get("duration")) or item.seconds
             item.text = v.get("description") or item.text
             item.comments = [c["text"] for c in v.get("comments") or [] if c.get("text")]
         transcript = self._transcript(vid)
