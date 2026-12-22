@@ -1,5 +1,14 @@
 [
  {
+  "id": "ai-game-development",
+  "name": "AI Game Development",
+  "topic": "What workflows and tools are best for AI game development",
+  "sources": 13,
+  "items": 201,
+  "finished": "2026-12-22T16:41:45+00:00",
+  "reports": 0
+ },
+ {
   "id": "claude-skills",
   "name": "Writing good Claude skills",
   "topic": "How to write Claude skills (SKILL.md) that trigger reliably and are worth having, what people build with them, and what goes wrong",

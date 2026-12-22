@@ -1,0 +1,417 @@
+{
+ "items": 201,
+ "comments": 3599,
+ "words": 176001,
+ "by_source": [
+  {
+   "name": "youtube",
+   "items": 201
+  }
+ ],
+ "by_space": [
+  {
+   "name": "samyam",
+   "items": 30
+  },
+  {
+   "name": "Stefan 3D AI",
+   "items": 30
+  },
+  {
+   "name": "Code Monkey",
+   "items": 30
+  },
+  {
+   "name": "BiteMe Games",
+   "items": 30
+  },
+  {
+   "name": "Aarimous",
+   "items": 30
+  },
+  {
+   "name": "JSLegendDev",
+   "items": 26
+  },
+  {
+   "name": "Mythmatic",
+   "items": 25
+  }
+ ],
+ "timeline": {
+  "unit": "week",
+  "buckets": [
+   {
+    "start": "2026-09-28",
+    "items": 1
+   }
+  ],
+  "older": 0,
+  "undated": 200
+ },
+ "mentions": [
+  {
+   "name": "Steam",
+   "category": "",
+   "items": 150,
+   "mentions": 574
+  },
+  {
+   "name": "unity",
+   "category": "Watched",
+   "items": 112,
+   "mentions": 674
+  },
+  {
+   "name": "Code Monkey",
+   "category": "",
+   "items": 59,
+   "mentions": 107
+  },
+  {
+   "name": "Patreon",
+   "category": "",
+   "items": 58,
+   "mentions": 71
+  },
+  {
+   "name": "claude",
+   "category": "Watched",
+   "items": 54,
+   "mentions": 209
+  },
+  {
+   "name": "Unreal Engine",
+   "category": "",
+   "items": 40,
+   "mentions": 69
+  },
+  {
+   "name": "MCP",
+   "category": "",
+   "items": 34,
+   "mentions": 62
+  },
+  {
+   "name": "godot",
+   "category": "Watched",
+   "items": 33,
+   "mentions": 69
+  },
+  {
+   "name": "Daniel",
+   "category": "",
+   "items": 32,
+   "mentions": 34
+  },
+  {
+   "name": "Andrew",
+   "category": "",
+   "items": 31,
+   "mentions": 31
+  },
+  {
+   "name": "Jesus",
+   "category": "",
+   "items": 31,
+   "mentions": 31
+  },
+  {
+   "name": "Nick",
+   "category": "",
+   "items": 31,
+   "mentions": 31
+  },
+  {
+   "name": "FREE Game Dev",
+   "category": "",
+   "items": 30,
+   "mentions": 41
+  },
+  {
+   "name": "Benjamin",
+   "category": "",
+   "items": 30,
+   "mentions": 31
+  },
+  {
+   "name": "John",
+   "category": "",
+   "items": 30,
+   "mentions": 31
+  },
+  {
+   "name": "Patrons",
+   "category": "",
+   "items": 30,
+   "mentions": 31
+  },
+  {
+   "name": "Adrián",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Aetherna Games",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Alessandr",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Alexander",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Anthony",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Artur",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Coda",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Cole",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Dakota",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "David",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Daykoo",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Dobrx",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "DopplerFrog",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Eliane",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Elmo",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Ero Dungeons",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Ero Hunters",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Evgeny",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "FlorianAlushajGames",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "GoragarX GameDev",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Hazel",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Heikki",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Jesse",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  },
+  {
+   "name": "Joel",
+   "category": "",
+   "items": 30,
+   "mentions": 30
+  }
+ ],
+ "mentions_from": "capital letters",
+ "terms": [
+  {
+   "term": "game",
+   "items": 199
+  },
+  {
+   "term": "games",
+   "items": 157
+  },
+  {
+   "term": "steam",
+   "items": 150
+  },
+  {
+   "term": "dev",
+   "items": 131
+  },
+  {
+   "term": "code",
+   "items": 128
+  },
+  {
+   "term": "free",
+   "items": 116
+  },
+  {
+   "term": "discord",
+   "items": 113
+  },
+  {
+   "term": "learn",
+   "items": 113
+  },
+  {
+   "term": "unity",
+   "items": 112
+  },
+  {
+   "term": "game dev",
+   "items": 104
+  },
+  {
+   "term": "videos",
+   "items": 101
+  },
+  {
+   "term": "development",
+   "items": 100
+  },
+  {
+   "term": "project",
+   "items": 95
+  },
+  {
+   "term": "assets",
+   "items": 91
+  },
+  {
+   "term": "play",
+   "items": 85
+  },
+  {
+   "term": "build",
+   "items": 83
+  },
+  {
+   "term": "content",
+   "items": 82
+  },
+  {
+   "term": "creating",
+   "items": 82
+  },
+  {
+   "term": "demo",
+   "items": 82
+  },
+  {
+   "term": "join",
+   "items": 79
+  },
+  {
+   "term": "game development",
+   "items": 77
+  },
+  {
+   "term": "start",
+   "items": 77
+  },
+  {
+   "term": "man",
+   "items": 76
+  },
+  {
+   "term": "high",
+   "items": 75
+  },
+  {
+   "term": "complete",
+   "items": 74
+  },
+  {
+   "term": "cool",
+   "items": 73
+  },
+  {
+   "term": "engine",
+   "items": 73
+  },
+  {
+   "term": "tools",
+   "items": 73
+  },
+  {
+   "term": "hello",
+   "items": 72
+  },
+  {
+   "term": "process",
+   "items": 70
+  }
+ ]
+}

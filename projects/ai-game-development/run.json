@@ -1,0 +1,19 @@
+{
+ "started": "2026-12-22T16:40:33+00:00",
+ "finished": "2026-12-22T16:41:45+00:00",
+ "ok": true,
+ "items": 201,
+ "new_items": 0,
+ "problems": [
+  "r/claudecode: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
+  "r/claudegamedev: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
+  "r/claudeai: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
+  "r/TopologyAI: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
+  "r/claudeskills: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
+  "r/aigamedev: Reddit needs API credentials (REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET).",
+  "YouTube refused 201 transcripts, so those videos were read from their description and comments only. It does this to cloud servers and after many requests; running the project later on your own computer usually gets them.",
+  "No ANTHROPIC_API_KEY is set, so Claude did not write reports. You can still have Claude Code do it: see “Analysis” in the README."
+ ],
+ "analysis": null,
+ "reports": []
+}
