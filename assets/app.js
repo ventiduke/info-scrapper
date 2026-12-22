@@ -209,11 +209,11 @@ async function edit(id) {
 // --- one project ---
 
 async function projectPage(id, tab) {
-  const [project, run] = await Promise.all([gh.readJson(`projects/${id}/project.json`), gh.readJson(`projects/${id}/run.json`)]);
+  const [project, run, plan] = await Promise.all([gh.readJson(`projects/${id}/project.json`), gh.readJson(`projects/${id}/run.json`), gh.readText(`projects/${id}/start.md`)]);
   if (!project) return notFound();
   const reports = run?.reports || [];
   const has = Boolean(run?.items);
-  const tabs = [...reports.map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ...(run.videos ? [["videos", "Videos"]] : []), ["items", "Items"]] : []), ["sources", "Sources"]];
+  const tabs = [...reports.map((r) => [r.key, r.title]), ...(has ? [["stats", "Stats"], ...(run.videos ? [["videos", "Videos"]] : []), ["items", "Items"]] : []), ...(plan ? [["start", "Start here"]] : []), ["sources", "Sources"]];
   const current = tabs.some(([key]) => key === tab) ? tab : tabs[0][0];
   const status = h("span.status.muted.small", run ? `Updated ${when(run.finished)}` : "Not run yet");
   const runButton = h("button.primary", { onclick: (e) => busy(e.target, "Starting…", async () => {
@@ -243,6 +243,7 @@ async function projectPage(id, tab) {
     const [items, notes] = await Promise.all([gh.readJson(`projects/${id}/items.json`), gh.readJson(`projects/${id}/video-notes.json`)]);
     body.replaceChildren(...videosView(id, project, items, notes || {}));
   } else if (current === "sources") body.replaceChildren(...sourcesView(project, run));
+  else if (current === "start") body.replaceChildren(...reportView(current, plan, run));
   else body.replaceChildren(...reportView(current, await gh.readText(`projects/${id}/reports/${current}.md`), run));
 }
 
@@ -286,7 +287,7 @@ function reportView(key, text, run) {
   const article = h("div.prose");
   article.innerHTML = renderMarkdown(body); // renderMarkdown escapes everything it is given
   const file = key === "skill" ? "SKILL.md" : `${key}.md`;
-  const a = run.analysis;
+  const a = key !== "start" && run?.analysis;
   return [
     h("div.row.between", h("p.muted.small", key === "skill" ? "A draft written from strangers’ posts. Read it through before you install it."
       : a && `Written by ${a.by === "Claude Code" ? a.by : "Claude"} from ${plural(a.items_read, "item")}${a.items_left_out ? `; ${a.items_left_out} did not fit` : ""}${a.items_shortened ? `; ${a.items_shortened} long ones shortened` : ""}. Numbers link to sources.${a.estimated_cost_usd ? ` About $${a.estimated_cost_usd.toFixed(2)}.` : ""}`),
