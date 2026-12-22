@@ -11,11 +11,15 @@ the folders and ask which one.
 ## 1. Make sure the corpus is on this computer
 
 You need `corpus/<id>.md` and `corpus/<id>.json`, both from the same run as `projects/<id>/items.json`.
-Run `git pull` first if the working tree is clean. If the corpus files are missing or older, collect again:
+Run `git pull` first if the working tree is clean. If the corpus files are missing or older, get the ones from
+the project's last run on GitHub, which are kept for 14 days:
 
 ```
-python -m collector run <id> --no-analysis
+gh run list --workflow run-project.yml --json databaseId,displayTitle,conclusion
+gh run download <databaseId of the newest successful "Run <id>"> -n corpus -D corpus
 ```
+
+Only if that fails, collect again on this computer with `python -m collector run <id> --no-analysis`.
 
 Lines marked `!`, also saved as `problems` in `projects/<id>/run.json`, say what could not be read. Check them
 before you write: if videos have no transcript, for example, you know them only from their description and
